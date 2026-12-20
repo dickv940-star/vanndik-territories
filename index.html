@@ -54,7 +54,7 @@ let previousProgress=0;let points=Math.max(0,Number(localStorage.getItem("vt_poi
 const trackRadius={x:300,y:190};
 const playerColors=["#65e6ed","#f5c96a","#f27c7c","#a78bfa","#79d69b","#f29b55"];
 let multiCars=Array.from({length:6},(_,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.5)*14,lap:0,lapStart:0,best:Infinity,previous:0}));
-function tuningMods(){let ids=[];try{ids=JSON.parse(localStorage.getItem("vt_upgrades")||"[]")}catch{};return {speed:1+(ids.includes("turbo-stage-1")?.08:0),acc:1+(ids.includes("engine-stage-1")?.1:0)+(ids.includes("turbo-stage-1")?.12:0),handling:1+(ids.includes("track-suspension")?.08:0),braking:1+(ids.includes("carbon-brakes")?.12:0)}}
+function tuningMods(){let ids=[];try{ids=JSON.parse(localStorage.getItem("vt_upgrades")||"[]")}catch{};const mods={speed:1,acc:1,handling:1,braking:1},parts=window.__vanndikCatalogs?.parts||[];ids.forEach(id=>{const effects=parts.find(p=>p.id===id)?.effects||{};mods.speed*=effects.speedMultiplier||1;mods.acc*=effects.accelerationMultiplier||1;mods.handling*=effects.handlingMultiplier||1;mods.braking*=effects.brakingMultiplier||1});return mods}
 function checkCircuitHazards(previous,current,lane){
  const hazards=window.__vanndikCatalogs?.levels?.[selected]?.obstacles||[];
  for(const h of hazards){const p=h.progress;const crossed=current>=previous?(previous<p&&current>=p):(p>previous||p<=current);if(crossed&&Math.abs(lane-(h.lane||0)*20)<14){window.dispatchEvent(new CustomEvent("vanndik-collision",{detail:h}));return true;}}
