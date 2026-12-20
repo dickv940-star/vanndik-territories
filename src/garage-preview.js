@@ -42,4 +42,4 @@ window.addEventListener("vanndik-car-change",e=>update(e.detail));
 window.addEventListener("vanndik-paint-change",e=>{paint=e.detail.color;if(current?.userData.paint)current.userData.paint.color.set(paint);loadedMaterials.forEach(m=>m.color?.set(paint))});
 if(window.__vanndikCatalogs){catalogs=window.__vanndikCatalogs;update({paint:localStorage.getItem("vt_car_paint"),wheels:JSON.parse(localStorage.getItem("vt_wheels")||"null")})}
 new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix()}).observe(host);
-function frame(){if(current)current.rotation.y+=.003;renderer.render(scene,camera);requestAnimationFrame(frame)}frame();
+function frame(){if(host.getClientRects().length){if(current)current.rotation.y+=.003;renderer.render(scene,camera)}requestAnimationFrame(frame)}frame();
