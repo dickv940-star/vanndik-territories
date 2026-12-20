@@ -18,7 +18,7 @@
 <body><main class="shell">
 <header class="top"><div class="brand">VANNDIK / MOTORSPORT DIVISION</div><div class="status">INDEPENDENT TRIAL SYSTEM · BUILD 0.1</div></header>
 <section class="hero"><div><div class="eyebrow">THE WORLDWIDE DRIVER SELECTION PROGRAM</div><h1>VANNDIK <span>TERRITORIES</span></h1><div class="eyebrow">THE ULTIMATE DRIVER TRIAL</div><p>Thirty territories. One seat beside VANNDIK. Prove your control, hold your line, and earn your place in the most exclusive driving selection in the world.</p></div><div class="stamp">OFFICIAL<br>DRIVER TRIAL<br>NO. 001</div></section>
-<div class="layout"><section class="panel"><div class="game-head"><strong id="trackTitle">01 / ABU DHABI — DESERT CROWN</strong><span class="live" id="state">SYSTEM READY</span></div><div class="canvas-wrap"><canvas id="game" width="1000" height="600" aria-label="Arena balapan top-down"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><div class="eyebrow">VANNDIK MOTORSPORT DIVISION</div><h2 id="overlayTitle">YOUR TRIAL BEGINS</h2><p id="overlayText">Pilih kendaraan dan sirkuit. Selesaikan 3 lap untuk membuktikan kemampuan mengemudi Anda.</p><button class="primary" id="start">START TRIAL</button></div></div></div><div class="hud"><div class="metric"><small>POSITION</small><b id="position">1 / 4</b></div><div class="metric"><small>LAP</small><b id="lap">0 / 3</b></div><div class="metric"><small>TIME</small><b id="time">00:00.0</b></div><div class="metric"><small>BEST LAP</small><b id="best">--:--.-</b></div></div><div class="touch"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="brake">BRAKE</button><button class="go" data-key="gas">GAS</button></div><div class="controls"><span>KEYBOARD: WASD / ARROW KEYS</span><span>HOLD GAS · STEER · BRAKE TO CONTROL</span><span>ESC: PAUSE</span></div></section>
+<div class="layout"><section class="panel"><div class="game-head"><strong id="trackTitle">01 / ABU DHABI — DESERT CROWN</strong><span class="live" id="state">SYSTEM READY</span></div><div class="canvas-wrap"><canvas id="game" width="1000" height="600" aria-label="Arena balapan top-down"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><div class="eyebrow">VANNDIK MOTORSPORT DIVISION</div><h2 id="overlayTitle">YOUR TRIAL BEGINS</h2><p id="overlayText">Pilih kendaraan dan sirkuit. Selesaikan 3 lap untuk membuktikan kemampuan mengemudi Anda.</p><button class="primary" id="start">START TRIAL</button></div></div></div><div class="hud"><div class="metric"><small>POSITION</small><b id="position">1 / 4</b></div><div class="metric"><small>LAP</small><b id="lap">0 / 3</b></div><div class="metric"><small>TIME</small><b id="time">00:00.0</b></div><div class="metric"><small>BEST LAP</small><b id="best">--:--.-</b></div></div><div class="touch"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="brake">BRAKE</button><button data-key="boost">BOOST</button><button data-key="handbrake">HANDBRAKE</button><button class="go" data-key="gas">GAS</button></div><div class="controls"><span>KEYBOARD: WASD / ARROW KEYS</span><span>HOLD GAS · STEER · BRAKE TO CONTROL</span><span>ESC: PAUSE</span></div></section>
 <aside class="side">
 <section class="panel section">
 <h3>PHONE CONTROLLERS · QR JOIN</h3>
@@ -54,7 +54,7 @@ let previousProgress=0;let points=Math.max(0,Number(localStorage.getItem("vt_poi
 const trackRadius={x:300,y:190};
 const playerColors=["#65e6ed","#f5c96a","#f27c7c","#a78bfa","#79d69b","#f29b55"];
 let multiCars=Array.from({length:6},(_,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.5)*14,lap:0,lapStart:0,best:Infinity,previous:0}));
-function tuningMods(){let ids=[];try{ids=JSON.parse(localStorage.getItem("vt_upgrades")||"[]")}catch{};const mods={speed:1,acc:1,handling:1,braking:1},parts=window.__vanndikCatalogs?.parts||[];ids.forEach(id=>{const effects=parts.find(p=>p.id===id)?.effects||{};mods.speed*=effects.speedMultiplier||1;mods.acc*=effects.accelerationMultiplier||1;mods.handling*=effects.handlingMultiplier||1;mods.braking*=effects.brakingMultiplier||1});return mods}
+function tuningMods(){let ids=[];try{ids=JSON.parse(localStorage.getItem("vt_upgrades")||"[]")}catch{};const mods={speed:1,acc:1,handling:1,braking:1,nitro:1},parts=window.__vanndikCatalogs?.parts||[];ids.forEach(id=>{const effects=parts.find(p=>p.id===id)?.effects||{};mods.speed*=effects.speedMultiplier||1;mods.acc*=effects.accelerationMultiplier||1;mods.handling*=effects.handlingMultiplier||1;mods.braking*=effects.brakingMultiplier||1;mods.nitro*=effects.nitroMultiplier||1});return mods}
 function checkCircuitHazards(previous,current,lane){
  const hazards=window.__vanndikCatalogs?.levels?.[selected]?.obstacles||[];
  for(const h of hazards){const p=h.progress;const crossed=current>=previous?(previous<p&&current>=p):(p>previous||p<=current);if(crossed&&Math.abs(lane-(h.lane||0)*20)<14){window.dispatchEvent(new CustomEvent("vanndik-collision",{detail:h}));return true;}}
@@ -127,10 +127,10 @@ if(remoteSeats.length){
  remoteSeats.forEach(player=>{
   const c=multiCars[player.seat-1];if(!c)return;
   const input=remoteControls[player.seat]||{};
-  const gas=!!input.gas,brake=!!input.brake,left=!!input.left,right=!!input.right;
-  c.speed+=((gas?spec.acc*mods.acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;
-  c.speed=Math.max(0,Math.min(spec.max*mods.speed,c.speed));
-  c.angle+=((left?-1:0)+(right?1:0))*(1.3+c.speed*.12)*spec.handling*mods.handling*dt;
+  const gas=!!input.gas,brake=!!input.brake,left=!!input.left,right=!!input.right,boost=!!input.boost&&mods.nitro>1,handbrake=!!input.handbrake;
+  c.speed+=((gas?spec.acc*mods.acc*(boost?1.55:1):0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;
+  c.speed=Math.max(0,Math.min(spec.max*mods.speed*(boost?1.22*mods.nitro:1),c.speed));
+  c.angle+=((left?-1:0)+(right?1:0))*(1.3+c.speed*.12)*spec.handling*mods.handling*(handbrake?1.45:1)*dt;
   c.angle+=c.speed/270*dt;
   c.lane+=(left?-1:0)+(right?1:0);c.lane*=Math.pow(.04,dt);
   c.lane=Math.max(-42,Math.min(42,c.lane));
@@ -145,8 +145,8 @@ if(remoteSeats.length){
  $("position").textContent=(ordered.findIndex(p=>p.seat===(remoteSeats.find(x=>x.seat===1)||remoteSeats[0]).seat)+1)+" / "+remoteSeats.length;
  if(remoteSeats.every(p=>multiCars[p.seat-1]?.lap>=targetLaps())){lap=targetLaps();hud();draw();end();return;}
 }else{
- let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s,left=keys.left||keys.ArrowLeft||keys.a,right=keys.right||keys.ArrowRight||keys.d;
- let spec=getCarSpec(),mods=tuningMods(),max=spec.max*mods.speed,acc=spec.acc*mods.acc;speed+=((gas?acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;speed=Math.max(0,Math.min(max,speed));angle+=((left?-1:0)+(right?1:0))*(1.3+speed*.12)*spec.handling*mods.handling*dt;angle+=speed/270*dt;
+ let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s,left=keys.left||keys.ArrowLeft||keys.a,right=keys.right||keys.ArrowRight||keys.d,boost=(keys.boost||keys.Shift)&&mods.nitro>1,handbrake=keys.handbrake||keys[" "];
+ let spec=getCarSpec(),mods=tuningMods(),max=spec.max*mods.speed*(boost?1.22*mods.nitro:1),acc=spec.acc*mods.acc*(boost?1.55:1);speed+=((gas?acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;speed=Math.max(0,Math.min(max,speed));angle+=((left?-1:0)+(right?1:0))*(1.3+speed*.12)*spec.handling*mods.handling*(handbrake?1.45:1)*dt;angle+=speed/270*dt;
  lane+=(left?-1:0)+(right?1:0);lane*=Math.pow(.04,dt);lane=Math.max(-42,Math.min(42,lane));
  aiAngle=aiAngle.map((a,i)=>a+dt*(.43+i*.035));
  let normalized=((angle+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
@@ -157,7 +157,7 @@ if(remoteSeats.length){
 }
 hud();draw();raf=requestAnimationFrame(loop)}
 $("start").onclick=start;function updateCar(){let requested=$("car").value;if(!isCarUnlocked(requested)){requested=car;$("car").value=car}car=requested;carColor=$("carColor").value;let spec=getCarSpec();$("carInfo").textContent=spec.name+" — "+spec.desc+" Warna kustom diterapkan langsung.";draw()}$("car").onchange=updateCar;$("carColor").oninput=()=>{carColor=$("carColor").value;draw()};refreshGarage();updateCar();window.addEventListener("keydown",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();if(k==="Escape"){pause();return}keys[k]=true});window.addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});document.querySelectorAll("[data-key]").forEach(b=>{let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-window.__vanndikGetRaceState=()=>({remoteSeats:remoteSeats.slice(),multiCars:multiCars.map(c=>({...c})),angle,lane,speed:remoteSeats.length?(multiCars[(remoteSeats.find(p=>p.seat===1)||remoteSeats[0]).seat-1]?.speed||0):speed,steering:remoteSeats.length?!!(remoteControls[1]?.left||remoteControls[1]?.right):!!(keys.left||keys.right),carColor,aiAngle:aiAngle.slice(),selected,running,car,carIndex:$("car").selectedIndex,settings:(()=>{try{return JSON.parse(localStorage.getItem("vt_settings")||"{}")}catch{return {}}})()});
+window.__vanndikGetRaceState=()=>({remoteSeats:remoteSeats.slice(),multiCars:multiCars.map(c=>({...c})),angle,lane,speed:remoteSeats.length?(multiCars[(remoteSeats.find(p=>p.seat===1)||remoteSeats[0]).seat-1]?.speed||0):speed,steering:remoteSeats.length?!!(remoteControls[1]?.left||remoteControls[1]?.right):!!(keys.left||keys.right),boosting:remoteSeats.length?!!remoteControls[1]?.boost:!!(keys.boost||keys.Shift),carColor,aiAngle:aiAngle.slice(),selected,running,car,carIndex:$("car").selectedIndex,settings:(()=>{try{return JSON.parse(localStorage.getItem("vt_settings")||"{}")}catch{return {}}})()});
 renderTracks();syncTrack();draw();hud();
 })();
 </script>
