@@ -60,7 +60,8 @@ function checkCircuitHazards(previous,current,lane){
  for(const h of hazards){const p=h.progress;const crossed=current>=previous?(previous<p&&current>=p):(p>previous||p<=current);if(crossed&&Math.abs(lane-(h.lane||0)*20)<14){window.dispatchEvent(new CustomEvent("vanndik-collision",{detail:h}));return true;}}
  return false;
 }
-function targetLaps(){const mode=localStorage.getItem("vt_mode")||"championship";return mode==="free-drive"?Infinity:mode==="time-trial"?1:3}
+function currentMode(){try{return JSON.parse(localStorage.getItem("vt_mode")||"\"championship\"")}catch{return "championship"}}
+function targetLaps(){const mode=currentMode();return mode==="free-drive"?Infinity:mode==="time-trial"?1:3}
 function playerLevel(){return unlocked}
 function catalogCar(id){return window.__vanndikCatalogs?.cars?.find(c=>c.id===id)||null}
 function getCarSpec(){const item=catalogCar(car);if(item)return {name:item.name,max:item.stats.speed,acc:item.stats.acceleration,handling:item.stats.handling,desc:item.category+" performance vehicle"};return carSpecs[car]||carSpecs.porsche}
@@ -101,7 +102,7 @@ function start(){if(finished)reset();running=true;window.dispatchEvent(new Custo
 function pause(){if(!running)return;running=false;window.dispatchEvent(new CustomEvent("vanndik-race-pause"));$("state").textContent="PAUSED";$("overlayTitle").textContent="TRIAL PAUSED";$("overlayText").textContent="Tekan resume untuk melanjutkan balapan."; $("start").textContent="RESUME";$("overlay").classList.remove("hidden")}
 function end(){
  running=false;finished=true;window.dispatchEvent(new CustomEvent("vanndik-race-end"));$("state").textContent="TRIAL COMPLETE";
- const levelData=window.__vanndikCatalogs?.levels?.[selected],mode=localStorage.getItem("vt_mode")||"championship",scale=mode==="time-trial"?1/3:1;
+ const levelData=window.__vanndikCatalogs?.levels?.[selected],mode=currentMode(),scale=mode==="time-trial"?1/3:1;
  const target=(levelData?.challenge?.targetSeconds||210)*scale,thresholds=(levelData?.challenge?.stars||[target*1.15,target*1.05,target]).map(x=>x*scale);
  const qualified=elapsed<=target,passed=mode!=="free-drive"&&lap>=targetLaps(),earned=passed?(100+(qualified?50:25)):0;
  const starsEarned=passed?(elapsed<=thresholds[2]?3:elapsed<=thresholds[1]?2:elapsed<=thresholds[0]?1:0):0;
@@ -370,7 +371,7 @@ function render(){
  const modelIndex=Math.max(0,Math.min(9,s.carIndex||0));
  const bodyScale=[1,1.02,.99,1.04,1.01,1, .96,1.01,1.03,1.08][modelIndex];
  cars[0].scale.set(bodyScale,1,1.03-(modelIndex%3)*.015);
- const wheelStyle=localStorage.getItem("vt_wheels")||"wheel-forged-5-spoke";
+ let wheelStyle="wheel-forged-5-spoke";try{wheelStyle=JSON.parse(localStorage.getItem("vt_wheels")||"\"wheel-forged-5-spoke\"")}catch{};
  const wheelColors={"wheel-forged-5-spoke":0xb6c4cf,"wheel-split-7-spoke":0x8c9eac,"wheel-aero-disc":0x293642,"wheel-deep-dish":0xb58a4c,"wheel-track-multi-spoke":0xd0d6db,"wheel-carbon-turbine":0x303b46};
  if(cars[0].userData.rimMaterial)cars[0].userData.rimMaterial.color.setHex(wheelColors[wheelStyle]||0xb6c4cf);
  if(cars[0].userData.spokes)cars[0].userData.spokes.forEach(spoke=>{spoke.visible=wheelStyle!=="wheel-aero-disc";});
