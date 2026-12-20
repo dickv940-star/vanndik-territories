@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "engine-stage-1",
+      "name": "Engine Stage 1",
+      "category": "engine",
+      "price": 1000,
+      "unlock": {
+        "type": "coins",
+        "value": 1000
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    },
+    {
+      "id": "turbo-stage-1",
+      "name": "Turbo Stage 1",
+      "category": "turbo",
+      "price": 1400,
+      "unlock": {
+        "type": "coins",
+        "value": 1400
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    },
+    {
+      "id": "race-transmission",
+      "name": "Race Transmission",
+      "category": "transmission",
+      "price": 1200,
+      "unlock": {
+        "type": "coins",
+        "value": 1200
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    },
+    {
+      "id": "carbon-brakes",
+      "name": "Carbon Brakes",
+      "category": "brakes",
+      "price": 900,
+      "unlock": {
+        "type": "coins",
+        "value": 900
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    },
+    {
+      "id": "semi-slick-tires",
+      "name": "Semi-Slick Tires",
+      "category": "tires",
+      "price": 800,
+      "unlock": {
+        "type": "coins",
+        "value": 800
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    },
+    {
+      "id": "track-suspension",
+      "name": "Track Suspension",
+      "category": "suspension",
+      "price": 1100,
+      "unlock": {
+        "type": "coins",
+        "value": 1100
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    },
+    {
+      "id": "nitro-stage-1",
+      "name": "Nitro Stage 1",
+      "category": "nitro",
+      "price": 1500,
+      "unlock": {
+        "type": "coins",
+        "value": 1500
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    },
+    {
+      "id": "sport-exhaust",
+      "name": "Sport Exhaust",
+      "category": "exhaust",
+      "price": 700,
+      "unlock": {
+        "type": "coins",
+        "value": 700
+      },
+      "effects": {
+        "performanceTuning": true
+      }
+    }
+  ]
+}
