@@ -268,7 +268,7 @@ function refreshTracks(){
  levels.forEach((level,i)=>{const built=buildTrack(level);trackRoot.add(built.group);trackGroups.push(built.group);trackCurves.push(built.curve);const env=buildEnvironment(level,i);environmentRoot.add(env);environmentGroups.push(env);});
  activeTrack=-1;activeEnvironment=-1;
 }
-window.addEventListener("vanndik-catalogs-ready",refreshTracks);
+window.addEventListener("vanndik-catalogs-ready",refreshTracks);if(window.__vanndikCatalogs?.levels)refreshTracks();
 
 const bM=[0x172b3b,0x1d3444,0x202c42].map(c=>mat(c,.85,.1));
 const environmentRoot=new THREE.Group();scene.add(environmentRoot);let environmentGroups=[],activeEnvironment=-1;
@@ -359,7 +359,7 @@ async function loadCatalogCar(index){
   if(customCarRoot)scene.remove(customCarRoot);customCarPaint=[];root.traverse(o=>{if(o.isMesh){const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(m=>{if(/body|paint|shell/i.test(m.name||""))customCarPaint.push(m)});}});customCarRoot=root;scene.add(root);
  }catch(error){if(customCarRoot){scene.remove(customCarRoot);customCarRoot=null;}console.info("Using procedural fallback for "+item.name+"; model asset not available yet.");}
 }
-window.addEventListener("vanndik-catalogs-ready",()=>loadCatalogCar(document.getElementById("car")?.selectedIndex||0));
+window.addEventListener("vanndik-catalogs-ready",()=>loadCatalogCar(document.getElementById("car")?.selectedIndex||0));if(window.__vanndikCatalogs?.cars)loadCatalogCar(document.getElementById("car")?.selectedIndex||0);
 document.getElementById("car")?.addEventListener("change",()=>loadCatalogCar(document.getElementById("car").selectedIndex));
 
 function resize(){let w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(wrap);resize();
