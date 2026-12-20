@@ -27,7 +27,7 @@ export class VanndikNetworkHost {
     return { room:this.room, token:this.token, inviteUrl:invite.href };
   }
   handleMessage(m) {
-    if (m.type === "player-joined") { this.players.set(m.peerId,{seat:m.seat}); this.onPlayers(this.players.size); this.onStatus("playing"); }
+    if (m.type === "player-joined") { this.players.set(m.peerId,{seat:m.seat}); this.onPlayers(this.players.size, Array.from(this.players.entries()).map(([peerId,p])=>({peerId,seat:p.seat}))); this.onStatus("playing"); }
     if (m.type === "player-left") { this.players.delete(m.peerId); this.onPlayers(this.players.size); }
     if (m.type === "input") this.onInput(m.peerId,{seat:m.seat,state:m.state,timestamp:m.timestamp});
   }
