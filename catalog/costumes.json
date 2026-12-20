@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "costume-rookie-suit",
+      "name": "Rookie Suit",
+      "model": "/assets/costumes/rookie-suit.glb",
+      "unlock": {
+        "type": "default"
+      }
+    },
+    {
+      "id": "costume-black-elite-suit",
+      "name": "Black Elite Suit",
+      "model": "/assets/costumes/black-elite-suit.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 700
+      }
+    },
+    {
+      "id": "costume-red-competition-suit",
+      "name": "Red Competition Suit",
+      "model": "/assets/costumes/red-competition-suit.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 900
+      }
+    },
+    {
+      "id": "costume-blue-technical-suit",
+      "name": "Blue Technical Suit",
+      "model": "/assets/costumes/blue-technical-suit.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 1100
+      }
+    },
+    {
+      "id": "costume-white-grand-prix-suit",
+      "name": "White Grand Prix Suit",
+      "model": "/assets/costumes/white-grand-prix-suit.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 1300
+      }
+    },
+    {
+      "id": "costume-stealth-suit",
+      "name": "Stealth Suit",
+      "model": "/assets/costumes/stealth-suit.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 1500
+      }
+    }
+  ]
+}
