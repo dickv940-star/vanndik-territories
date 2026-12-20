@@ -12,7 +12,22 @@
 <header class="top"><div class="brand">VANNDIK / MOTORSPORT DIVISION</div><div class="status">INDEPENDENT TRIAL SYSTEM · BUILD 0.1</div></header>
 <section class="hero"><div><div class="eyebrow">THE WORLDWIDE DRIVER SELECTION PROGRAM</div><h1>VANNDIK <span>TERRITORIES</span></h1><div class="eyebrow">THE ULTIMATE DRIVER TRIAL</div><p>Thirty territories. One seat beside VANNDIK. Prove your control, hold your line, and earn your place in the most exclusive driving selection in the world.</p></div><div class="stamp">OFFICIAL<br>DRIVER TRIAL<br>NO. 001</div></section>
 <div class="layout"><section class="panel"><div class="game-head"><strong id="trackTitle">01 / ABU DHABI — DESERT CROWN</strong><span class="live" id="state">SYSTEM READY</span></div><div class="canvas-wrap"><canvas id="game" width="1000" height="600" aria-label="Arena balapan top-down"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><div class="eyebrow">VANNDIK MOTORSPORT DIVISION</div><h2 id="overlayTitle">YOUR TRIAL BEGINS</h2><p id="overlayText">Pilih kendaraan dan sirkuit. Selesaikan 3 lap untuk membuktikan kemampuan mengemudi Anda.</p><button class="primary" id="start">START TRIAL</button></div></div></div><div class="hud"><div class="metric"><small>POSITION</small><b id="position">1 / 4</b></div><div class="metric"><small>LAP</small><b id="lap">0 / 3</b></div><div class="metric"><small>TIME</small><b id="time">00:00.0</b></div><div class="metric"><small>BEST LAP</small><b id="best">--:--.-</b></div></div><div class="touch"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="brake">BRAKE</button><button class="go" data-key="gas">GAS</button></div><div class="controls"><span>KEYBOARD: WASD / ARROW KEYS</span><span>HOLD GAS · STEER · BRAKE TO CONTROL</span><span>ESC: PAUSE</span></div></section>
-<aside class="side"><section class="panel section"><h3>VEHICLE SELECTION</h3><label class="brief" for="car">TRIAL VEHICLE</label><select id="car" class="select"><option value="porsche">01 · PORSCHE 911 GT3 RS</option><option value="ferrari">02 · FERRARI 296 GTB</option><option value="lamborghini">03 · LAMBORGHINI HURACÁN STO</option><option value="mclaren">04 · McLAREN 750S</option><option value="mercedes">05 · MERCEDES-AMG GT BLACK SERIES</option><option value="nissan">06 · NISSAN GT-R NISMO</option><option value="toyota">07 · TOYOTA GR SUPRA</option><option value="bmw">08 · BMW M4 CSL</option><option value="ford">09 · FORD MUSTANG DARK HORSE</option><option value="bugatti">10 · BUGATTI CHIRON SUPER SPORT</option></select><label class="brief" for="carColor">CUSTOM VEHICLE COLOR</label><input id="carColor" type="color" value="#65e6ed" class="select" style="height:48px;padding:5px;cursor:pointer"><div class="brief" id="carInfo">Pilih kendaraan dan tentukan warna sesuai selera. Warna diterapkan langsung pada mobil saat balapan.</div><div class="brief" id="carGate" style="margin-top:12px;padding:10px;border:1px solid #304357;border-radius:8px">PROGRESSION STATUS</div><div class="brief" id="careerStats" style="margin-top:8px">LEVEL 1 · 0 POINTS</div></section><section class="panel section"><h3>THE 30 TERRITORIES</h3><div class="brief">Complete each trial to unlock the next territory. Your progress is saved on this device.</div><div class="progress"><i id="progress"></i></div><div class="track-list" id="tracks"></div></section><section class="panel section"><h3>SELECTION OBJECTIVE</h3><div class="brief"><p><b>Primary objective</b><br>Finish 3 laps and beat the trial time.</p><p><b>Driver evaluation</b><br>Speed, consistency, clean cornering, and race completion.</p><p><b>Final reward</b><br>Qualification for the next stage of VANNDIK's private driver selection.</p></div></section></aside></div>
+<aside class="side">
+<section class="panel section">
+<h3>REMOTE MULTIPLAYER · BETA</h3>
+<div class="brief">Buat ruang balapan agar pemain dari jaringan internet berbeda dapat memindai QR dan menghubungkan HP sebagai controller.</div>
+<button class="primary" id="createRoom" style="width:100%;margin-top:12px">CREATE ONLINE ROOM</button>
+<div id="networkStatus" class="brief" style="margin-top:10px">STATUS: OFFLINE</div>
+<div id="roomInvite" hidden style="margin-top:12px">
+<div id="roomQr" style="display:grid;place-items:center;background:#fff;padding:12px;border-radius:10px;min-height:180px"></div>
+<div id="roomCode" style="text-align:center;font-size:22px;font-weight:900;letter-spacing:.18em;margin:10px 0"></div>
+<div id="controllerCount" class="brief" style="text-align:center">0 / 6 CONTROLLERS CONNECTED</div>
+<a id="inviteLink" href="#" target="_blank" rel="noopener" style="display:block;overflow-wrap:anywhere;color:var(--cyan);font-size:10px;margin-top:8px">Controller invitation link</a>
+<button class="secondary" id="copyInvite" style="width:100%;margin-top:8px">COPY INVITATION LINK</button>
+<button class="secondary" id="closeRoom" style="width:100%;margin-top:8px">CLOSE ROOM</button>
+</div>
+<p class="brief" style="margin:12px 0 0">Network test: pairing and controller connections. Full 1–6 driver race simulation is a separate gameplay upgrade and is not active yet.</p>
+</section><section class="panel section"><h3>VEHICLE SELECTION</h3><label class="brief" for="car">TRIAL VEHICLE</label><select id="car" class="select"><option value="porsche">01 · PORSCHE 911 GT3 RS</option><option value="ferrari">02 · FERRARI 296 GTB</option><option value="lamborghini">03 · LAMBORGHINI HURACÁN STO</option><option value="mclaren">04 · McLAREN 750S</option><option value="mercedes">05 · MERCEDES-AMG GT BLACK SERIES</option><option value="nissan">06 · NISSAN GT-R NISMO</option><option value="toyota">07 · TOYOTA GR SUPRA</option><option value="bmw">08 · BMW M4 CSL</option><option value="ford">09 · FORD MUSTANG DARK HORSE</option><option value="bugatti">10 · BUGATTI CHIRON SUPER SPORT</option></select><label class="brief" for="carColor">CUSTOM VEHICLE COLOR</label><input id="carColor" type="color" value="#65e6ed" class="select" style="height:48px;padding:5px;cursor:pointer"><div class="brief" id="carInfo">Pilih kendaraan dan tentukan warna sesuai selera. Warna diterapkan langsung pada mobil saat balapan.</div><div class="brief" id="carGate" style="margin-top:12px;padding:10px;border:1px solid #304357;border-radius:8px">PROGRESSION STATUS</div><div class="brief" id="careerStats" style="margin-top:8px">LEVEL 1 · 0 POINTS</div></section><section class="panel section"><h3>THE 30 TERRITORIES</h3><div class="brief">Complete each trial to unlock the next territory. Your progress is saved on this device.</div><div class="progress"><i id="progress"></i></div><div class="track-list" id="tracks"></div></section><section class="panel section"><h3>SELECTION OBJECTIVE</h3><div class="brief"><p><b>Primary objective</b><br>Finish 3 laps and beat the trial time.</p><p><b>Driver evaluation</b><br>Speed, consistency, clean cornering, and race completion.</p><p><b>Final reward</b><br>Qualification for the next stage of VANNDIK's private driver selection.</p></div></section></aside></div>
 <footer class="foot"><span>© VANNDIK MOTORSPORT DIVISION · FICTIONAL GAME UNIVERSE</span><span>PROTOTYPE 0.1 · NO PAID API · NO EXTERNAL GAME ENGINE</span></footer>
 </main>
 <script>
@@ -23,8 +38,13 @@ const circuits=[
 const $=id=>document.getElementById(id),canvas=$("game"),ctx=canvas.getContext("2d");
 let unlocked=Number(localStorage.getItem("vt_unlocked")||1),selected=0,running=false,finished=false,last=0,elapsed=0,lap=0,lapStart=0,best=Infinity,angle=-Math.PI/2,speed=0,lane=0,keys={},raf=0,ai=[.19,.11,.07],aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1],car=$("car").value,carColor=$("carColor").value;
 const carSpecs={porsche:{name:"Porsche 911 GT3 RS",max:5.2,acc:2.2,handling:1.12,desc:"Presisi menikung dan keseimbangan sasis."},ferrari:{name:"Ferrari 296 GTB",max:5.5,acc:2.35,handling:1.02,desc:"Akselerasi responsif dan performa seimbang."},lamborghini:{name:"Lamborghini Huracán STO",max:5.35,acc:2.25,handling:1.16,desc:"Karakter track-focused dengan grip tinggi."},mclaren:{name:"McLaren 750S",max:5.8,acc:2.4,handling:1.04,desc:"Kecepatan tinggi dengan respons lincah."},mercedes:{name:"Mercedes-AMG GT Black Series",max:5.45,acc:2.3,handling:1.08,desc:"Stabilitas dan tenaga untuk lintasan cepat."},nissan:{name:"Nissan GT-R Nismo",max:5.25,acc:2.3,handling:1.1,desc:"Traksi kuat dan karakter all-round."},toyota:{name:"Toyota GR Supra",max:4.9,acc:2.05,handling:1.14,desc:"Agile dan mudah dikendalikan."},bmw:{name:"BMW M4 CSL",max:5.15,acc:2.15,handling:1.13,desc:"Keseimbangan performa dan kontrol."},ford:{name:"Ford Mustang Dark Horse",max:5.0,acc:2.25,handling:.96,desc:"Tenaga besar dengan karakter muscle car."},bugatti:{name:"Bugatti Chiron Super Sport",max:6.0,acc:2.5,handling:.94,desc:"Kecepatan puncak tertinggi di daftar."}};
-const carUnlocks={porsche:{level:1,points:0},toyota:{level:2,points:100},nissan:{level:4,points:250},bmw:{level:6,points:400},ford:{level:8,points:600},mercedes:{level:10,points:800},ferrari:{level:13,points:1100},lamborghini:{level:16,points:1400},mclaren:{level:20,points:1800},bugatti:{level:25,points:2400}};\nlet points=Math.max(0,Number(localStorage.getItem("vt_points")||0));\nconst trackRadius={x:300,y:190};
-function playerLevel(){return unlocked}\nfunction isCarUnlocked(id){let req=carUnlocks[id];return playerLevel()>=req.level&&points>=req.points}\nfunction refreshGarage(){let select=$("car");[...select.options].forEach(o=>{let req=carUnlocks[o.value],ok=isCarUnlocked(o.value);o.disabled=!ok;o.textContent=(o.value==="porsche"?"01 · PORSCHE 911 GT3 RS":o.textContent.replace(/ · LOCKED.*$/,""))+(ok?"":" · LOCKED — LV "+req.level+" / "+req.points+" PTS")});if(!isCarUnlocked(car)){car="porsche";select.value="porsche"}else select.value=car;$("carGate").textContent="UNLOCKED "+Object.keys(carUnlocks).filter(isCarUnlocked).length+" / 10 VEHICLES · NEXT: "+(Object.entries(carUnlocks).filter(([id])=>!isCarUnlocked(id)).sort((a,b)=>a[1].level-b[1].level)[0]?.[0]?.toUpperCase()||"ALL VEHICLES UNLOCKED");$("careerStats").textContent="LEVEL "+playerLevel()+" · "+points+" POINTS";let req=carUnlocks[car];$("carInfo").textContent=carSpecs[car].name+" — "+carSpecs[car].desc+" Warna kustom diterapkan langsung. Kendaraan terkunci perlu memenuhi level dan poin."}\nfunction renderTracks(){ $("tracks").innerHTML="";circuits.forEach((t,i)=>{let b=document.createElement("button");b.className="track"+(i===selected?" active":"");b.disabled=i>=unlocked;b.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+t[0]+' — '+t[1]+'</strong><small>'+t[2]+'</small></span><span class="lock">'+(i<unlocked?"✓":"LOCK")+'</span>';b.onclick=()=>{selected=i;syncTrack();renderTracks();draw()};$("tracks").append(b)});$("progress").style.width=(unlocked/30*100)+"%"}
+const carUnlocks={porsche:{level:1,points:0},toyota:{level:2,points:100},nissan:{level:4,points:250},bmw:{level:6,points:400},ford:{level:8,points:600},mercedes:{level:10,points:800},ferrari:{level:13,points:1100},lamborghini:{level:16,points:1400},mclaren:{level:20,points:1800},bugatti:{level:25,points:2400}};
+let points=Math.max(0,Number(localStorage.getItem("vt_points")||0));
+const trackRadius={x:300,y:190};
+function playerLevel(){return unlocked}
+function isCarUnlocked(id){let req=carUnlocks[id];return playerLevel()>=req.level&&points>=req.points}
+function refreshGarage(){let select=$("car");[...select.options].forEach(o=>{let req=carUnlocks[o.value],ok=isCarUnlocked(o.value);o.disabled=!ok;o.textContent=(o.value==="porsche"?"01 · PORSCHE 911 GT3 RS":o.textContent.replace(/ · LOCKED.*$/,""))+(ok?"":" · LOCKED — LV "+req.level+" / "+req.points+" PTS")});if(!isCarUnlocked(car)){car="porsche";select.value="porsche"}else select.value=car;$("carGate").textContent="UNLOCKED "+Object.keys(carUnlocks).filter(isCarUnlocked).length+" / 10 VEHICLES · NEXT: "+(Object.entries(carUnlocks).filter(([id])=>!isCarUnlocked(id)).sort((a,b)=>a[1].level-b[1].level)[0]?.[0]?.toUpperCase()||"ALL VEHICLES UNLOCKED");$("careerStats").textContent="LEVEL "+playerLevel()+" · "+points+" POINTS";let req=carUnlocks[car];$("carInfo").textContent=carSpecs[car].name+" — "+carSpecs[car].desc+" Warna kustom diterapkan langsung. Kendaraan terkunci perlu memenuhi level dan poin."}
+function renderTracks(){ $("tracks").innerHTML="";circuits.forEach((t,i)=>{let b=document.createElement("button");b.className="track"+(i===selected?" active":"");b.disabled=i>=unlocked;b.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+t[0]+' — '+t[1]+'</strong><small>'+t[2]+'</small></span><span class="lock">'+(i<unlocked?"✓":"LOCK")+'</span>';b.onclick=()=>{selected=i;syncTrack();renderTracks();draw()};$("tracks").append(b)});$("progress").style.width=(unlocked/30*100)+"%"}
 function syncTrack(){$("trackTitle").textContent=String(selected+1).padStart(2,"0")+" / "+circuits[selected][0].toUpperCase()+" — "+circuits[selected][1].toUpperCase()}
 function point(a,r=0){return{x:500+(trackRadius.x+r)*Math.cos(a),y:300+(trackRadius.y+r*.62)*Math.sin(a)}}
 function drawCar(a,r,color,scale=1){let p=point(a,r);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a+Math.PI/2);ctx.scale(scale,scale);ctx.fillStyle="#05090e";ctx.fillRect(-15,-24,30,48);ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-12,-22,24,44,7);ctx.fill();ctx.fillStyle="#152638";ctx.fillRect(-9,-9,18,13);ctx.fillStyle="#d9f9ff";ctx.fillRect(-9,-19,5,3);ctx.fillRect(4,-19,5,3);ctx.fillStyle="#ff6a60";ctx.fillRect(-9,17,5,3);ctx.fillRect(4,17,5,3);ctx.restore()}
@@ -52,4 +72,52 @@ hud();$("position").textContent="1 / 4";draw();raf=requestAnimationFrame(loop)}
 $("start").onclick=start;function updateCar(){let requested=$("car").value;if(!isCarUnlocked(requested)){requested=car;$("car").value=car}car=requested;carColor=$("carColor").value;let spec=carSpecs[car];$("carInfo").textContent=spec.name+" — "+spec.desc+" Warna kustom diterapkan langsung.";draw()}$("car").onchange=updateCar;$("carColor").oninput=()=>{carColor=$("carColor").value;draw()};refreshGarage();updateCar();window.addEventListener("keydown",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();if(k==="Escape"){pause();return}keys[k]=true});window.addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});document.querySelectorAll("[data-key]").forEach(b=>{let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 renderTracks();syncTrack();draw();hud();
 })();
-</script></body></html>
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module">
+import { VanndikNetworkHost } from "./network/network-client.js";
+const SIGNAL_URL = "wss://vanndik-territories-signal.dickv940.workers.dev";
+const $net = id => document.getElementById(id);
+let network = null, invitation = "";
+function networkStatus(status) {
+  const labels = { waiting:"ONLINE · WAITING FOR PLAYERS", playing:"PEER CONNECTED", error:"SIGNALING ERROR", disconnected:"CONNECTION LOST", closed:"ROOM CLOSED", "peer-error":"PEER CONNECTION ISSUE" };
+  $net("networkStatus").textContent = "STATUS: " + (labels[status] || status.toUpperCase());
+}
+$net("createRoom").addEventListener("click", async () => {
+  const button = $net("createRoom"); button.disabled = true; button.textContent = "CREATING ROOM…";
+  try {
+    network = new VanndikNetworkHost({
+      signalUrl: SIGNAL_URL,
+      onStatus: networkStatus,
+      onPlayers: count => { $net("controllerCount").textContent = count + " / 6 CONTROLLERS CONNECTED"; },
+      onInput: (peerId, payload) => {
+        window.dispatchEvent(new CustomEvent("vanndik-controller-input", { detail: { peerId, ...payload } }));
+      }
+    });
+    const room = await network.createRoom();
+    invitation = room.inviteUrl;
+    $net("roomInvite").hidden = false;
+    $net("roomCode").textContent = "ROOM " + room.room;
+    $net("inviteLink").href = invitation; $net("inviteLink").textContent = invitation;
+    $net("roomQr").innerHTML = "";
+    if (window.QRCode) new QRCode($net("roomQr"), { text: invitation, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+    else $net("roomQr").textContent = "QR library unavailable. Use invitation link.";
+    networkStatus("waiting");
+    button.textContent = "ROOM CREATED";
+  } catch (error) {
+    networkStatus("error"); $net("networkStatus").textContent = "STATUS: " + (error.message || "Unable to create room");
+    button.disabled = false; button.textContent = "RETRY CREATE ROOM";
+  }
+});
+$net("copyInvite").addEventListener("click", async () => {
+  if (!invitation) return;
+  try { await navigator.clipboard.writeText(invitation); $net("copyInvite").textContent = "LINK COPIED"; }
+  catch { $net("copyInvite").textContent = "COPY NOT AVAILABLE"; }
+});
+$net("closeRoom").addEventListener("click", () => {
+  network?.close(); network = null; invitation = "";
+  $net("roomInvite").hidden = true; $net("createRoom").disabled = false; $net("createRoom").textContent = "CREATE ONLINE ROOM";
+  networkStatus("closed");
+});
+</script>
+</body></html>
