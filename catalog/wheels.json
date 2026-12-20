@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "wheel-forged-5-spoke",
+      "name": "Forged 5 Spoke",
+      "model": "/assets/wheels/forged-5-spoke.glb",
+      "unlock": {
+        "type": "default"
+      }
+    },
+    {
+      "id": "wheel-split-7-spoke",
+      "name": "Split 7 Spoke",
+      "model": "/assets/wheels/split-7-spoke.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 350
+      }
+    },
+    {
+      "id": "wheel-aero-disc",
+      "name": "Aero Disc",
+      "model": "/assets/wheels/aero-disc.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 450
+      }
+    },
+    {
+      "id": "wheel-deep-dish",
+      "name": "Deep Dish",
+      "model": "/assets/wheels/deep-dish.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 550
+      }
+    },
+    {
+      "id": "wheel-track-multi-spoke",
+      "name": "Track Multi Spoke",
+      "model": "/assets/wheels/track-multi-spoke.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 650
+      }
+    },
+    {
+      "id": "wheel-carbon-turbine",
+      "name": "Carbon Turbine",
+      "model": "/assets/wheels/carbon-turbine.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 750
+      }
+    }
+  ]
+}
