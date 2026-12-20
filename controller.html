@@ -13,7 +13,7 @@
 <script>
 (() => {
 const params = new URLSearchParams(location.search), roomParam = params.get("room"), tokenParam = params.get("token");
-const SIGNAL_URL = params.get("signal") || "wss://vanndik-territories-signal.YOUR-SUBDOMAIN.workers.dev";
+const SIGNAL_URL = params.get("signal") || "wss://vanndik-territories-signal.dickv940.workers.dev";
 const $ = id => document.getElementById(id);
 let ws, pc, channel, peerId = crypto.randomUUID(), state = {left:false,right:false,gas:false,brake:false,boost:false,handbrake:false};
 const send = (type,data={}) => { if(ws?.readyState===WebSocket.OPEN) ws.send(JSON.stringify({type,...data})); };
