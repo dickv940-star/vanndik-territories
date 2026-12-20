@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "helmet-carbon-black",
+      "name": "Carbon Black",
+      "model": "/assets/helmets/carbon-black.glb",
+      "unlock": {
+        "type": "default"
+      }
+    },
+    {
+      "id": "helmet-arctic-white",
+      "name": "Arctic White",
+      "model": "/assets/helmets/arctic-white.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 450
+      }
+    },
+    {
+      "id": "helmet-racing-red",
+      "name": "Racing Red",
+      "model": "/assets/helmets/racing-red.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 600
+      }
+    },
+    {
+      "id": "helmet-midnight-blue",
+      "name": "Midnight Blue",
+      "model": "/assets/helmets/midnight-blue.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 750
+      }
+    },
+    {
+      "id": "helmet-gold-visor",
+      "name": "Gold Visor",
+      "model": "/assets/helmets/gold-visor.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 900
+      }
+    },
+    {
+      "id": "helmet-neon-cyan",
+      "name": "Neon Cyan",
+      "model": "/assets/helmets/neon-cyan.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 1050
+      }
+    }
+  ]
+}
