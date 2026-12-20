@@ -2,8 +2,8 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/health") return Response.json({ ok: true, service: "VANNDIK TERRITORIES controller relay", maxPlayers: 6, transport: "WebSocket" });
-    const match = url.pathname.match(/^\\/signal\\/([A-Z0-9]{6,16})$/i);
-    if (!match) return new Response("VANNDIK TERRITORIES controller relay");
+    const roomCode = url.pathname.split("/")[2];
+    if (url.pathname.split("/").length !== 3 || !/^[A-Z0-9]{6,16}$/i.test(roomCode || "")) return new Response("VANNDIK TERRITORIES controller relay");
     if (request.headers.get("Upgrade") !== "websocket") return new Response("WebSocket upgrade required", { status: 426 });
     return env.ROOMS.get(env.ROOMS.idFromName(roomCode.toUpperCase())).fetch(request);
   },
