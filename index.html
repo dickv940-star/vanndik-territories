@@ -76,7 +76,12 @@ function refreshGarage(){
  const spec=getCarSpec();$("carInfo").textContent=spec.name+" — "+spec.desc+" Paint and tuning apply to the selected vehicle.";
 }
 window.addEventListener("vanndik-catalogs-ready",()=>{const levels=window.__vanndikCatalogs?.levels;if(!Array.isArray(levels)||levels.length!==30)return;circuits=levels.map(x=>[x.name,x.environment.toUpperCase(),x.championship]);selected=Math.min(selected,29);refreshGarage();renderTracks();syncTrack();draw();});
-function renderTracks(){ $("tracks").innerHTML="";circuits.forEach((t,i)=>{let b=document.createElement("button");b.className="track"+(i===selected?" active":"");b.disabled=i>=unlocked;b.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+t[0]+' — '+t[1]+'</strong><small>'+t[2]+'</small></span><span class="lock">'+(i<unlocked?"✓":"LOCK")+'</span>';b.onclick=()=>{selected=i;syncTrack();renderTracks();draw()};$("tracks").append(b)});$("progress").style.width=(unlocked/30*100)+"%"}
+function renderTracks(){
+ $("tracks").innerHTML="";let records={};try{records=JSON.parse(localStorage.getItem("vt_level_records")||"{}")}catch{}
+ circuits.forEach((t,i)=>{let b=document.createElement("button"),key="level-"+String(i+1).padStart(2,"0"),rec=records[key];b.className="track"+(i===selected?" active":"");b.disabled=i>=unlocked;
+ b.innerHTML="<span class=\"num\">"+String(i+1).padStart(2,"0")+"</span><span><strong>"+t[0]+" — "+t[1]+"</strong><small>"+t[2]+(rec?" · "+"★".repeat(rec.stars)+" · BEST "+fmt(rec.best):" · NOT CLEARED")+"</small></span><span class=\"lock\">"+(i<unlocked?"✓":"LOCK")+"</span>";
+ b.onclick=()=>{selected=i;syncTrack();renderTracks();draw()};$("tracks").append(b)});$("progress").style.width=(unlocked/30*100)+"%";
+}
 function syncTrack(){$("trackTitle").textContent=String(selected+1).padStart(2,"0")+" / "+circuits[selected][0].toUpperCase()+" — "+circuits[selected][1].toUpperCase()}
 function point(a,r=0){return{x:500+(trackRadius.x+r)*Math.cos(a),y:300+(trackRadius.y+r*.62)*Math.sin(a)}}
 function drawCar(a,r,color,scale=1){let p=point(a,r);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a+Math.PI/2);ctx.scale(scale,scale);ctx.fillStyle="#05090e";ctx.fillRect(-15,-24,30,48);ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-12,-22,24,44,7);ctx.fill();ctx.fillStyle="#152638";ctx.fillRect(-9,-9,18,13);ctx.fillStyle="#d9f9ff";ctx.fillRect(-9,-19,5,3);ctx.fillRect(4,-19,5,3);ctx.fillStyle="#ff6a60";ctx.fillRect(-9,17,5,3);ctx.fillRect(4,17,5,3);ctx.restore()}
@@ -138,7 +143,7 @@ if(remoteSeats.length){
  const focus=multiCars[(remoteSeats.find(p=>p.seat===1)||remoteSeats[0]).seat-1];
  lap=focus.lap;best=focus.best;
  $("position").textContent=(ordered.findIndex(p=>p.seat===(remoteSeats.find(x=>x.seat===1)||remoteSeats[0]).seat)+1)+" / "+remoteSeats.length;
- if(remoteSeats.every(p=>multiCars[p.seat-1]?.lap>=targetLaps())){lap=3;hud();draw();end();return;}
+ if(remoteSeats.every(p=>multiCars[p.seat-1]?.lap>=targetLaps())){lap=targetLaps();hud();draw();end();return;}
 }else{
  let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s,left=keys.left||keys.ArrowLeft||keys.a,right=keys.right||keys.ArrowRight||keys.d;
  let spec=getCarSpec(),mods=tuningMods(),max=spec.max*mods.speed,acc=spec.acc*mods.acc;speed+=((gas?acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;speed=Math.max(0,Math.min(max,speed));angle+=((left?-1:0)+(right?1:0))*(1.3+speed*.12)*spec.handling*mods.handling*dt;angle+=speed/270*dt;
