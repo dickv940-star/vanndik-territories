@@ -28,7 +28,7 @@ export class VanndikNetworkHost {
   }
   handleMessage(m) {
     if (m.type === "player-joined") { this.players.set(m.peerId,{seat:m.seat}); this.onPlayers(this.players.size, Array.from(this.players.entries()).map(([peerId,p])=>({peerId,seat:p.seat}))); this.onStatus("playing"); }
-    if (m.type === "player-left") { this.players.delete(m.peerId); this.onPlayers(this.players.size); }
+    if (m.type === "player-left") { this.players.delete(m.peerId); this.onPlayers(this.players.size, Array.from(this.players.entries()).map(([peerId,p])=>({peerId,seat:p.seat}))); }
     if (m.type === "input") this.onInput(m.peerId,{seat:m.seat,state:m.state,timestamp:m.timestamp});
   }
   broadcastState(state) { if(this.ws?.readyState===WebSocket.OPEN)this.ws.send(JSON.stringify({type:"race-state",state})); }
