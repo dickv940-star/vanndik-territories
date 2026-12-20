@@ -352,7 +352,7 @@ const gltfLoader=new GLTFLoader();let customCarRoot=null,lastCarAsset="",customC
 async function loadCatalogCar(index){
  const item=window.__vanndikCatalogs?.cars?.[index];if(!item?.model||lastCarAsset===item.model)return;lastCarAsset=item.model;
  try{
-  const gltf=await gltfLoader.loadAsync(item.model),root=gltf.scene;
+  const assetUrl=new URL(item.model.replace(/^\\/+/,""),document.baseURI).href;const gltf=await gltfLoader.loadAsync(assetUrl),root=gltf.scene;
   const bounds=new THREE.Box3().setFromObject(root),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
   const scale=4.25/Math.max(size.x,size.z,0.1);root.scale.setScalar(scale);root.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material&&/body|paint|shell/i.test(o.material.name||"")){o.material=o.material.clone();o.material.color.set("#65e6ed");}}});
