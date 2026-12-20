@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "graphics": {
+    "quality": "auto",
+    "options": [
+      "low",
+      "medium",
+      "high",
+      "ultra"
+    ],
+    "resolutionScale": 1,
+    "shadows": true,
+    "motionBlur": false,
+    "frameRateLimit": 60
+  },
+  "audio": {
+    "master": 0.8,
+    "engine": 0.9,
+    "music": 0.45,
+    "environment": 0.55,
+    "tires": 0.7,
+    "collision": 0.7,
+    "ui": 0.65
+  },
+  "controls": {
+    "keyboard": {
+      "accelerate": [
+        "W",
+        "ArrowUp"
+      ],
+      "brake": [
+        "S",
+        "ArrowDown"
+      ],
+      "left": [
+        "A",
+        "ArrowLeft"
+      ],
+      "right": [
+        "D",
+        "ArrowRight"
+      ],
+      "pause": [
+        "Escape"
+      ]
+    },
+    "steeringSensitivity": 1,
+    "touchLayout": "default"
+  },
+  "camera": {
+    "default": "chase",
+    "available": [
+      "chase",
+      "overhead",
+      "cockpit",
+      "hood"
+    ]
+  }
+}
