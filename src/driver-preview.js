@@ -21,7 +21,7 @@ function fallbackAvatar(){
  return root;
 }
 function normalize(model,height){const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3()),scale=height/Math.max(size.y,.01);model.scale.setScalar(scale);model.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);return model}
-async function loadAsset(path,height){if(!path)return null;const url=new URL(path.replace(/^\\/+/,""),document.baseURI).href;const gltf=await loader.loadAsync(url);return normalize(gltf.scene,height)}
+async function loadAsset(path,height){if(!path)return null;const url=new URL(path.replace(/^\/+/, ""),document.baseURI).href;const gltf=await loader.loadAsync(url);return normalize(gltf.scene,height)}
 function replaceAvatar(root){if(avatar)scene.remove(avatar);avatar=root;scene.add(root)}
 async function update(){
  if(busy||!catalogs)return;busy=true;
