@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "driver-vanndik-candidate-01",
+      "name": "The Candidate",
+      "role": "player-default",
+      "model": "/assets/drivers/candidate-01.glb",
+      "unlock": {
+        "type": "default"
+      }
+    },
+    {
+      "id": "driver-alex-morgan",
+      "name": "Alex Morgan",
+      "role": "rookie-driver",
+      "model": "/assets/drivers/alex-morgan.glb",
+      "unlock": {
+        "type": "career",
+        "level": 3
+      }
+    },
+    {
+      "id": "driver-maya-chen",
+      "name": "Maya Chen",
+      "role": "elite-driver",
+      "model": "/assets/drivers/maya-chen.glb",
+      "unlock": {
+        "type": "career",
+        "level": 8
+      }
+    },
+    {
+      "id": "driver-noah-reyes",
+      "name": "Noah Reyes",
+      "role": "pro-driver",
+      "model": "/assets/drivers/noah-reyes.glb",
+      "unlock": {
+        "type": "coins",
+        "value": 1200
+      }
+    }
+  ]
+}
