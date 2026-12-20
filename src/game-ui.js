@@ -16,6 +16,7 @@ hub.innerHTML='<nav class="vt-tabs"><button class="vt-tab" data-tab="garage" ari
 document.querySelector(".hero").insertAdjacentElement("afterend",hub);
 function tab(name){hub.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));hub.querySelectorAll("[data-view]").forEach(v=>v.hidden=v.dataset.view!==name)}
 hub.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+window.addEventListener("vanndik-race-start",()=>{$("vt-mode").disabled=true});window.addEventListener("vanndik-race-end",()=>{$("vt-mode").disabled=false});
 function addOptions(id,items,chosen){const el=$(id);el.replaceChildren();items.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;el.append(o)});el.value=chosen;if(!el.value&&el.options.length)el.selectedIndex=0;return el}
 function card(title,sub,button,disabled,handler){const el=document.createElement("article");el.className="vt-tile";const b=document.createElement("b");b.textContent=title;const s=document.createElement("small");s.textContent=sub;const a=document.createElement("button");a.className="vt-action";a.textContent=button;a.disabled=disabled;a.addEventListener("click",handler);el.append(b,s,a);return el}
 try {
