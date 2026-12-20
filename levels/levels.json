@@ -1,0 +1,2676 @@
+{
+  "schemaVersion": 1,
+  "game": "VANNDIK TERRITORIES: THE ULTIMATE DRIVER TRIAL",
+  "items": [
+    {
+      "id": "level-01",
+      "number": 1,
+      "name": "Downtown Circuit",
+      "championship": "Rookie Championship",
+      "timeOfDay": "day",
+      "environment": "city",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.861,
+            0.5
+          ],
+          [
+            0.8432,
+            0.6211
+          ],
+          [
+            0.6542,
+            0.6557
+          ],
+          [
+            0.5,
+            0.7017
+          ],
+          [
+            0.3839,
+            0.6856
+          ],
+          [
+            0.2843,
+            0.592
+          ],
+          [
+            0.2141,
+            0.5
+          ],
+          [
+            0.176,
+            0.3735
+          ],
+          [
+            0.3054,
+            0.2451
+          ],
+          [
+            0.5,
+            0.313
+          ],
+          [
+            0.5916,
+            0.3872
+          ],
+          [
+            0.6938,
+            0.4085
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 155,
+        "difficulty": 1,
+        "laps": 3,
+        "stars": [
+          185,
+          170,
+          155
+        ]
+      },
+      "features": {
+        "traffic": false,
+        "driftZones": false,
+        "hazards": false,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 285,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 0
+      },
+      "description": "Downtown grid"
+    },
+    {
+      "id": "level-02",
+      "number": 2,
+      "name": "Skyline Boulevard",
+      "championship": "Rookie Championship",
+      "timeOfDay": "day",
+      "environment": "city",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.8953,
+            0.5
+          ],
+          [
+            0.8468,
+            0.6169
+          ],
+          [
+            0.6412,
+            0.6525
+          ],
+          [
+            0.5,
+            0.6924
+          ],
+          [
+            0.3874,
+            0.6753
+          ],
+          [
+            0.2476,
+            0.5986
+          ],
+          [
+            0.1879,
+            0.5
+          ],
+          [
+            0.1818,
+            0.3705
+          ],
+          [
+            0.3236,
+            0.2659
+          ],
+          [
+            0.5,
+            0.3295
+          ],
+          [
+            0.5961,
+            0.3782
+          ],
+          [
+            0.7042,
+            0.4037
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 160,
+        "difficulty": 1,
+        "laps": 3,
+        "stars": [
+          190,
+          175,
+          160
+        ]
+      },
+      "features": {
+        "traffic": false,
+        "driftZones": false,
+        "hazards": false,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 320,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 1
+      },
+      "description": "Elevated boulevard"
+    },
+    {
+      "id": "level-03",
+      "number": 3,
+      "name": "City Grand Prix",
+      "championship": "Rookie Championship",
+      "timeOfDay": "day",
+      "environment": "city",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.9213,
+            0.5
+          ],
+          [
+            0.8336,
+            0.6104
+          ],
+          [
+            0.6303,
+            0.6537
+          ],
+          [
+            0.5,
+            0.6814
+          ],
+          [
+            0.3856,
+            0.6682
+          ],
+          [
+            0.2066,
+            0.6059
+          ],
+          [
+            0.1696,
+            0.5
+          ],
+          [
+            0.1941,
+            0.37
+          ],
+          [
+            0.3462,
+            0.2948
+          ],
+          [
+            0.5,
+            0.3378
+          ],
+          [
+            0.6055,
+            0.3629
+          ],
+          [
+            0.7191,
+            0.3984
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 165,
+        "difficulty": 1,
+        "laps": 3,
+        "stars": [
+          195,
+          180,
+          165
+        ]
+      },
+      "features": {
+        "traffic": false,
+        "driftZones": false,
+        "hazards": false,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 355,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 2
+      },
+      "description": "Grand prix street loop"
+    },
+    {
+      "id": "level-04",
+      "number": 4,
+      "name": "Riverside Highway",
+      "championship": "Rookie Championship",
+      "timeOfDay": "day",
+      "environment": "river",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.9327,
+            0.5
+          ],
+          [
+            0.8073,
+            0.603
+          ],
+          [
+            0.623,
+            0.6596
+          ],
+          [
+            0.5,
+            0.6698
+          ],
+          [
+            0.3778,
+            0.6656
+          ],
+          [
+            0.1677,
+            0.6133
+          ],
+          [
+            0.1606,
+            0.5
+          ],
+          [
+            0.2121,
+            0.3725
+          ],
+          [
+            0.3698,
+            0.3269
+          ],
+          [
+            0.5,
+            0.3367
+          ],
+          [
+            0.6185,
+            0.3432
+          ],
+          [
+            0.7378,
+            0.3929
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 170,
+        "difficulty": 2,
+        "laps": 3,
+        "stars": [
+          200,
+          185,
+          170
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": false,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 390,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 3
+      },
+      "description": "River highway"
+    },
+    {
+      "id": "level-05",
+      "number": 5,
+      "name": "Urban Speedway",
+      "championship": "Rookie Championship",
+      "timeOfDay": "day",
+      "environment": "city",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.8928,
+            0.5
+          ],
+          [
+            0.7999,
+            0.6051
+          ],
+          [
+            0.61,
+            0.656
+          ],
+          [
+            0.5,
+            0.6661
+          ],
+          [
+            0.3609,
+            0.6716
+          ],
+          [
+            0.1579,
+            0.6134
+          ],
+          [
+            0.1282,
+            0.5
+          ],
+          [
+            0.2601,
+            0.3901
+          ],
+          [
+            0.3814,
+            0.3444
+          ],
+          [
+            0.5,
+            0.3309
+          ],
+          [
+            0.63,
+            0.3267
+          ],
+          [
+            0.7786,
+            0.3792
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 175,
+        "difficulty": 2,
+        "laps": 3,
+        "stars": [
+          205,
+          190,
+          175
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": false,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 425,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 4
+      },
+      "description": "High-speed urban oval"
+    },
+    {
+      "id": "level-06",
+      "number": 6,
+      "name": "Sunset Mountain",
+      "championship": "Street Racing Championship",
+      "timeOfDay": "sunset",
+      "environment": "mountain",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.871,
+            0.5
+          ],
+          [
+            0.7658,
+            0.5999
+          ],
+          [
+            0.6086,
+            0.6652
+          ],
+          [
+            0.5,
+            0.666
+          ],
+          [
+            0.3484,
+            0.6703
+          ],
+          [
+            0.1362,
+            0.6211
+          ],
+          [
+            0.1403,
+            0.5
+          ],
+          [
+            0.2837,
+            0.3986
+          ],
+          [
+            0.3959,
+            0.3664
+          ],
+          [
+            0.5,
+            0.3174
+          ],
+          [
+            0.6503,
+            0.2998
+          ],
+          [
+            0.792,
+            0.3787
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 180,
+        "difficulty": 2,
+        "laps": 3,
+        "stars": [
+          210,
+          195,
+          180
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 460,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 5
+      },
+      "description": "Mountain switchbacks"
+    },
+    {
+      "id": "level-07",
+      "number": 7,
+      "name": "Desert Highway",
+      "championship": "Street Racing Championship",
+      "timeOfDay": "sunset",
+      "environment": "desert",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.8358,
+            0.5
+          ],
+          [
+            0.7341,
+            0.5959
+          ],
+          [
+            0.6125,
+            0.6783
+          ],
+          [
+            0.5,
+            0.6677
+          ],
+          [
+            0.3341,
+            0.6724
+          ],
+          [
+            0.1322,
+            0.6267
+          ],
+          [
+            0.1592,
+            0.5
+          ],
+          [
+            0.3041,
+            0.4074
+          ],
+          [
+            0.4056,
+            0.3822
+          ],
+          [
+            0.5,
+            0.2957
+          ],
+          [
+            0.6689,
+            0.2773
+          ],
+          [
+            0.8015,
+            0.3801
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 185,
+        "difficulty": 3,
+        "laps": 3,
+        "stars": [
+          215,
+          200,
+          185
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 495,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 6
+      },
+      "description": "Long desert straights"
+    },
+    {
+      "id": "level-08",
+      "number": 8,
+      "name": "Canyon Drift",
+      "championship": "Street Racing Championship",
+      "timeOfDay": "sunset",
+      "environment": "canyon",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.7915,
+            0.5
+          ],
+          [
+            0.7099,
+            0.5938
+          ],
+          [
+            0.6208,
+            0.693
+          ],
+          [
+            0.5,
+            0.6712
+          ],
+          [
+            0.3204,
+            0.6771
+          ],
+          [
+            0.1472,
+            0.6286
+          ],
+          [
+            0.1801,
+            0.5
+          ],
+          [
+            0.3201,
+            0.4157
+          ],
+          [
+            0.4093,
+            0.39
+          ],
+          [
+            0.5,
+            0.2689
+          ],
+          [
+            0.6831,
+            0.2623
+          ],
+          [
+            0.8057,
+            0.3831
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 190,
+        "difficulty": 3,
+        "laps": 3,
+        "stars": [
+          220,
+          205,
+          190
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": true,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 530,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 7
+      },
+      "description": "Tight canyon hairpins"
+    },
+    {
+      "id": "level-09",
+      "number": 9,
+      "name": "Golden Valley",
+      "championship": "Street Racing Championship",
+      "timeOfDay": "sunset",
+      "environment": "valley",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.7443,
+            0.5
+          ],
+          [
+            0.6961,
+            0.5945
+          ],
+          [
+            0.6324,
+            0.7062
+          ],
+          [
+            0.5,
+            0.6765
+          ],
+          [
+            0.3104,
+            0.6834
+          ],
+          [
+            0.1784,
+            0.626
+          ],
+          [
+            0.1991,
+            0.5
+          ],
+          [
+            0.3308,
+            0.4228
+          ],
+          [
+            0.4061,
+            0.3888
+          ],
+          [
+            0.5,
+            0.2415
+          ],
+          [
+            0.6914,
+            0.2565
+          ],
+          [
+            0.8039,
+            0.3873
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 195,
+        "difficulty": 3,
+        "laps": 3,
+        "stars": [
+          225,
+          210,
+          195
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 565,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 8
+      },
+      "description": "Rolling valley bends"
+    },
+    {
+      "id": "level-10",
+      "number": 10,
+      "name": "Coastal Sunset",
+      "championship": "Street Racing Championship",
+      "timeOfDay": "sunset",
+      "environment": "coast",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.7156,
+            0.5
+          ],
+          [
+            0.693,
+            0.598
+          ],
+          [
+            0.6392,
+            0.7052
+          ],
+          [
+            0.5,
+            0.7008
+          ],
+          [
+            0.3236,
+            0.6734
+          ],
+          [
+            0.1952,
+            0.629
+          ],
+          [
+            0.2284,
+            0.5
+          ],
+          [
+            0.3347,
+            0.4277
+          ],
+          [
+            0.3891,
+            0.3708
+          ],
+          [
+            0.5,
+            0.2386
+          ],
+          [
+            0.7099,
+            0.2389
+          ],
+          [
+            0.7716,
+            0.401
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 200,
+        "difficulty": 4,
+        "laps": 3,
+        "stars": [
+          230,
+          215,
+          200
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 600,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 9
+      },
+      "description": "Coastal cliff road"
+    },
+    {
+      "id": "level-11",
+      "number": 11,
+      "name": "Neon City",
+      "championship": "Night Racing Championship",
+      "timeOfDay": "night",
+      "environment": "city",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.6871,
+            0.5
+          ],
+          [
+            0.6942,
+            0.6009
+          ],
+          [
+            0.6571,
+            0.7148
+          ],
+          [
+            0.5,
+            0.7052
+          ],
+          [
+            0.3268,
+            0.6787
+          ],
+          [
+            0.237,
+            0.62
+          ],
+          [
+            0.2435,
+            0.5
+          ],
+          [
+            0.3247,
+            0.4273
+          ],
+          [
+            0.3767,
+            0.357
+          ],
+          [
+            0.5,
+            0.2215
+          ],
+          [
+            0.7044,
+            0.2514
+          ],
+          [
+            0.7562,
+            0.4067
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 205,
+        "difficulty": 4,
+        "laps": 3,
+        "stars": [
+          235,
+          220,
+          205
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 635,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 10
+      },
+      "description": "Neon downtown grid"
+    },
+    {
+      "id": "level-12",
+      "number": 12,
+      "name": "Midnight Boulevard",
+      "championship": "Night Racing Championship",
+      "timeOfDay": "night",
+      "environment": "boulevard",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.6682,
+            0.5
+          ],
+          [
+            0.7065,
+            0.6064
+          ],
+          [
+            0.6733,
+            0.7171
+          ],
+          [
+            0.5,
+            0.7114
+          ],
+          [
+            0.336,
+            0.6818
+          ],
+          [
+            0.2777,
+            0.6082
+          ],
+          [
+            0.2494,
+            0.5
+          ],
+          [
+            0.3084,
+            0.4246
+          ],
+          [
+            0.3595,
+            0.3362
+          ],
+          [
+            0.5,
+            0.2165
+          ],
+          [
+            0.6927,
+            0.2705
+          ],
+          [
+            0.7403,
+            0.4107
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 210,
+        "difficulty": 4,
+        "laps": 3,
+        "stars": [
+          240,
+          225,
+          210
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 670,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 11
+      },
+      "description": "Wide boulevard"
+    },
+    {
+      "id": "level-13",
+      "number": 13,
+      "name": "Night Expressway",
+      "championship": "Night Racing Championship",
+      "timeOfDay": "night",
+      "environment": "highway",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.6615,
+            0.5
+          ],
+          [
+            0.7277,
+            0.6132
+          ],
+          [
+            0.6853,
+            0.7124
+          ],
+          [
+            0.5,
+            0.7202
+          ],
+          [
+            0.3505,
+            0.6806
+          ],
+          [
+            0.3111,
+            0.5962
+          ],
+          [
+            0.247,
+            0.5
+          ],
+          [
+            0.286,
+            0.4195
+          ],
+          [
+            0.3398,
+            0.3106
+          ],
+          [
+            0.5,
+            0.2259
+          ],
+          [
+            0.6776,
+            0.2919
+          ],
+          [
+            0.7253,
+            0.4131
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 215,
+        "difficulty": 5,
+        "laps": 3,
+        "stars": [
+          245,
+          230,
+          215
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 705,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 12
+      },
+      "description": "Multi-lane expressway"
+    },
+    {
+      "id": "level-14",
+      "number": 14,
+      "name": "Cyber District",
+      "championship": "Night Racing Championship",
+      "timeOfDay": "night",
+      "environment": "cyber-city",
+      "weather": "rain",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.6691,
+            0.5
+          ],
+          [
+            0.7542,
+            0.6193
+          ],
+          [
+            0.6911,
+            0.7024
+          ],
+          [
+            0.5,
+            0.7314
+          ],
+          [
+            0.3681,
+            0.6742
+          ],
+          [
+            0.3334,
+            0.5866
+          ],
+          [
+            0.2379,
+            0.5
+          ],
+          [
+            0.2585,
+            0.4115
+          ],
+          [
+            0.3205,
+            0.2837
+          ],
+          [
+            0.5,
+            0.2485
+          ],
+          [
+            0.6619,
+            0.3121
+          ],
+          [
+            0.7125,
+            0.4138
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 220,
+        "difficulty": 5,
+        "laps": 3,
+        "stars": [
+          250,
+          235,
+          220
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": true,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 740,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 13
+      },
+      "description": "Wet neon technical route"
+    },
+    {
+      "id": "level-15",
+      "number": 15,
+      "name": "Moonlight Harbor",
+      "championship": "Night Racing Championship",
+      "timeOfDay": "night",
+      "environment": "harbor",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.7103,
+            0.5
+          ],
+          [
+            0.7553,
+            0.6115
+          ],
+          [
+            0.7065,
+            0.7063
+          ],
+          [
+            0.5,
+            0.7291
+          ],
+          [
+            0.3814,
+            0.6699
+          ],
+          [
+            0.338,
+            0.5833
+          ],
+          [
+            0.2427,
+            0.5
+          ],
+          [
+            0.2016,
+            0.3915
+          ],
+          [
+            0.322,
+            0.2807
+          ],
+          [
+            0.5,
+            0.2625
+          ],
+          [
+            0.6431,
+            0.3338
+          ],
+          [
+            0.6987,
+            0.415
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 225,
+        "difficulty": 5,
+        "laps": 3,
+        "stars": [
+          255,
+          240,
+          225
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 775,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 14
+      },
+      "description": "Harbor-side loop"
+    },
+    {
+      "id": "level-16",
+      "number": 16,
+      "name": "Foggy Mountain",
+      "championship": "Dawn Racing Championship",
+      "timeOfDay": "dawn",
+      "environment": "mountain",
+      "weather": "fog",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.7405,
+            0.5
+          ],
+          [
+            0.7802,
+            0.6132
+          ],
+          [
+            0.6994,
+            0.6934
+          ],
+          [
+            0.5,
+            0.736
+          ],
+          [
+            0.3929,
+            0.6637
+          ],
+          [
+            0.3418,
+            0.5781
+          ],
+          [
+            0.2201,
+            0.5
+          ],
+          [
+            0.1729,
+            0.3798
+          ],
+          [
+            0.3146,
+            0.2663
+          ],
+          [
+            0.5,
+            0.2939
+          ],
+          [
+            0.6278,
+            0.3499
+          ],
+          [
+            0.702,
+            0.4093
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 230,
+        "difficulty": 6,
+        "laps": 3,
+        "stars": [
+          260,
+          245,
+          230
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 810,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 15
+      },
+      "description": "Foggy climbing road"
+    },
+    {
+      "id": "level-17",
+      "number": 17,
+      "name": "Silent Highway",
+      "championship": "Dawn Racing Championship",
+      "timeOfDay": "dawn",
+      "environment": "highway",
+      "weather": "fog",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.8279,
+            0.5
+          ],
+          [
+            0.83,
+            0.6236
+          ],
+          [
+            0.6607,
+            0.6566
+          ],
+          [
+            0.5,
+            0.7167
+          ],
+          [
+            0.381,
+            0.689
+          ],
+          [
+            0.3056,
+            0.5897
+          ],
+          [
+            0.243,
+            0.5
+          ],
+          [
+            0.1822,
+            0.38
+          ],
+          [
+            0.2894,
+            0.2287
+          ],
+          [
+            0.5,
+            0.3012
+          ],
+          [
+            0.5971,
+            0.3834
+          ],
+          [
+            0.6836,
+            0.4147
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 235,
+        "difficulty": 6,
+        "laps": 3,
+        "stars": [
+          265,
+          250,
+          235
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 845,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 16
+      },
+      "description": "Quiet dawn expressway"
+    },
+    {
+      "id": "level-18",
+      "number": 18,
+      "name": "Sunrise Valley",
+      "championship": "Dawn Racing Championship",
+      "timeOfDay": "dawn",
+      "environment": "valley",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.8683,
+            0.5
+          ],
+          [
+            0.8454,
+            0.6214
+          ],
+          [
+            0.6495,
+            0.6515
+          ],
+          [
+            0.5,
+            0.7092
+          ],
+          [
+            0.3893,
+            0.6767
+          ],
+          [
+            0.2745,
+            0.5956
+          ],
+          [
+            0.2167,
+            0.5
+          ],
+          [
+            0.1776,
+            0.3738
+          ],
+          [
+            0.3028,
+            0.2413
+          ],
+          [
+            0.5,
+            0.3217
+          ],
+          [
+            0.5967,
+            0.3806
+          ],
+          [
+            0.687,
+            0.4117
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 240,
+        "difficulty": 6,
+        "laps": 3,
+        "stars": [
+          270,
+          255,
+          240
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 880,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 17
+      },
+      "description": "Sunrise valley sweepers"
+    },
+    {
+      "id": "level-19",
+      "number": 19,
+      "name": "Misty Forest",
+      "championship": "Dawn Racing Championship",
+      "timeOfDay": "dawn",
+      "environment": "forest",
+      "weather": "fog",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.9063,
+            0.5
+          ],
+          [
+            0.8437,
+            0.6156
+          ],
+          [
+            0.6387,
+            0.6507
+          ],
+          [
+            0.5,
+            0.6982
+          ],
+          [
+            0.3925,
+            0.6669
+          ],
+          [
+            0.2354,
+            0.6027
+          ],
+          [
+            0.195,
+            0.5
+          ],
+          [
+            0.1797,
+            0.3692
+          ],
+          [
+            0.3235,
+            0.2656
+          ],
+          [
+            0.5,
+            0.3358
+          ],
+          [
+            0.6016,
+            0.371
+          ],
+          [
+            0.6959,
+            0.4077
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 245,
+        "difficulty": 7,
+        "laps": 3,
+        "stars": [
+          275,
+          260,
+          245
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 915,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 18
+      },
+      "description": "Forest bends"
+    },
+    {
+      "id": "level-20",
+      "number": 20,
+      "name": "Dawn Grand Prix",
+      "championship": "Dawn Racing Championship",
+      "timeOfDay": "dawn",
+      "environment": "grand-prix",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.9041,
+            0.5
+          ],
+          [
+            0.8422,
+            0.6132
+          ],
+          [
+            0.6288,
+            0.653
+          ],
+          [
+            0.5,
+            0.6743
+          ],
+          [
+            0.3784,
+            0.6778
+          ],
+          [
+            0.2197,
+            0.6007
+          ],
+          [
+            0.1501,
+            0.5
+          ],
+          [
+            0.2054,
+            0.3744
+          ],
+          [
+            0.3471,
+            0.2959
+          ],
+          [
+            0.5,
+            0.3332
+          ],
+          [
+            0.5995,
+            0.3704
+          ],
+          [
+            0.7365,
+            0.3905
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 250,
+        "difficulty": 7,
+        "laps": 3,
+        "stars": [
+          280,
+          265,
+          250
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 950,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 19
+      },
+      "description": "Technical dawn GP"
+    },
+    {
+      "id": "level-21",
+      "number": 21,
+      "name": "Tropical Island",
+      "championship": "World Tour Championship",
+      "timeOfDay": "day",
+      "environment": "island",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.9122,
+            0.5
+          ],
+          [
+            0.8193,
+            0.6072
+          ],
+          [
+            0.6187,
+            0.6551
+          ],
+          [
+            0.5,
+            0.668
+          ],
+          [
+            0.3723,
+            0.672
+          ],
+          [
+            0.1802,
+            0.6087
+          ],
+          [
+            0.1397,
+            0.5
+          ],
+          [
+            0.2278,
+            0.3792
+          ],
+          [
+            0.3676,
+            0.324
+          ],
+          [
+            0.5,
+            0.3355
+          ],
+          [
+            0.6148,
+            0.348
+          ],
+          [
+            0.7544,
+            0.3857
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 255,
+        "difficulty": 7,
+        "laps": 3,
+        "stars": [
+          285,
+          270,
+          255
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 985,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 20
+      },
+      "description": "Island coastal loop"
+    },
+    {
+      "id": "level-22",
+      "number": 22,
+      "name": "Alpine Pass",
+      "championship": "World Tour Championship",
+      "timeOfDay": "day",
+      "environment": "alpine",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.904,
+            0.5
+          ],
+          [
+            0.7875,
+            0.6011
+          ],
+          [
+            0.6136,
+            0.6621
+          ],
+          [
+            0.5,
+            0.6631
+          ],
+          [
+            0.3613,
+            0.6699
+          ],
+          [
+            0.1485,
+            0.6164
+          ],
+          [
+            0.141,
+            0.5
+          ],
+          [
+            0.2519,
+            0.3861
+          ],
+          [
+            0.3865,
+            0.3513
+          ],
+          [
+            0.5,
+            0.3281
+          ],
+          [
+            0.6326,
+            0.3231
+          ],
+          [
+            0.7724,
+            0.3823
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 260,
+        "difficulty": 8,
+        "laps": 3,
+        "stars": [
+          290,
+          275,
+          260
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 1020,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 21
+      },
+      "description": "High-altitude pass"
+    },
+    {
+      "id": "level-23",
+      "number": 23,
+      "name": "Snow Mountain",
+      "championship": "World Tour Championship",
+      "timeOfDay": "dawn",
+      "environment": "snow",
+      "weather": "snow",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.8787,
+            0.5
+          ],
+          [
+            0.7536,
+            0.5959
+          ],
+          [
+            0.6135,
+            0.6734
+          ],
+          [
+            0.5,
+            0.6603
+          ],
+          [
+            0.3465,
+            0.6714
+          ],
+          [
+            0.1313,
+            0.623
+          ],
+          [
+            0.1514,
+            0.5
+          ],
+          [
+            0.2756,
+            0.3947
+          ],
+          [
+            0.4016,
+            0.3739
+          ],
+          [
+            0.5,
+            0.3114
+          ],
+          [
+            0.6508,
+            0.2992
+          ],
+          [
+            0.7889,
+            0.3804
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 265,
+        "difficulty": 8,
+        "laps": 3,
+        "stars": [
+          295,
+          280,
+          265
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 1055,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 22
+      },
+      "description": "Snow-covered mountain route"
+    },
+    {
+      "id": "level-24",
+      "number": 24,
+      "name": "Industrial Zone",
+      "championship": "World Tour Championship",
+      "timeOfDay": "day",
+      "environment": "industrial",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.8389,
+            0.5
+          ],
+          [
+            0.7239,
+            0.5923
+          ],
+          [
+            0.618,
+            0.6874
+          ],
+          [
+            0.5,
+            0.6602
+          ],
+          [
+            0.3299,
+            0.6758
+          ],
+          [
+            0.1328,
+            0.6269
+          ],
+          [
+            0.1668,
+            0.5
+          ],
+          [
+            0.2973,
+            0.4041
+          ],
+          [
+            0.4112,
+            0.3894
+          ],
+          [
+            0.5,
+            0.2872
+          ],
+          [
+            0.667,
+            0.28
+          ],
+          [
+            0.802,
+            0.3802
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 270,
+        "difficulty": 8,
+        "laps": 3,
+        "stars": [
+          300,
+          285,
+          270
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 1090,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 23
+      },
+      "description": "Industrial freight district"
+    },
+    {
+      "id": "level-25",
+      "number": 25,
+      "name": "Grand Coastal",
+      "championship": "World Tour Championship",
+      "timeOfDay": "sunset",
+      "environment": "coast",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.7854,
+            0.5
+          ],
+          [
+            0.7175,
+            0.5978
+          ],
+          [
+            0.6139,
+            0.6819
+          ],
+          [
+            0.5,
+            0.6849
+          ],
+          [
+            0.3274,
+            0.6697
+          ],
+          [
+            0.1425,
+            0.631
+          ],
+          [
+            0.1789,
+            0.5
+          ],
+          [
+            0.33,
+            0.4204
+          ],
+          [
+            0.4017,
+            0.381
+          ],
+          [
+            0.5,
+            0.2797
+          ],
+          [
+            0.6918,
+            0.2513
+          ],
+          [
+            0.7993,
+            0.3858
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 275,
+        "difficulty": 9,
+        "laps": 3,
+        "stars": [
+          305,
+          290,
+          275
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 1125,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 24
+      },
+      "description": "Long coastal circuit"
+    },
+    {
+      "id": "level-26",
+      "number": 26,
+      "name": "Thunder Circuit",
+      "championship": "Elite World Championship",
+      "timeOfDay": "dynamic",
+      "environment": "storm",
+      "weather": "storm",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.745,
+            0.5
+          ],
+          [
+            0.6997,
+            0.5967
+          ],
+          [
+            0.6272,
+            0.6974
+          ],
+          [
+            0.5,
+            0.6895
+          ],
+          [
+            0.3197,
+            0.6744
+          ],
+          [
+            0.1693,
+            0.6303
+          ],
+          [
+            0.2043,
+            0.5
+          ],
+          [
+            0.3356,
+            0.4252
+          ],
+          [
+            0.3994,
+            0.3811
+          ],
+          [
+            0.5,
+            0.253
+          ],
+          [
+            0.7015,
+            0.244
+          ],
+          [
+            0.7918,
+            0.392
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 280,
+        "difficulty": 9,
+        "laps": 3,
+        "stars": [
+          310,
+          295,
+          280
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": true
+      },
+      "rewards": {
+        "coins": 1160,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 25
+      },
+      "description": "Storm-exposed technical circuit"
+    },
+    {
+      "id": "level-27",
+      "number": 27,
+      "name": "Extreme Drift",
+      "championship": "Elite World Championship",
+      "timeOfDay": "dynamic",
+      "environment": "drift-zone",
+      "weather": "rain",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.7072,
+            0.5
+          ],
+          [
+            0.6933,
+            0.5984
+          ],
+          [
+            0.6429,
+            0.7096
+          ],
+          [
+            0.5,
+            0.6948
+          ],
+          [
+            0.3172,
+            0.6802
+          ],
+          [
+            0.2076,
+            0.6245
+          ],
+          [
+            0.2238,
+            0.5
+          ],
+          [
+            0.3348,
+            0.4281
+          ],
+          [
+            0.3908,
+            0.3728
+          ],
+          [
+            0.5,
+            0.2297
+          ],
+          [
+            0.7033,
+            0.2475
+          ],
+          [
+            0.78,
+            0.398
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 285,
+        "difficulty": 9,
+        "laps": 3,
+        "stars": [
+          315,
+          300,
+          285
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": true,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": true
+      },
+      "rewards": {
+        "coins": 1195,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 26
+      },
+      "description": "Drift-focused hairpins"
+    },
+    {
+      "id": "level-28",
+      "number": 28,
+      "name": "Mega City Grand Prix",
+      "championship": "Elite World Championship",
+      "timeOfDay": "dynamic",
+      "environment": "mega-city",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.6768,
+            0.5
+          ],
+          [
+            0.6986,
+            0.6032
+          ],
+          [
+            0.6588,
+            0.7158
+          ],
+          [
+            0.5,
+            0.7014
+          ],
+          [
+            0.3214,
+            0.685
+          ],
+          [
+            0.2502,
+            0.6146
+          ],
+          [
+            0.2356,
+            0.5
+          ],
+          [
+            0.3275,
+            0.4288
+          ],
+          [
+            0.376,
+            0.3562
+          ],
+          [
+            0.5,
+            0.2154
+          ],
+          [
+            0.698,
+            0.2597
+          ],
+          [
+            0.7651,
+            0.4033
+          ]
+        ],
+        "roadWidth": 0.059,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 290,
+        "difficulty": 10,
+        "laps": 3,
+        "stars": [
+          320,
+          305,
+          290
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": true
+      },
+      "rewards": {
+        "coins": 1230,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 27
+      },
+      "description": "Complex multi-sector city GP"
+    },
+    {
+      "id": "level-29",
+      "number": 29,
+      "name": "Midnight Mountain",
+      "championship": "Elite World Championship",
+      "timeOfDay": "night",
+      "environment": "mountain",
+      "weather": "fog",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.6573,
+            0.5
+          ],
+          [
+            0.7145,
+            0.6103
+          ],
+          [
+            0.6727,
+            0.7149
+          ],
+          [
+            0.5,
+            0.7103
+          ],
+          [
+            0.3326,
+            0.6866
+          ],
+          [
+            0.2897,
+            0.6028
+          ],
+          [
+            0.2396,
+            0.5
+          ],
+          [
+            0.3136,
+            0.427
+          ],
+          [
+            0.3564,
+            0.3325
+          ],
+          [
+            0.5,
+            0.2145
+          ],
+          [
+            0.6874,
+            0.2771
+          ],
+          [
+            0.7484,
+            0.4075
+          ]
+        ],
+        "roadWidth": 0.063,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 295,
+        "difficulty": 10,
+        "laps": 3,
+        "stars": [
+          325,
+          310,
+          295
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": true,
+        "dynamicConditions": true
+      },
+      "rewards": {
+        "coins": 1265,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 28
+      },
+      "description": "Night mountain endurance"
+    },
+    {
+      "id": "level-30",
+      "number": 30,
+      "name": "World Champion Circuit",
+      "championship": "Elite World Championship",
+      "timeOfDay": "dynamic",
+      "environment": "elite-grand-prix",
+      "weather": "dynamic",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.6777,
+            0.5
+          ],
+          [
+            0.7154,
+            0.6067
+          ],
+          [
+            0.692,
+            0.7188
+          ],
+          [
+            0.5,
+            0.7194
+          ],
+          [
+            0.3553,
+            0.6759
+          ],
+          [
+            0.3015,
+            0.6013
+          ],
+          [
+            0.2626,
+            0.5
+          ],
+          [
+            0.2701,
+            0.4137
+          ],
+          [
+            0.3444,
+            0.3158
+          ],
+          [
+            0.5,
+            0.225
+          ],
+          [
+            0.6801,
+            0.2892
+          ],
+          [
+            0.7126,
+            0.4177
+          ]
+        ],
+        "roadWidth": 0.055,
+        "direction": "clockwise"
+      },
+      "challenge": {
+        "targetSeconds": 300,
+        "difficulty": 10,
+        "laps": 3,
+        "stars": [
+          330,
+          315,
+          300
+        ]
+      },
+      "features": {
+        "traffic": true,
+        "driftZones": false,
+        "hazards": true,
+        "elevation": false,
+        "dynamicConditions": true
+      },
+      "rewards": {
+        "coins": 1300,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 29
+      },
+      "description": "Final multi-sector championship circuit"
+    }
+  ]
+}
