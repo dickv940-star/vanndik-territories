@@ -12,6 +12,7 @@ for(const [name,path] of Object.entries(files)){
   if(name==="levels"){
    const points=item.layout.controlPoints;
    if(!Array.isArray(points)||points.length<8)throw new Error(item.id+": needs at least 8 track points");
+   if(!Array.isArray(item.layout.elevationProfile)||item.layout.elevationProfile.length!==points.length||item.layout.elevationProfile.some(v=>!Number.isFinite(v)))throw new Error(item.id+": invalid elevation profile");
    for(const point of points)if(!Array.isArray(point)||point.length!==2||point.some(v=>!Number.isFinite(v)||v<0||v>1))throw new Error(item.id+": invalid normalized control point");
    if(!Number.isFinite(item.challenge.targetSeconds)||item.challenge.laps<1||!Number.isFinite(item.layout.lengthMeters)||item.layout.lengthMeters<500)throw new Error(item.id+": invalid challenge or circuit length");
    if(!Array.isArray(item.obstacles)||!item.obstacles.length||item.obstacles.some(h=>!Number.isFinite(h.progress)||h.progress<0||h.progress>1||![-1,0,1].includes(h.lane)))throw new Error(item.id+": invalid hazard configuration");
