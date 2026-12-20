@@ -50,7 +50,7 @@ window.addEventListener("vanndik-controller-count",e=>{if(e.detail.count===0){re
 let unlocked=Number(localStorage.getItem("vt_unlocked")||1),selected=0,running=false,finished=false,last=0,elapsed=0,lap=0,lapStart=0,best=Infinity,angle=-Math.PI/2,speed=0,lane=0,keys={},raf=0,ai=[.19,.11,.07],aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1],car=$("car").value,carColor=$("carColor").value;
 const carSpecs={porsche:{name:"Porsche 911 GT3 RS",max:5.2,acc:2.2,handling:1.12,desc:"Presisi menikung dan keseimbangan sasis."},ferrari:{name:"Ferrari 296 GTB",max:5.5,acc:2.35,handling:1.02,desc:"Akselerasi responsif dan performa seimbang."},lamborghini:{name:"Lamborghini Huracán STO",max:5.35,acc:2.25,handling:1.16,desc:"Karakter track-focused dengan grip tinggi."},mclaren:{name:"McLaren 750S",max:5.8,acc:2.4,handling:1.04,desc:"Kecepatan tinggi dengan respons lincah."},mercedes:{name:"Mercedes-AMG GT Black Series",max:5.45,acc:2.3,handling:1.08,desc:"Stabilitas dan tenaga untuk lintasan cepat."},nissan:{name:"Nissan GT-R Nismo",max:5.25,acc:2.3,handling:1.1,desc:"Traksi kuat dan karakter all-round."},toyota:{name:"Toyota GR Supra",max:4.9,acc:2.05,handling:1.14,desc:"Agile dan mudah dikendalikan."},bmw:{name:"BMW M4 CSL",max:5.15,acc:2.15,handling:1.13,desc:"Keseimbangan performa dan kontrol."},ford:{name:"Ford Mustang Dark Horse",max:5.0,acc:2.25,handling:.96,desc:"Tenaga besar dengan karakter muscle car."},bugatti:{name:"Bugatti Chiron Super Sport",max:6.0,acc:2.5,handling:.94,desc:"Kecepatan puncak tertinggi di daftar."}};
 const carUnlocks={porsche:{level:1,points:0},toyota:{level:2,points:100},nissan:{level:4,points:250},bmw:{level:6,points:400},ford:{level:8,points:600},mercedes:{level:10,points:800},ferrari:{level:13,points:1100},lamborghini:{level:16,points:1400},mclaren:{level:20,points:1800},bugatti:{level:25,points:2400}};
-let previousProgress=0;let points=Math.max(0,Number(localStorage.getItem("vt_points")||0));
+let previousProgress=0;let points=Math.max(0,Number(localStorage.getItem("vt_points")||0)),coins=Math.max(0,Number(localStorage.getItem("vt_coins")||0)),starsTotal=Math.max(0,Number(localStorage.getItem("vt_stars")||0));
 const trackRadius={x:300,y:190};
 const playerColors=["#65e6ed","#f5c96a","#f27c7c","#a78bfa","#79d69b","#f29b55"];
 let multiCars=Array.from({length:6},(_,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.5)*14,lap:0,lapStart:0,best:Infinity,previous:0}));
@@ -60,6 +60,7 @@ function checkCircuitHazards(previous,current,lane){
  for(const h of hazards){const p=h.progress;const crossed=current>=previous?(previous<p&&current>=p):(p>previous||p<=current);if(crossed&&Math.abs(lane-(h.lane||0)*20)<14){window.dispatchEvent(new CustomEvent("vanndik-collision",{detail:h}));return true;}}
  return false;
 }
+function targetLaps(){const mode=localStorage.getItem("vt_mode")||"championship";return mode==="free-drive"?Infinity:mode==="time-trial"?1:3}
 function playerLevel(){return unlocked}
 function catalogCar(id){return window.__vanndikCatalogs?.cars?.find(c=>c.id===id)||null}
 function getCarSpec(){const item=catalogCar(car);if(item)return {name:item.name,max:item.stats.speed,acc:item.stats.acceleration,handling:item.stats.handling,desc:item.category+" performance vehicle"};return carSpecs[car]||carSpecs.porsche}
@@ -71,7 +72,7 @@ function refreshGarage(){
  const available=[...select.options].filter(o=>isCarUnlocked(o.value)).length;
  const next=window.__vanndikCatalogs?.cars?.filter(c=>!isCarUnlocked(c.id)).sort((a,b)=>a.unlock.level-b.unlock.level)[0];
  $("carGate").textContent="UNLOCKED "+available+" / "+select.options.length+" VEHICLES · NEXT: "+(next?.name||"ALL VEHICLES UNLOCKED");
- $("careerStats").textContent="LEVEL "+playerLevel()+" · "+points+" POINTS";
+ $("careerStats").textContent="LEVEL "+playerLevel()+" · "+points+" POINTS · "+coins+" COINS · "+starsTotal+" STARS";
  const spec=getCarSpec();$("carInfo").textContent=spec.name+" — "+spec.desc+" Paint and tuning apply to the selected vehicle.";
 }
 window.addEventListener("vanndik-catalogs-ready",()=>{const levels=window.__vanndikCatalogs?.levels;if(!Array.isArray(levels)||levels.length!==30)return;circuits=levels.map(x=>[x.name,x.environment.toUpperCase(),x.championship]);selected=Math.min(selected,29);refreshGarage();renderTracks();syncTrack();draw();});
@@ -89,11 +90,30 @@ else{aiAngle.forEach((a,i)=>drawCar(a,[-22,0,22][i],["#f2a65a","#a78bfa","#e8edf
 ctx.fillStyle="#e4edf3";ctx.font="700 14px system-ui";ctx.fillText(circuits[selected][0].toUpperCase()+" / "+circuits[selected][1].toUpperCase(),28,38);ctx.fillStyle="#8ea3ad";ctx.font="11px system-ui";ctx.fillText("VANNDIK MOTORSPORT DIVISION  •  TRIAL  "+String(selected+1).padStart(2,"0"),28,57);
 }
 function fmt(s){let m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,"0")+":"+sec.toFixed(1).padStart(4,"0")}
-function hud(){ $("time").textContent=fmt(elapsed);$("lap").textContent=lap+" / 3";$("best").textContent=Number.isFinite(best)?fmt(best):"--:--.-"}
+function hud(){ $("time").textContent=fmt(elapsed);$("lap").textContent=Number.isFinite(targetLaps())?lap+" / "+targetLaps():"FREE DRIVE";$("best").textContent=Number.isFinite(best)?fmt(best):"--:--.-"}
 function reset(){elapsed=0;lap=0;lapStart=0;previousProgress=0;angle=-Math.PI/2;speed=0;lane=0;aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1];multiCars=multiCars.map((c,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.5)*14,lap:0,lapStart:0,best:Infinity,previous:0}));finished=false;hud()}
 function start(){if(finished)reset();running=true;window.dispatchEvent(new CustomEvent("vanndik-race-start"));$("overlay").classList.add("hidden");$("state").textContent="TRIAL IN PROGRESS";last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function pause(){if(!running)return;running=false;window.dispatchEvent(new CustomEvent("vanndik-race-pause"));$("state").textContent="PAUSED";$("overlayTitle").textContent="TRIAL PAUSED";$("overlayText").textContent="Tekan resume untuk melanjutkan balapan."; $("start").textContent="RESUME";$("overlay").classList.remove("hidden")}
-function end(){running=false;finished=true;window.dispatchEvent(new CustomEvent("vanndik-race-end"));$("state").textContent="TRIAL COMPLETE";let target=(window.__vanndikCatalogs?.levels?.[selected]?.challenge?.targetSeconds)||210;let qualified=elapsed<target;let passed=lap>=3;let earned=passed?(100+(qualified?50:25)):0;if(passed){points+=earned;localStorage.setItem("vt_points",String(points));if(selected+1===unlocked&&unlocked<30){unlocked++;localStorage.setItem("vt_unlocked",unlocked)}renderTracks();refreshGarage();window.dispatchEvent(new CustomEvent("vanndik-career-update"))} $("overlayTitle").textContent=passed?"TRIAL COMPLETE":"TRIAL ENDED";$("overlayText").textContent=passed?"Waktu "+fmt(elapsed)+". Kamu memperoleh +"+earned+" DRIVER POINTS. Total: "+points+" poin. "+(qualified?"Bonus target waktu tercapai! ":"")+"Progress level dan kendaraan tersimpan di perangkat ini.":"Your run has ended. Try again and complete all three laps."; $("start").textContent="RACE AGAIN";$("overlay").classList.remove("hidden")}
+function end(){
+ running=false;finished=true;window.dispatchEvent(new CustomEvent("vanndik-race-end"));$("state").textContent="TRIAL COMPLETE";
+ const levelData=window.__vanndikCatalogs?.levels?.[selected],mode=localStorage.getItem("vt_mode")||"championship",scale=mode==="time-trial"?1/3:1;
+ const target=(levelData?.challenge?.targetSeconds||210)*scale,thresholds=(levelData?.challenge?.stars||[target*1.15,target*1.05,target]).map(x=>x*scale);
+ const qualified=elapsed<=target,passed=mode!=="free-drive"&&lap>=targetLaps(),earned=passed?(100+(qualified?50:25)):0;
+ const starsEarned=passed?(elapsed<=thresholds[2]?3:elapsed<=thresholds[1]?2:elapsed<=thresholds[0]?1:0):0;
+ const coinsEarned=passed?(levelData?.rewards?.coins||250):0;
+ if(passed){
+  points+=earned;coins+=coinsEarned;starsTotal+=starsEarned;
+  localStorage.setItem("vt_points",String(points));localStorage.setItem("vt_coins",String(coins));localStorage.setItem("vt_stars",String(starsTotal));
+  const records=(()=>{try{return JSON.parse(localStorage.getItem("vt_level_records")||"{}")}catch{return {}}})();
+  const key="level-"+String(selected+1).padStart(2,"0"),old=records[key]||{stars:0,best:Infinity};
+  records[key]={stars:Math.max(old.stars,starsEarned),best:Math.min(old.best,elapsed),last:elapsed};localStorage.setItem("vt_level_records",JSON.stringify(records));
+  if(selected+1===unlocked&&unlocked<30){unlocked++;localStorage.setItem("vt_unlocked",unlocked)}
+  renderTracks();refreshGarage();window.dispatchEvent(new CustomEvent("vanndik-career-update"));
+ }
+ $("overlayTitle").textContent=passed?"TRIAL COMPLETE":"TRIAL ENDED";
+ $("overlayText").textContent=passed?"Waktu "+fmt(elapsed)+". "+starsEarned+" BINTANG · +"+coinsEarned+" COINS · +"+earned+" DRIVER POINTS. Total: "+points+" poin, "+coins+" coins, "+starsTotal+" stars. "+(qualified?"Target waktu tercapai! ":"")+"Progress tersimpan.":"Your run has ended. Complete the required laps to earn rewards.";
+ $("start").textContent="RACE AGAIN";$("overlay").classList.remove("hidden");
+}
 function loop(now){
 if(!running)return;
 let dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;
@@ -118,7 +138,7 @@ if(remoteSeats.length){
  const focus=multiCars[(remoteSeats.find(p=>p.seat===1)||remoteSeats[0]).seat-1];
  lap=focus.lap;best=focus.best;
  $("position").textContent=(ordered.findIndex(p=>p.seat===(remoteSeats.find(x=>x.seat===1)||remoteSeats[0]).seat)+1)+" / "+remoteSeats.length;
- if(remoteSeats.every(p=>multiCars[p.seat-1]?.lap>=3)){lap=3;hud();draw();end();return;}
+ if(remoteSeats.every(p=>multiCars[p.seat-1]?.lap>=targetLaps())){lap=3;hud();draw();end();return;}
 }else{
  let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s,left=keys.left||keys.ArrowLeft||keys.a,right=keys.right||keys.ArrowRight||keys.d;
  let spec=getCarSpec(),mods=tuningMods(),max=spec.max*mods.speed,acc=spec.acc*mods.acc;speed+=((gas?acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;speed=Math.max(0,Math.min(max,speed));angle+=((left?-1:0)+(right?1:0))*(1.3+speed*.12)*spec.handling*mods.handling*dt;angle+=speed/270*dt;
@@ -127,7 +147,7 @@ if(remoteSeats.length){
  let normalized=((angle+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
  if(checkCircuitHazards(previousProgress,normalized/(Math.PI*2),lane))speed*=.48;
  previousProgress=normalized/(Math.PI*2);
- if(normalized<.12&&speed>1.1&&elapsed-lapStart>7){lap++;best=Math.min(best,elapsed-lapStart);lapStart=elapsed;if(lap>=3){hud();draw();end();return}}
+ if(normalized<.12&&speed>1.1&&elapsed-lapStart>7){lap++;best=Math.min(best,elapsed-lapStart);lapStart=elapsed;if(lap>=targetLaps()){hud();draw();end();return}}
  $("position").textContent="1 / 4";
 }
 hud();draw();raf=requestAnimationFrame(loop)}
