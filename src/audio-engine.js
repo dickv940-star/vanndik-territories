@@ -1,35 +1,22 @@
-// Original synthesized engine ambience; no external audio API or paid assets.
-let context=null, oscillator=null, harmonic=null, filter=null, engineGain=null, masterGain=null, active=false;
-let settings={master:.8,engine:.9};
+// Original synthesized race audio; all channels run locally through Web Audio.
+let context=null,oscillator=null,harmonic=null,filter=null,engineGain=null,masterGain=null,musicGain=null,environmentGain=null,tireGain=null,active=false,noiseSource=null,tireSource=null;
+let settings={master:.8,engine:.9,music:.45,environment:.55,tires:.7,collision:.7,ui:.65};
+try{settings={...settings,...JSON.parse(localStorage.getItem("vt_settings")||"{}")}}catch{}
 function boot(){
- if(context)return;
- const AudioCtx=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtx)return;
- context=new AudioCtx();
- oscillator=context.createOscillator();oscillator.type="sawtooth";
- harmonic=context.createOscillator();harmonic.type="triangle";
- filter=context.createBiquadFilter();filter.type="lowpass";filter.frequency.value=420;
- engineGain=context.createGain();engineGain.gain.value=0;
- masterGain=context.createGain();masterGain.gain.value=settings.master;
- oscillator.connect(filter);harmonic.connect(filter);filter.connect(engineGain);engineGain.connect(masterGain);masterGain.connect(context.destination);
- oscillator.start();harmonic.start();
+ if(context)return;const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;context=new AudioCtx();
+ masterGain=context.createGain();masterGain.gain.value=settings.master??.8;masterGain.connect(context.destination);
+ oscillator=context.createOscillator();harmonic=context.createOscillator();oscillator.type="sawtooth";harmonic.type="triangle";filter=context.createBiquadFilter();filter.type="lowpass";filter.frequency.value=420;engineGain=context.createGain();engineGain.gain.value=0;oscillator.connect(filter);harmonic.connect(filter);filter.connect(engineGain);engineGain.connect(masterGain);oscillator.start();harmonic.start();
+ musicGain=context.createGain();musicGain.gain.value=(settings.music??.45)*.018;musicGain.connect(masterGain);const m1=context.createOscillator(),m2=context.createOscillator();m1.type="sine";m2.type="sine";m1.frequency.value=110;m2.frequency.value=164.81;m1.connect(musicGain);m2.connect(musicGain);m1.start();m2.start();
+ const noise=context.createBuffer(1,context.sampleRate*2,context.sampleRate),data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+ environmentGain=context.createGain();environmentGain.gain.value=(settings.environment??.55)*.012;const low=context.createBiquadFilter();low.type="lowpass";low.frequency.value=360;low.connect(environmentGain);environmentGain.connect(masterGain);noiseSource=context.createBufferSource();noiseSource.buffer=noise;noiseSource.loop=true;noiseSource.connect(low);noiseSource.start();
+ tireGain=context.createGain();tireGain.gain.value=0;const tireFilter=context.createBiquadFilter();tireFilter.type="bandpass";tireFilter.frequency.value=1400;tireFilter.connect(tireGain);tireGain.connect(masterGain);tireSource=context.createBufferSource();tireSource.buffer=noise;tireSource.loop=true;tireSource.connect(tireFilter);tireSource.start();
 }
-function applySettings(next={}){settings={...settings,...next};if(context&&masterGain)masterGain.gain.setTargetAtTime(settings.master??.8,context.currentTime,.08);}
+function applySettings(next={}){settings={...settings,...next};if(!context)return;masterGain.gain.setTargetAtTime(settings.master??.8,context.currentTime,.08);musicGain.gain.setTargetAtTime((settings.music??.45)*.018,context.currentTime,.1);environmentGain.gain.setTargetAtTime((settings.environment??.55)*.012,context.currentTime,.1)}
 window.addEventListener("vanndik-settings-change",e=>applySettings(e.detail));
-window.addEventListener("vanndik-race-start",()=>{boot();if(!context)return;context.resume();active=true;engineGain.gain.setTargetAtTime((settings.engine??.9)*.16,context.currentTime,.18);});
-function stop(){active=false;if(context&&engineGain)engineGain.gain.setTargetAtTime(0,context.currentTime,.22);}
-window.addEventListener("vanndik-race-pause",stop);
-window.addEventListener("vanndik-race-end",stop);
-function tick(){
- if(context&&active){
-  const state=window.__vanndikGetRaceState?.()||{},speed=state.speed||0;
-  const hz=48+Math.min(6,speed)*34;
-  oscillator.frequency.setTargetAtTime(hz,context.currentTime,.06);
-  harmonic.frequency.setTargetAtTime(hz*2.01,context.currentTime,.08);
-  filter.frequency.setTargetAtTime(240+speed*125,context.currentTime,.08);
-  const vol=(settings.engine??.9)*(.055+Math.min(1,speed/6)*.12);
-  engineGain.gain.setTargetAtTime(vol,context.currentTime,.08);
- }
- requestAnimationFrame(tick);
-}
+window.addEventListener("vanndik-race-start",()=>{boot();if(!context)return;context.resume();active=true;engineGain.gain.setTargetAtTime((settings.engine??.9)*.16,context.currentTime,.18)});
+function stop(){active=false;if(context&&engineGain)engineGain.gain.setTargetAtTime(0,context.currentTime,.22);if(context&&tireGain)tireGain.gain.setTargetAtTime(0,context.currentTime,.1)}
+window.addEventListener("vanndik-race-pause",stop);window.addEventListener("vanndik-race-end",stop);
+window.addEventListener("vanndik-collision",()=>{if(!context)return;const o=context.createOscillator(),g=context.createGain();o.type="square";o.frequency.setValueAtTime(180,context.currentTime);o.frequency.exponentialRampToValueAtTime(55,context.currentTime+.18);g.gain.setValueAtTime((settings.collision??.7)*.14,context.currentTime);g.gain.exponentialRampToValueAtTime(.001,context.currentTime+.2);o.connect(g);g.connect(masterGain);o.start();o.stop(context.currentTime+.21)});
+document.addEventListener("click",e=>{if(!e.target.closest("button")||!context)return;const o=context.createOscillator(),g=context.createGain();o.frequency.value=660;g.gain.value=(settings.ui??.65)*.025;o.connect(g);g.connect(masterGain);o.start();o.stop(context.currentTime+.035)});
+function tick(){if(context&&active){const s=window.__vanndikGetRaceState?.()||{},speed=s.speed||0,hz=48+Math.min(6,speed)*34;oscillator.frequency.setTargetAtTime(hz,context.currentTime,.06);harmonic.frequency.setTargetAtTime(hz*2.01,context.currentTime,.08);filter.frequency.setTargetAtTime(240+speed*125,context.currentTime,.08);engineGain.gain.setTargetAtTime((settings.engine??.9)*(.055+Math.min(1,speed/6)*.12),context.currentTime,.08);tireGain.gain.setTargetAtTime(s.steering&&speed>2?(settings.tires??.7)*.045:0,context.currentTime,.08)}requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
