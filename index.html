@@ -103,7 +103,7 @@ $net("createRoom").addEventListener("click", async () => {
     $net("roomCode").textContent = "ROOM " + room.room;
     $net("inviteLink").href = invitation; $net("inviteLink").textContent = invitation;
     $net("roomQr").innerHTML = "";
-    if (window.QRCode) new QRCode($net("roomQr"), { text: invitation, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+    if (window.QRCode) new window.QRCode($net("roomQr"), { text: invitation, width: 180, height: 180, correctLevel: window.QRCode.CorrectLevel.M });
     else $net("roomQr").textContent = "QR library unavailable. Use invitation link.";
     networkStatus("waiting");
     button.textContent = "ROOM CREATED";
