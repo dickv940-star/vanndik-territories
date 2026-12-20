@@ -394,12 +394,12 @@ function render(){
  else {const t=focus.angle??-Math.PI/2,dx=-30*Math.sin(t),dz=19*Math.cos(t);yaw=Math.atan2(-dx,-dz);target=pt(t,(focus.lane||0)*.12);}
  const settings=s.settings||{};
  const mode=settings.camera||"chase";
- let desired;
- if(mode==="overhead")desired=new THREE.Vector3(target.x,28,target.z+.1);
- else if(mode==="cockpit")desired=new THREE.Vector3(target.x-Math.sin(yaw)*.5,2.05,target.z-Math.cos(yaw)*.5);
- else if(mode==="hood")desired=new THREE.Vector3(target.x-Math.sin(yaw)*1.6,2.8,target.z-Math.cos(yaw)*1.6);
- else desired=new THREE.Vector3(target.x+Math.sin(yaw)*10,7.3,target.z+Math.cos(yaw)*10);
- camera.position.lerp(desired,mode==="chase"?.09:.16);camera.lookAt(target.x,target.y+(mode==="overhead"?0:1.1),target.z);
+ let desired,lookTarget=target.clone();
+ if(mode==="overhead"){desired=new THREE.Vector3(target.x,28,target.z+.1);}
+ else if(mode==="cockpit"){desired=new THREE.Vector3(target.x+Math.sin(yaw)*.28,target.y+1.48,target.z+Math.cos(yaw)*.28);lookTarget.add(new THREE.Vector3(-Math.sin(yaw)*9,1.25,-Math.cos(yaw)*9));}
+ else if(mode==="hood"){desired=new THREE.Vector3(target.x-Math.sin(yaw)*1.7,target.y+2.35,target.z-Math.cos(yaw)*1.7);lookTarget.add(new THREE.Vector3(-Math.sin(yaw)*12,1.5,-Math.cos(yaw)*12));}
+ else {desired=new THREE.Vector3(target.x+Math.sin(yaw)*10,target.y+7.3,target.z+Math.cos(yaw)*10);lookTarget.y+=1.1;}
+ camera.position.lerp(desired,mode==="chase"?.09:.16);camera.lookAt(lookTarget);
  const level=window.__vanndikCatalogs?.levels?.[levelIndex];let tod=level?.timeOfDay||"night",weather=level?.weather||"clear";if(tod==="dynamic")tod=["day","sunset","night","dawn"][Math.floor((s.elapsed||0)/45)%4];if(weather==="dynamic")weather=["clear","rain","fog","storm"][Math.floor((s.elapsed||0)/32)%4];
  if(weather!==activeWeather){activeWeather=weather;weatherParticles.visible=["rain","storm","snow","fog"].includes(weather);weatherParticles.material.color.setHex(weather==="snow"?0xeaf5ff:weather==="fog"?0xc4d4df:0x8bb9d5);weatherParticles.material.size=weather==="snow"?.14:.075;weatherParticles.material.opacity=weather==="storm"?.88:.62;}
  const wp=weatherGeometry.attributes.position.array;for(let i=0;i<900;i++){const y=i*3+1;wp[y]-=weather==="storm"?.62:weather==="rain"?.42:.12;wp[i*3]+=(weather==="storm"?.12:0);if(wp[y]<-.2){wp[y]=18+Math.random()*10;wp[i*3]=(Math.random()-.5)*100;wp[i*3+2]=(Math.random()-.5)*80;}}weatherGeometry.attributes.position.needsUpdate=true;
