@@ -5,7 +5,7 @@ export default {
     const match = url.pathname.match(/^\\/signal\\/([A-Z0-9]{6,16})$/i);
     if (!match) return new Response("VANNDIK TERRITORIES controller relay");
     if (request.headers.get("Upgrade") !== "websocket") return new Response("WebSocket upgrade required", { status: 426 });
-    return env.ROOMS.get(env.ROOMS.idFromName(match[1].toUpperCase())).fetch(request);
+    return env.ROOMS.get(env.ROOMS.idFromName(roomCode.toUpperCase())).fetch(request);
   },
 };
 
