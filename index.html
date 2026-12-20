@@ -73,7 +73,7 @@ function refreshGarage(){
  $("careerStats").textContent="LEVEL "+playerLevel()+" · "+points+" POINTS";
  const spec=getCarSpec();$("carInfo").textContent=spec.name+" — "+spec.desc+" Paint and tuning apply to the selected vehicle.";
 }
-window.addEventListener("vanndik-catalogs-ready",()=>{const levels=window.__vanndikCatalogs?.levels;if(!Array.isArray(levels)||levels.length!==30)return;circuits=levels.map(x=>[x.name,x.environment.toUpperCase(),x.championship]);selected=Math.min(selected,29);renderTracks();syncTrack();draw();});
+window.addEventListener("vanndik-catalogs-ready",()=>{const levels=window.__vanndikCatalogs?.levels;if(!Array.isArray(levels)||levels.length!==30)return;circuits=levels.map(x=>[x.name,x.environment.toUpperCase(),x.championship]);selected=Math.min(selected,29);refreshGarage();renderTracks();syncTrack();draw();});
 function renderTracks(){ $("tracks").innerHTML="";circuits.forEach((t,i)=>{let b=document.createElement("button");b.className="track"+(i===selected?" active":"");b.disabled=i>=unlocked;b.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+t[0]+' — '+t[1]+'</strong><small>'+t[2]+'</small></span><span class="lock">'+(i<unlocked?"✓":"LOCK")+'</span>';b.onclick=()=>{selected=i;syncTrack();renderTracks();draw()};$("tracks").append(b)});$("progress").style.width=(unlocked/30*100)+"%"}
 function syncTrack(){$("trackTitle").textContent=String(selected+1).padStart(2,"0")+" / "+circuits[selected][0].toUpperCase()+" — "+circuits[selected][1].toUpperCase()}
 function point(a,r=0){return{x:500+(trackRadius.x+r)*Math.cos(a),y:300+(trackRadius.y+r*.62)*Math.sin(a)}}
