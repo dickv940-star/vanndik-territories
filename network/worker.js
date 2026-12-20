@@ -1,3 +1,5 @@
+import { DurableObject } from "cloudflare:workers";
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -9,8 +11,8 @@ export default {
   },
 };
 
-export class GameRoom {
-  constructor(ctx, env) { this.ctx = ctx; this.env = env; this.sessions = new Map(); }
+export class GameRoom extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); this.ctx = ctx; this.env = env; this.sessions = new Map(); }
   async fetch(request) {
     const url = new URL(request.url), role = url.searchParams.get("role"), token = url.searchParams.get("token") || "";
     const peerId = url.searchParams.get("peer") || crypto.randomUUID();
