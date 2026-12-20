@@ -5,7 +5,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.set
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,host.clientWidth/host.clientHeight,.1,50);camera.position.set(0,1.55,5.6);
 scene.add(new THREE.HemisphereLight(0xc7e7ff,0x172333,2));const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(2,4,3);scene.add(key);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(2.2,48),new THREE.MeshStandardMaterial({color:0x142333,roughness:.8}));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;scene.add(floor);
-const loader=new GLTFLoader();let avatar=null,driverModel=null,helmetModel=null,costumeModel=null,catalogs=null,loadout={driver:"driver-vanndik-candidate-01",helmet:"helmet-carbon-black",costume:"costume-rookie-suit"},busy=false;
+const loader=new GLTFLoader();let avatar=null,driverModel=null,helmetModel=null,costumeModel=null,catalogs=null,loadout={driver:"driver-vanndik-candidate-01",helmet:"helmet-carbon-black",costume:"costume-rookie-suit"},busy=false;try{loadout={driver:JSON.parse(localStorage.getItem("vt_driver")||"\\\"driver-vanndik-candidate-01\\\""),helmet:JSON.parse(localStorage.getItem("vt_helmet")||"\\\"helmet-carbon-black\\\""),costume:JSON.parse(localStorage.getItem("vt_costume")||"\\\"costume-rookie-suit\\\"")}}catch{}
 const material=(color,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness:.65,metalness});
 function suitColor(id){if(id.includes("red"))return 0x9c2430;if(id.includes("blue"))return 0x234c83;if(id.includes("white"))return 0xc7d0d8;if(id.includes("stealth")||id.includes("black"))return 0x171e28;return 0x1c5360}
 function helmetColor(id){if(id.includes("red"))return 0xb52b32;if(id.includes("white")||id.includes("arctic"))return 0xdce5ed;if(id.includes("gold"))return 0xa77c28;if(id.includes("blue"))return 0x1d4c82;if(id.includes("cyan"))return 0x22aab8;return 0x151d29}
@@ -39,6 +39,6 @@ async function update(){
  }finally{busy=false}
 }
 window.addEventListener("vanndik-catalogs-ready",()=>{catalogs=window.__vanndikCatalogs;update()});
-window.addEventListener("vanndik-loadout-change",e=>{loadout={...loadout,...e.detail};update()});
+window.addEventListener("vanndik-loadout-change",e=>{loadout={...loadout,...e.detail};update()});if(window.__vanndikCatalogs){catalogs=window.__vanndikCatalogs;update()}
 new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix()}).observe(host);
 function frame(){if(avatar)avatar.rotation.y=Math.sin(performance.now()*.00045)*.18;renderer.render(scene,camera);requestAnimationFrame(frame)}frame();
