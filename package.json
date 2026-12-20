@@ -1,0 +1,8 @@
+{
+  "name": "vanndik-territories",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate:content": "node scripts/validate-content.mjs"
+  }
+}
