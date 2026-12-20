@@ -80,7 +80,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 1872
+        "lengthMeters": 1872,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 155,
@@ -207,7 +225,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 1874
+        "lengthMeters": 1874,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 160,
@@ -334,7 +370,25 @@
         ],
         "roadWidth": 0.073,
         "direction": "clockwise",
-        "lengthMeters": 1875
+        "lengthMeters": 1875,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 165,
@@ -461,7 +515,25 @@
         ],
         "roadWidth": 0.077,
         "direction": "clockwise",
-        "lengthMeters": 2199
+        "lengthMeters": 2199,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 170,
@@ -588,7 +660,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 1859
+        "lengthMeters": 1859,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 175,
@@ -715,7 +805,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 2015
+        "lengthMeters": 2015,
+        "elevationProfile": [
+          1.55,
+          0.37,
+          0.08,
+          0.3,
+          0.16,
+          -0.55,
+          -1.04,
+          -0.51,
+          0.85,
+          2.03,
+          2.32,
+          2.1,
+          2.24,
+          2.95,
+          3.44,
+          2.91
+        ]
       },
       "challenge": {
         "targetSeconds": 180,
@@ -842,7 +950,25 @@
         ],
         "roadWidth": 0.073,
         "direction": "clockwise",
-        "lengthMeters": 1970
+        "lengthMeters": 1970,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 185,
@@ -969,7 +1095,25 @@
         ],
         "roadWidth": 0.077,
         "direction": "clockwise",
-        "lengthMeters": 1822
+        "lengthMeters": 1822,
+        "elevationProfile": [
+          0.56,
+          -0.7,
+          -1.27,
+          -0.71,
+          0.3,
+          0.84,
+          0.78,
+          0.92,
+          1.84,
+          3.1,
+          3.67,
+          3.11,
+          2.1,
+          1.56,
+          1.62,
+          1.48
+        ]
       },
       "challenge": {
         "targetSeconds": 190,
@@ -1096,7 +1240,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 2064
+        "lengthMeters": 2064,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 195,
@@ -1230,7 +1392,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 1800
+        "lengthMeters": 1800,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 200,
@@ -1364,7 +1544,25 @@
         ],
         "roadWidth": 0.073,
         "direction": "clockwise",
-        "lengthMeters": 1835
+        "lengthMeters": 1835,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 205,
@@ -1498,7 +1696,25 @@
         ],
         "roadWidth": 0.077,
         "direction": "clockwise",
-        "lengthMeters": 1826
+        "lengthMeters": 1826,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 210,
@@ -1632,7 +1848,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 1809
+        "lengthMeters": 1809,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 215,
@@ -1766,7 +2000,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 1797
+        "lengthMeters": 1797,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 220,
@@ -1900,7 +2152,25 @@
         ],
         "roadWidth": 0.073,
         "direction": "clockwise",
-        "lengthMeters": 1792
+        "lengthMeters": 1792,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 225,
@@ -2034,7 +2304,25 @@
         ],
         "roadWidth": 0.077,
         "direction": "clockwise",
-        "lengthMeters": 1936
+        "lengthMeters": 1936,
+        "elevationProfile": [
+          2.24,
+          2.96,
+          3.45,
+          2.92,
+          1.56,
+          0.4,
+          0.11,
+          0.32,
+          0.16,
+          -0.56,
+          -1.05,
+          -0.52,
+          0.84,
+          2,
+          2.29,
+          2.08
+        ]
       },
       "challenge": {
         "targetSeconds": 230,
@@ -2168,7 +2456,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 1835
+        "lengthMeters": 1835,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 235,
@@ -2309,7 +2615,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 1996
+        "lengthMeters": 1996,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 240,
@@ -2450,7 +2774,25 @@
         ],
         "roadWidth": 0.073,
         "direction": "clockwise",
-        "lengthMeters": 1959
+        "lengthMeters": 1959,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 245,
@@ -2591,7 +2933,25 @@
         ],
         "roadWidth": 0.077,
         "direction": "clockwise",
-        "lengthMeters": 1817
+        "lengthMeters": 1817,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 250,
@@ -2732,7 +3092,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 1821
+        "lengthMeters": 1821,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 255,
@@ -2873,7 +3251,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 1826
+        "lengthMeters": 1826,
+        "elevationProfile": [
+          0.33,
+          -0.72,
+          -1.28,
+          -0.71,
+          0.53,
+          1.41,
+          1.52,
+          1.49,
+          2.07,
+          3.12,
+          3.68,
+          3.11,
+          1.87,
+          0.99,
+          0.88,
+          0.91
+        ]
       },
       "challenge": {
         "targetSeconds": 260,
@@ -3014,7 +3410,25 @@
         ],
         "roadWidth": 0.073,
         "direction": "clockwise",
-        "lengthMeters": 1797
+        "lengthMeters": 1797,
+        "elevationProfile": [
+          0.12,
+          -0.42,
+          -0.86,
+          -0.37,
+          1,
+          2.26,
+          2.61,
+          2.32,
+          2.28,
+          2.82,
+          3.26,
+          2.77,
+          1.4,
+          0.14,
+          -0.21,
+          0.08
+        ]
       },
       "challenge": {
         "targetSeconds": 265,
@@ -3155,7 +3569,25 @@
         ],
         "roadWidth": 0.077,
         "direction": "clockwise",
-        "lengthMeters": 1834
+        "lengthMeters": 1834,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 270,
@@ -3296,7 +3728,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 1702
+        "lengthMeters": 1702,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 275,
@@ -3444,7 +3894,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 1718
+        "lengthMeters": 1718,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 280,
@@ -3592,7 +4060,25 @@
         ],
         "roadWidth": 0.073,
         "direction": "clockwise",
-        "lengthMeters": 1774
+        "lengthMeters": 1774,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 285,
@@ -3740,7 +4226,25 @@
         ],
         "roadWidth": 0.077,
         "direction": "clockwise",
-        "lengthMeters": 1692
+        "lengthMeters": 1692,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 290,
@@ -3888,7 +4392,25 @@
         ],
         "roadWidth": 0.065,
         "direction": "clockwise",
-        "lengthMeters": 1821
+        "lengthMeters": 1821,
+        "elevationProfile": [
+          2.16,
+          3.07,
+          3.6,
+          3.05,
+          1.73,
+          0.71,
+          0.51,
+          0.63,
+          0.24,
+          -0.67,
+          -1.2,
+          -0.65,
+          0.67,
+          1.69,
+          1.89,
+          1.77
+        ]
       },
       "challenge": {
         "targetSeconds": 295,
@@ -4036,7 +4558,25 @@
         ],
         "roadWidth": 0.069,
         "direction": "clockwise",
-        "lengthMeters": 1742
+        "lengthMeters": 1742,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
       },
       "challenge": {
         "targetSeconds": 300,
