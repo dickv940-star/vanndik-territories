@@ -6,7 +6,9 @@ const files = {
   drivers: "catalog/drivers.json",
   helmets: "catalog/helmets.json",
   costumes: "catalog/costumes.json",
-  wheels: "catalog/wheels.json"
+  wheels: "catalog/wheels.json",
+  parts: "catalog/parts.json",
+  audio: "catalog/audio.json"
 };
 const required = {
   levels: ["id","number","name","championship","timeOfDay","layout","challenge"],
@@ -14,7 +16,9 @@ const required = {
   drivers: ["id","name","model","unlock"],
   helmets: ["id","name","model","unlock"],
   costumes: ["id","name","model","unlock"],
-  wheels: ["id","name","model","unlock"]
+  wheels: ["id","name","model","unlock"],
+  parts: ["id","name","category","price","unlock"],
+  audio: ["id","label","default","min","max"]
 };
 const catalogs = {};
 for (const [name,path] of Object.entries(files)) {
