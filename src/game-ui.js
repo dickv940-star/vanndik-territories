@@ -42,6 +42,7 @@ $("vt-quality").value=state.settings.quality||"auto";$("vt-camera").value=state.
 ["master","engine","music","environment","tires","collision","ui"].forEach(k=>{const el=$("vt-audio-"+k);el.value=state.settings[k]??.7;el.addEventListener("input",()=>{state.settings[k]=Number(el.value);save("vt_settings",state.settings);window.dispatchEvent(new CustomEvent("vanndik-settings-change",{detail:state.settings}))})});
 $("vt-quality").addEventListener("change",()=>{state.settings.quality=$("vt-quality").value;save("vt_settings",state.settings);window.dispatchEvent(new CustomEvent("vanndik-settings-change",{detail:state.settings}));$("vt-settings-status").textContent="Graphics preference saved."});
 $("vt-camera").addEventListener("change",()=>{state.settings.camera=$("vt-camera").value;save("vt_settings",state.settings);window.dispatchEvent(new CustomEvent("vanndik-settings-change",{detail:state.settings}));$("vt-settings-status").textContent="Camera preference saved."});
+refreshCareerUI();
 window.dispatchEvent(new CustomEvent("vanndik-catalogs-ready",{detail:{levels:catalogs.levels.length}}));
 } catch(e){$("vt-car-name").textContent="Catalog unavailable";$("vt-car-status").textContent=e.message;console.error(e)}
 window.dispatchEvent(new CustomEvent("vanndik-loadout-change",{detail:{driver:state.driver,helmet:state.helmet,costume:state.costume}}));
