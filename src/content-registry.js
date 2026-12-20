@@ -32,6 +32,7 @@ export async function loadCatalog(name, fetcher = fetch) {
     if (seen.has(item.id)) throw new Error("Duplicate " + name + " id: " + item.id);
     seen.add(item.id);
     if (name === "levels" && (!Array.isArray(item.layout.controlPoints) || item.layout.controlPoints.length < 8)) throw new Error("Invalid circuit geometry: " + item.id);
+    if (["cars","drivers","helmets","costumes","wheels"].includes(name) && !validateAssetPath(item.model)) throw new Error("Invalid model asset path: " + item.id);
   }
   return items;
 }
