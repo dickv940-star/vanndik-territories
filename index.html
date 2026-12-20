@@ -206,6 +206,7 @@ function buildTrack(level){
  group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(centerSegments),lanePaint));
  const start=curve.getPointAt(0),t=curve.getTangentAt(0),n=new THREE.Vector3(-t.z,0,t.x).normalize();
  for(let i=0;i<10;i++){const x=(i-4.5)*width/10;const tile=new THREE.Mesh(new THREE.BoxGeometry(width/10,.04,.75),mat(i%2?0x101820:0xeaf1f2));tile.position.set(start.x+n.x*x,.1,start.z+n.z*x);tile.rotation.y=Math.atan2(t.x,t.z);group.add(tile);}
+ (level.obstacles||[]).forEach(h=>{const u=((h.progress%1)+1)%1,p=curve.getPointAt(u),tan=curve.getTangentAt(u),normal=new THREE.Vector3(-tan.z,0,tan.x).normalize(),offset=(h.lane||0)*1.85;const cone=h.type==="cone"||h.type==="debris";const mesh=new THREE.Mesh(cone?new THREE.ConeGeometry(.48,1.05,7):new THREE.BoxGeometry(1.1,.85,.75),mat(cone?0xf28b32:h.type==="water-puddle"?0x285b83:0xc44c4c,.65));mesh.position.copy(p).addScaledVector(normal,offset);mesh.position.y=cone?.55:.45;group.add(mesh);});
  return {group,curve};
 }
 function refreshTracks(){
