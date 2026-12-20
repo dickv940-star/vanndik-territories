@@ -113,6 +113,7 @@ function end(){
   const records=(()=>{try{return JSON.parse(localStorage.getItem("vt_level_records")||"{}")}catch{return {}}})();
   const key="level-"+String(selected+1).padStart(2,"0"),old=records[key]||{stars:0,best:Infinity};
   records[key]={stars:Math.max(old.stars,starsEarned),best:Math.min(old.best,elapsed),last:elapsed};localStorage.setItem("vt_level_records",JSON.stringify(records));
+  const achievements=(()=>{try{return JSON.parse(localStorage.getItem("vt_achievements")||"[]")}catch{return []}})();const completed=Object.keys(records).length;for(const id of ["first-finish",...(starsEarned===3?["three-stars"]:[]),...(completed>=10?["ten-circuits"]:[]),...(completed>=30?["all-circuits"]:[]),...(starsTotal>=90?["ninety-stars"]:[])])if(!achievements.includes(id))achievements.push(id);localStorage.setItem("vt_achievements",JSON.stringify(achievements));
   if(selected+1===unlocked&&unlocked<30){unlocked++;localStorage.setItem("vt_unlocked",unlocked)}
   renderTracks();refreshGarage();window.dispatchEvent(new CustomEvent("vanndik-career-update"));
  }
