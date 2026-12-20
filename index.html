@@ -38,7 +38,7 @@
 </main>
 <script>
 (()=>{
-const circuits=[
+let circuits=[
 ["Abu Dhabi","Desert Crown","UAE"],["Monaco","Azure Harbour","Monaco"],["Tokyo","Neon Expressway","Japan"],["Singapore","Lion City Loop","Singapore"],["Dubai","Skyline Run","UAE"],["London","Royal Grand Prix","United Kingdom"],["New York","Liberty Street Circuit","USA"],["Los Angeles","Pacific Velocity","USA"],["Shanghai","Dragon Spine","China"],["Seoul","Han River Night Run","South Korea"],["Doha","Pearl Dunes","Qatar"],["Riyadh","Desert Sovereign","Saudi Arabia"],["Barcelona","Catalunya Coast","Spain"],["Rome","Imperial Ring","Italy"],["Paris","Etoile Circuit","France"],["Berlin","Autobahn Arena","Germany"],["Amsterdam","Canal Sprint","Netherlands"],["Zurich","Alpine Precision","Switzerland"],["Istanbul","Bosphorus Crossing","Türkiye"],["Cape Town","Table Mountain Run","South Africa"],["Nairobi","Savannah Grand Loop","Kenya"],["Mumbai","Monsoon Rush","India"],["Bangkok","Emerald Express","Thailand"],["Sydney","Harbour Apex","Australia"],["Auckland","Pacific Summit","New Zealand"],["Rio de Janeiro","Copacabana Dash","Brazil"],["Mexico City","Aztec Velocity","Mexico"],["Vancouver","Northern Lights GP","Canada"],["Reykjavik","Arctic Edge","Iceland"],["VANNDIK PRIME","The Sovereign Circuit","CLASSIFIED"]
 ];
 const $=id=>document.getElementById(id),canvas=$("game"),ctx=canvas.getContext("2d");
@@ -56,6 +56,7 @@ let multiCars=Array.from({length:6},(_,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.
 function playerLevel(){return unlocked}
 function isCarUnlocked(id){let req=carUnlocks[id];return playerLevel()>=req.level&&points>=req.points}
 function refreshGarage(){let select=$("car");[...select.options].forEach(o=>{let req=carUnlocks[o.value],ok=isCarUnlocked(o.value);o.disabled=!ok;o.textContent=(o.value==="porsche"?"01 · PORSCHE 911 GT3 RS":o.textContent.replace(/ · LOCKED.*$/,""))+(ok?"":" · LOCKED — LV "+req.level+" / "+req.points+" PTS")});if(!isCarUnlocked(car)){car="porsche";select.value="porsche"}else select.value=car;$("carGate").textContent="UNLOCKED "+Object.keys(carUnlocks).filter(isCarUnlocked).length+" / 10 VEHICLES · NEXT: "+(Object.entries(carUnlocks).filter(([id])=>!isCarUnlocked(id)).sort((a,b)=>a[1].level-b[1].level)[0]?.[0]?.toUpperCase()||"ALL VEHICLES UNLOCKED");$("careerStats").textContent="LEVEL "+playerLevel()+" · "+points+" POINTS";let req=carUnlocks[car];$("carInfo").textContent=carSpecs[car].name+" — "+carSpecs[car].desc+" Warna kustom diterapkan langsung. Kendaraan terkunci perlu memenuhi level dan poin."}
+window.addEventListener("vanndik-catalogs-ready",()=>{const levels=window.__vanndikCatalogs?.levels;if(!Array.isArray(levels)||levels.length!==30)return;circuits=levels.map(x=>[x.name,x.environment.toUpperCase(),x.championship]);selected=Math.min(selected,29);renderTracks();syncTrack();draw();});
 function renderTracks(){ $("tracks").innerHTML="";circuits.forEach((t,i)=>{let b=document.createElement("button");b.className="track"+(i===selected?" active":"");b.disabled=i>=unlocked;b.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span><strong>'+t[0]+' — '+t[1]+'</strong><small>'+t[2]+'</small></span><span class="lock">'+(i<unlocked?"✓":"LOCK")+'</span>';b.onclick=()=>{selected=i;syncTrack();renderTracks();draw()};$("tracks").append(b)});$("progress").style.width=(unlocked/30*100)+"%"}
 function syncTrack(){$("trackTitle").textContent=String(selected+1).padStart(2,"0")+" / "+circuits[selected][0].toUpperCase()+" — "+circuits[selected][1].toUpperCase()}
 function point(a,r=0){return{x:500+(trackRadius.x+r)*Math.cos(a),y:300+(trackRadius.y+r*.62)*Math.sin(a)}}
@@ -74,7 +75,7 @@ function hud(){ $("time").textContent=fmt(elapsed);$("lap").textContent=lap+" / 
 function reset(){elapsed=0;lap=0;lapStart=0;angle=-Math.PI/2;speed=0;lane=0;aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1];multiCars=multiCars.map((c,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.5)*14,lap:0,lapStart:0,best:Infinity,previous:0}));finished=false;hud()}
 function start(){if(finished)reset();running=true;$("overlay").classList.add("hidden");$("state").textContent="TRIAL IN PROGRESS";last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function pause(){if(!running)return;running=false;$("state").textContent="PAUSED";$("overlayTitle").textContent="TRIAL PAUSED";$("overlayText").textContent="Tekan resume untuk melanjutkan balapan."; $("start").textContent="RESUME";$("overlay").classList.remove("hidden")}
-function end(){running=false;finished=true;$("state").textContent="TRIAL COMPLETE";let qualified=elapsed<210;let passed=lap>=3;let earned=passed?(100+(qualified?50:25)):0;if(passed){points+=earned;localStorage.setItem("vt_points",String(points));if(selected+1===unlocked&&unlocked<30){unlocked++;localStorage.setItem("vt_unlocked",unlocked)}renderTracks();refreshGarage()}$("overlayTitle").textContent=passed?"TRIAL COMPLETE":"TRIAL ENDED";$("overlayText").textContent=passed?"Waktu "+fmt(elapsed)+". Kamu memperoleh +"+earned+" DRIVER POINTS. Total: "+points+" poin. "+(qualified?"Bonus target waktu tercapai! ":"")+"Progress level dan kendaraan tersimpan di perangkat ini.":"Your run has ended. Try again and complete all three laps."; $("start").textContent="RACE AGAIN";$("overlay").classList.remove("hidden")}
+function end(){running=false;finished=true;$("state").textContent="TRIAL COMPLETE";let target=(window.__vanndikCatalogs?.levels?.[selected]?.challenge?.targetSeconds)||210;let qualified=elapsed<target;let passed=lap>=3;let earned=passed?(100+(qualified?50:25)):0;if(passed){points+=earned;localStorage.setItem("vt_points",String(points));if(selected+1===unlocked&&unlocked<30){unlocked++;localStorage.setItem("vt_unlocked",unlocked)}renderTracks();refreshGarage()}$("overlayTitle").textContent=passed?"TRIAL COMPLETE":"TRIAL ENDED";$("overlayText").textContent=passed?"Waktu "+fmt(elapsed)+". Kamu memperoleh +"+earned+" DRIVER POINTS. Total: "+points+" poin. "+(qualified?"Bonus target waktu tercapai! ":"")+"Progress level dan kendaraan tersimpan di perangkat ini.":"Your run has ended. Try again and complete all three laps."; $("start").textContent="RACE AGAIN";$("overlay").classList.remove("hidden")}
 function loop(now){
 if(!running)return;
 let dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;
@@ -110,7 +111,7 @@ if(remoteSeats.length){
 }
 hud();draw();raf=requestAnimationFrame(loop)}
 $("start").onclick=start;function updateCar(){let requested=$("car").value;if(!isCarUnlocked(requested)){requested=car;$("car").value=car}car=requested;carColor=$("carColor").value;let spec=carSpecs[car];$("carInfo").textContent=spec.name+" — "+spec.desc+" Warna kustom diterapkan langsung.";draw()}$("car").onchange=updateCar;$("carColor").oninput=()=>{carColor=$("carColor").value;draw()};refreshGarage();updateCar();window.addEventListener("keydown",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();if(k==="Escape"){pause();return}keys[k]=true});window.addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});document.querySelectorAll("[data-key]").forEach(b=>{let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-window.__vanndikGetRaceState=()=>({remoteSeats:remoteSeats.slice(),multiCars:multiCars.map(c=>({...c})),angle,lane,carColor,aiAngle:aiAngle.slice(),selected,running,car});
+window.__vanndikGetRaceState=()=>({remoteSeats:remoteSeats.slice(),multiCars:multiCars.map(c=>({...c})),angle,lane,carColor,aiAngle:aiAngle.slice(),selected,running,car,carIndex:$("car").selectedIndex,settings:(()=>{try{return JSON.parse(localStorage.getItem("vt_settings")||"{}")}catch{return {}}})()});
 renderTracks();syncTrack();draw();hud();
 })();
 </script>
@@ -162,6 +163,7 @@ $net("closeRoom").addEventListener("click", () => {
 });
 </script>
 
+<script type="module" src="./src/game-ui.js"></script>
 <script type="module">
 /* VANNDIK_3D_RENDERER: original procedural 3D scene; Three.js is free/open-source. */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
