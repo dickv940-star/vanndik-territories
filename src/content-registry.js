@@ -5,7 +5,9 @@ const CATALOGS = {
   drivers: "./catalog/drivers.json",
   helmets: "./catalog/helmets.json",
   costumes: "./catalog/costumes.json",
-  wheels: "./catalog/wheels.json"
+  wheels: "./catalog/wheels.json",
+  parts: "./catalog/parts.json",
+  audio: "./catalog/audio.json"
 };
 const required = {
   levels: ["id","number","name","championship","timeOfDay","layout","challenge"],
@@ -13,7 +15,9 @@ const required = {
   drivers: ["id","name","model","unlock"],
   helmets: ["id","name","model","unlock"],
   costumes: ["id","name","model","unlock"],
-  wheels: ["id","name","model","unlock"]
+  wheels: ["id","name","model","unlock"],
+  parts: ["id","name","category","price","unlock"],
+  audio: ["id","label","default","min","max"]
 };
 export async function loadCatalog(name, fetcher = fetch) {
   if (!Object.hasOwn(CATALOGS, name)) throw new Error("Unknown catalog: " + name);
@@ -27,7 +31,7 @@ export async function loadCatalog(name, fetcher = fetch) {
     for (const key of required[name]) if (item[key] === undefined || item[key] === null) throw new Error(name + " item missing " + key);
     if (seen.has(item.id)) throw new Error("Duplicate " + name + " id: " + item.id);
     seen.add(item.id);
-    if (name === "levels" && (!Array.isArray(item.layout.controlPoints) || item.layout.controlPoints.length < 6)) throw new Error("Invalid circuit geometry: " + item.id);
+    if (name === "levels" && (!Array.isArray(item.layout.controlPoints) || item.layout.controlPoints.length < 8)) throw new Error("Invalid circuit geometry: " + item.id);
   }
   return items;
 }
