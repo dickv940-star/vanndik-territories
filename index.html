@@ -9,7 +9,7 @@
 
 /* VANNDIK_3D_STAGE */
 .canvas-wrap{isolation:isolate;overflow:hidden;min-height:clamp(300px,45vw,600px);background:#050a12}
-.canvas-wrap>canvas#game{visibility:hidden;position:relative;z-index:0}
+.canvas-wrap>canvas#game{position:relative;z-index:0}body.three-ready .canvas-wrap>canvas#game{visibility:hidden}
 .three-stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:none}
 #overlay{z-index:3}
 </style>
@@ -86,7 +86,7 @@ function renderTracks(){
 function syncTrack(){$("trackTitle").textContent=String(selected+1).padStart(2,"0")+" / "+circuits[selected][0].toUpperCase()+" — "+circuits[selected][1].toUpperCase()}
 function point(a,r=0){return{x:500+(trackRadius.x+r)*Math.cos(a),y:300+(trackRadius.y+r*.62)*Math.sin(a)}}
 function drawCar(a,r,color,scale=1){let p=point(a,r);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a+Math.PI/2);ctx.scale(scale,scale);ctx.fillStyle="#05090e";ctx.fillRect(-15,-24,30,48);ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(-12,-22,24,44,7);ctx.fill();ctx.fillStyle="#152638";ctx.fillRect(-9,-9,18,13);ctx.fillStyle="#d9f9ff";ctx.fillRect(-9,-19,5,3);ctx.fillRect(4,-19,5,3);ctx.fillStyle="#ff6a60";ctx.fillRect(-9,17,5,3);ctx.fillRect(4,17,5,3);ctx.restore()}
-function draw(){let w=1000,h=600;ctx.clearRect(0,0,w,h);let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#172c32");g.addColorStop(1,"#0a141b");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+function draw(){if(document.body.classList.contains("three-ready"))return;let w=1000,h=600;ctx.clearRect(0,0,w,h);let g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#172c32");g.addColorStop(1,"#0a141b");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
 ctx.strokeStyle="#29443e";ctx.lineWidth=3;for(let i=0;i<60;i++){let x=(i*173)%w,y=(i*97)%h;ctx.beginPath();ctx.arc(x,y,2+(i%4),0,Math.PI*2);ctx.stroke()}
 ctx.beginPath();ctx.ellipse(500,300,trackRadius.x,trackRadius.y,0,0,Math.PI*2);ctx.strokeStyle="#d1d9d5";ctx.lineWidth=118;ctx.stroke();ctx.strokeStyle="#26343b";ctx.lineWidth=108;ctx.stroke();ctx.setLineDash([20,20]);ctx.strokeStyle="#73818a";ctx.lineWidth=2;ctx.stroke();ctx.setLineDash([]);
 ctx.strokeStyle="#dbe2df";ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(500,300,trackRadius.x+58,trackRadius.y+36,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(500,300,trackRadius.x-58,trackRadius.y-36,0,0,Math.PI*2);ctx.stroke();
@@ -221,7 +221,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
 const wrap=document.querySelector(".canvas-wrap");
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
-renderer.domElement.className="three-stage";wrap.appendChild(renderer.domElement);
+renderer.domElement.className="three-stage";wrap.appendChild(renderer.domElement);document.body.classList.add("three-ready");
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080f1b);scene.fog=new THREE.Fog(0x080f1b,65,145);
 const camera=new THREE.PerspectiveCamera(62,1,.1,250);
