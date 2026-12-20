@@ -24,6 +24,7 @@ https://dickv940-star.github.io/vanndik-territories/
 - `src/content-registry.js`: JSON catalog loader and validation.
 - `src/game-ui.js`: garage, dealer, driver studio, workshop, game modes and settings.
 - `src/driver-preview.js`: procedural driver preview and optional GLB/GLTF loading.
+- `src/garage-preview.js`: rotating garage vehicle preview with optional GLB/GLTF loading.
 - `src/audio-engine.js`: local Web Audio synthesis; no paid audio service.
 - `levels/levels.json`: all 30 circuit definitions.
 - `catalog/`: cars, drivers, helmets, costumes, wheels, tuning parts and audio channel definitions.
@@ -33,7 +34,7 @@ https://dickv940-star.github.io/vanndik-territories/
 
 ## Add a vehicle, driver, helmet, costume or wheel
 1. Put an original or appropriately licensed model in the corresponding `assets/<category>/` directory.
-2. Use GLB/GLTF. For cars, use a consistent forward direction (front toward -Z), centered width, and wheels touching the ground. For drivers, use a ground-level origin and approximately human height. Helmet models should be centered and sized for the head attachment point; costume models should use the same scale/origin as the driver model.
+2. Use GLB/GLTF. For cars, use a consistent forward direction (front toward -Z), centered width, and wheels touching the ground. Name paint materials with `body`, `paint`, or `shell` so the in-game paint picker can recolor them. For drivers, use a ground-level origin and approximately human height. Helmet models should be centered and sized for the head attachment point; costume models should use the same scale/origin as the driver model.
 3. Add a new item with a unique stable ID to the matching JSON catalog. Keep all required fields and a valid `/assets/...` model path.
 4. For cars, define unlock level/points and speed, acceleration, handling, and braking stats. For tuning parts, define one or more of `speedMultiplier`, `accelerationMultiplier`, `handlingMultiplier`, `brakingMultiplier`, or `nitroMultiplier` under `effects`.
 5. Run `npm run validate:content` and `node scripts/check-syntax.mjs`, test the model in the browser, then commit and push.
