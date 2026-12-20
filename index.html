@@ -145,8 +145,9 @@ if(remoteSeats.length){
  $("position").textContent=(ordered.findIndex(p=>p.seat===(remoteSeats.find(x=>x.seat===1)||remoteSeats[0]).seat)+1)+" / "+remoteSeats.length;
  if(remoteSeats.every(p=>multiCars[p.seat-1]?.lap>=targetLaps())){lap=targetLaps();hud();draw();end();return;}
 }else{
+ let spec=getCarSpec(),mods=tuningMods();
  let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s,left=keys.left||keys.ArrowLeft||keys.a,right=keys.right||keys.ArrowRight||keys.d,boost=(keys.boost||keys.Shift)&&mods.nitro>1,handbrake=keys.handbrake||keys[" "];
- let spec=getCarSpec(),mods=tuningMods(),max=spec.max*mods.speed*(boost?1.22*mods.nitro:1),acc=spec.acc*mods.acc*(boost?1.55:1);speed+=((gas?acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;speed=Math.max(0,Math.min(max,speed));angle+=((left?-1:0)+(right?1:0))*(1.3+speed*.12)*spec.handling*mods.handling*(handbrake?1.45:1)*dt;angle+=speed/270*dt;
+ let max=spec.max*mods.speed*(boost?1.22*mods.nitro:1),acc=spec.acc*mods.acc*(boost?1.55:1);speed+=((gas?acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;speed=Math.max(0,Math.min(max,speed));angle+=((left?-1:0)+(right?1:0))*(1.3+speed*.12)*spec.handling*mods.handling*(handbrake?1.45:1)*dt;angle+=speed/270*dt;
  lane+=(left?-1:0)+(right?1:0);lane*=Math.pow(.04,dt);lane=Math.max(-42,Math.min(42,lane));
  aiAngle=aiAngle.map((a,i)=>a+dt*(.43+i*.035));
  let normalized=((angle+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
