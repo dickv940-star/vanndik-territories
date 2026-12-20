@@ -43,4 +43,4 @@ async function update(){
 window.addEventListener("vanndik-catalogs-ready",()=>{catalogs=window.__vanndikCatalogs;update()});
 window.addEventListener("vanndik-loadout-change",e=>{loadout={...loadout,...e.detail};update()});if(window.__vanndikCatalogs){catalogs=window.__vanndikCatalogs;update()}
 new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix()}).observe(host);
-function frame(){if(avatar)avatar.rotation.y=Math.sin(performance.now()*.00045)*.18;renderer.render(scene,camera);requestAnimationFrame(frame)}frame();
+function frame(){if(host.getClientRects().length){if(avatar)avatar.rotation.y=Math.sin(performance.now()*.00045)*.18;renderer.render(scene,camera)}requestAnimationFrame(frame)}frame();
