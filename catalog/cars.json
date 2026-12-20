@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "porsche-911-gt3-rs",
+      "name": "Porsche 911 GT3 RS",
+      "category": "sports",
+      "model": "/assets/cars/porsche-911-gt3-rs.glb",
+      "thumbnail": "/assets/cars/porsche-911-gt3-rs.webp",
+      "unlock": {
+        "level": 1,
+        "points": 0
+      },
+      "stats": {
+        "speed": 5.2,
+        "acceleration": 2.2,
+        "handling": 1.12,
+        "braking": 85
+      },
+      "modelVariant": 0,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "ferrari-296-gtb",
+      "name": "Ferrari 296 GTB",
+      "category": "supercar",
+      "model": "/assets/cars/ferrari-296-gtb.glb",
+      "thumbnail": "/assets/cars/ferrari-296-gtb.webp",
+      "unlock": {
+        "level": 13,
+        "points": 1100
+      },
+      "stats": {
+        "speed": 5.5,
+        "acceleration": 2.35,
+        "handling": 1.02,
+        "braking": 85
+      },
+      "modelVariant": 1,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "lamborghini-huracan-sto",
+      "name": "Lamborghini Huracán STO",
+      "category": "supercar",
+      "model": "/assets/cars/lamborghini-huracan-sto.glb",
+      "thumbnail": "/assets/cars/lamborghini-huracan-sto.webp",
+      "unlock": {
+        "level": 16,
+        "points": 1400
+      },
+      "stats": {
+        "speed": 5.35,
+        "acceleration": 2.25,
+        "handling": 1.16,
+        "braking": 85
+      },
+      "modelVariant": 2,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "mclaren-750s",
+      "name": "McLaren 750S",
+      "category": "supercar",
+      "model": "/assets/cars/mclaren-750s.glb",
+      "thumbnail": "/assets/cars/mclaren-750s.webp",
+      "unlock": {
+        "level": 20,
+        "points": 1800
+      },
+      "stats": {
+        "speed": 5.8,
+        "acceleration": 2.4,
+        "handling": 1.04,
+        "braking": 85
+      },
+      "modelVariant": 3,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "mercedes-amg-gt-black-series",
+      "name": "Mercedes-AMG GT Black Series",
+      "category": "sports",
+      "model": "/assets/cars/mercedes-amg-gt-black-series.glb",
+      "thumbnail": "/assets/cars/mercedes-amg-gt-black-series.webp",
+      "unlock": {
+        "level": 10,
+        "points": 800
+      },
+      "stats": {
+        "speed": 5.45,
+        "acceleration": 2.3,
+        "handling": 1.08,
+        "braking": 85
+      },
+      "modelVariant": 4,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "nissan-gt-r-nismo",
+      "name": "Nissan GT-R Nismo",
+      "category": "sports",
+      "model": "/assets/cars/nissan-gt-r-nismo.glb",
+      "thumbnail": "/assets/cars/nissan-gt-r-nismo.webp",
+      "unlock": {
+        "level": 4,
+        "points": 250
+      },
+      "stats": {
+        "speed": 5.25,
+        "acceleration": 2.3,
+        "handling": 1.1,
+        "braking": 85
+      },
+      "modelVariant": 5,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "toyota-gr-supra",
+      "name": "Toyota GR Supra",
+      "category": "sports",
+      "model": "/assets/cars/toyota-gr-supra.glb",
+      "thumbnail": "/assets/cars/toyota-gr-supra.webp",
+      "unlock": {
+        "level": 2,
+        "points": 100
+      },
+      "stats": {
+        "speed": 4.9,
+        "acceleration": 2.05,
+        "handling": 1.14,
+        "braking": 85
+      },
+      "modelVariant": 6,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "bmw-m4-csl",
+      "name": "BMW M4 CSL",
+      "category": "sports",
+      "model": "/assets/cars/bmw-m4-csl.glb",
+      "thumbnail": "/assets/cars/bmw-m4-csl.webp",
+      "unlock": {
+        "level": 6,
+        "points": 400
+      },
+      "stats": {
+        "speed": 5.15,
+        "acceleration": 2.15,
+        "handling": 1.13,
+        "braking": 85
+      },
+      "modelVariant": 7,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "ford-mustang-dark-horse",
+      "name": "Ford Mustang Dark Horse",
+      "category": "muscle",
+      "model": "/assets/cars/ford-mustang-dark-horse.glb",
+      "thumbnail": "/assets/cars/ford-mustang-dark-horse.webp",
+      "unlock": {
+        "level": 8,
+        "points": 600
+      },
+      "stats": {
+        "speed": 5,
+        "acceleration": 2.25,
+        "handling": 0.96,
+        "braking": 85
+      },
+      "modelVariant": 8,
+      "source": "placeholder-model-slot"
+    },
+    {
+      "id": "bugatti-chiron-super-sport",
+      "name": "Bugatti Chiron Super Sport",
+      "category": "hypercar",
+      "model": "/assets/cars/bugatti-chiron-super-sport.glb",
+      "thumbnail": "/assets/cars/bugatti-chiron-super-sport.webp",
+      "unlock": {
+        "level": 25,
+        "points": 2400
+      },
+      "stats": {
+        "speed": 6,
+        "acceleration": 2.5,
+        "handling": 0.94,
+        "braking": 85
+      },
+      "modelVariant": 9,
+      "source": "placeholder-model-slot"
+    }
+  ]
+}
