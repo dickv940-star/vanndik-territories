@@ -198,6 +198,10 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSp
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080f1b);scene.fog=new THREE.Fog(0x080f1b,65,145);
 const camera=new THREE.PerspectiveCamera(62,1,.1,250);
 const hemi=new THREE.HemisphereLight(0xa9d6ff,0x18212a,1.7);scene.add(hemi);
+const weatherPositions=new Float32Array(900*3);
+for(let i=0;i<900;i++){weatherPositions[i*3]=(Math.random()-.5)*100;weatherPositions[i*3+1]=Math.random()*28;weatherPositions[i*3+2]=(Math.random()-.5)*80;}
+const weatherGeometry=new THREE.BufferGeometry();weatherGeometry.setAttribute("position",new THREE.BufferAttribute(weatherPositions,3));
+const weatherParticles=new THREE.Points(weatherGeometry,new THREE.PointsMaterial({color:0xa9d9f3,size:.085,transparent:true,opacity:.72,depthWrite:false}));weatherParticles.visible=false;scene.add(weatherParticles);let activeWeather="clear";
 const sun=new THREE.DirectionalLight(0xe4f3ff,2.1);sun.position.set(-30,50,25);scene.add(sun);
 const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,140),mat(0x101d25,1));ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
@@ -365,6 +369,9 @@ function render(){
  else desired=new THREE.Vector3(target.x+Math.sin(yaw)*10,7.3,target.z+Math.cos(yaw)*10);
  camera.position.lerp(desired,mode==="chase"?.09:.16);camera.lookAt(target.x,mode==="overhead"?0:1.1,target.z);
  const level=window.__vanndikCatalogs?.levels?.[levelIndex],tod=level?.timeOfDay||"night",weather=level?.weather||"clear";
+ if(weather!==activeWeather){activeWeather=weather;weatherParticles.visible=["rain","storm","snow","fog"].includes(weather);weatherParticles.material.color.setHex(weather==="snow"?0xeaf5ff:weather==="fog"?0xc4d4df:0x8bb9d5);weatherParticles.material.size=weather==="snow"?.14:.075;weatherParticles.material.opacity=weather==="storm"?.88:.62;}
+ const wp=weatherGeometry.attributes.position.array;for(let i=0;i<900;i++){const y=i*3+1;wp[y]-=weather==="storm"?.62:weather==="rain"?.42:.12;wp[i*3]+=(weather==="storm"?.12:0);if(wp[y]<-.2){wp[y]=18+Math.random()*10;wp[i*3]=(Math.random()-.5)*100;wp[i*3+2]=(Math.random()-.5)*80;}}weatherGeometry.attributes.position.needsUpdate=true;
+ asphalt.roughness=weather==="rain"||weather==="storm"?.28:weather==="snow"?.72:.96;asphalt.metalness=weather==="rain"||weather==="storm"?.3:0;asphalt.color.setHex(weather==="snow"?0x46535c:0x252d36);
  const palette={day:[0x8db5c7,0x1c2c35,1.5,1.9],sunset:[0x79556a,0x281b28,1.0,1.25],night:[0x080f1b,0x080f1b,.65,.75],dawn:[0x465c79,0x172333,.95,1.1],dynamic:[0x172638,0x111923,1.1,1.3]};
  const colors=tod==="dynamic"?(levelIndex%2?palette.night:palette.sunset):(palette[tod]||palette.night);
  scene.background.setHex(colors[0]);scene.fog.color.setHex(weather==="fog"||weather==="storm"?0x344454:colors[1]);scene.fog.near=weather==="fog"?24:weather==="storm"?30:65;scene.fog.far=weather==="fog"?90:weather==="storm"?110:145;
