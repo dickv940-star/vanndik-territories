@@ -292,7 +292,7 @@ function carMesh(color,modelIndex=0){
   let tire=add(new THREE.CylinderGeometry(.405,.405,.29,24),rubber,x,.49,z,0,0,Math.PI/2);
   let rim=add(new THREE.CylinderGeometry(.285,.285,.305,24),chrome,x*1.005,.49,z,0,0,Math.PI/2);
   add(new THREE.CylinderGeometry(.19,.19,.315,20),dark,x*1.01,.49,z,0,0,Math.PI/2);
-  for(let k=0;k<10;k++){let a=k*Math.PI/5;add(new THREE.BoxGeometry(.045,.24,.035),chrome,x*1.015,.49+Math.sin(a)*.12,z+Math.cos(a)*.12,0,a,0);}
+  const spokes=[];for(let k=0;k<10;k++){let a=k*Math.PI/5;spokes.push(add(new THREE.BoxGeometry(.045,.24,.035),chrome,x*1.015,.49+Math.sin(a)*.12,z+Math.cos(a)*.12,0,a,0));}root.userData.spokes=[...(root.userData.spokes||[]),...spokes];root.userData.rimMaterial=chrome;
   add(new THREE.CylinderGeometry(.07,.07,.32,16),chrome,x*1.02,.49,z,0,0,Math.PI/2);
   // Fenders arch visually above each wheel.
   let arch=add(new THREE.TorusGeometry(.49,.075,8,28,Math.PI),paint,x,.64,z,0,Math.PI,0);arch.scale.set(1.02,1,.9);
@@ -340,6 +340,10 @@ function render(){
  const modelIndex=Math.max(0,Math.min(9,s.carIndex||0));
  const bodyScale=[1,1.02,.99,1.04,1.01,1, .96,1.01,1.03,1.08][modelIndex];
  cars[0].scale.set(bodyScale,1,1.03-(modelIndex%3)*.015);
+ const wheelStyle=localStorage.getItem("vt_wheels")||"wheel-forged-5-spoke";
+ const wheelColors={"wheel-forged-5-spoke":0xb6c4cf,"wheel-split-7-spoke":0x8c9eac,"wheel-aero-disc":0x293642,"wheel-deep-dish":0xb58a4c,"wheel-track-multi-spoke":0xd0d6db,"wheel-carbon-turbine":0x303b46};
+ if(cars[0].userData.rimMaterial)cars[0].userData.rimMaterial.color.setHex(wheelColors[wheelStyle]||0xb6c4cf);
+ if(cars[0].userData.spokes)cars[0].userData.spokes.forEach(spoke=>{spoke.visible=wheelStyle!=="wheel-aero-disc";});
  cars.forEach((m,i)=>{
   const p=players.find(x=>x.seat===i+1);m.visible=!!p&&!(i===0&&customCarRoot);if(i===0&&customCarRoot)customCarRoot.visible=!!p;if(!p)return;
   if(i>0&&m.userData.paint)m.userData.paint.color.set(["#f5c96a","#f27c7c","#a78bfa","#79d69b","#f29b55"][i-1]||"#f5c96a");
