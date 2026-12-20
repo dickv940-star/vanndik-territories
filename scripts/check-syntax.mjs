@@ -10,7 +10,7 @@ for (const [i, source] of inline.entries()) {
   new Function(code);
   console.log("inline script " + i + ": syntax OK");
 }
-for (const path of ["src/content-registry.js","src/game-ui.js","src/driver-preview.js","src/audio-engine.js","network/network-client.js"]) {
+for (const path of ["src/content-registry.js","src/game-ui.js","src/driver-preview.js","src/garage-preview.js","src/audio-engine.js","network/network-client.js"]) {
   const source = await readFile(path, "utf8");
   const code = source.replace(/^import\s+[\s\S]*?;\s*/gm, "").replace(/^export\s+/gm, "");
   if (path === "src/game-ui.js") new Function("return (async()=>{" + code + "})");
