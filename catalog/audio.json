@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "master",
+      "label": "Master Volume",
+      "default": 0.8,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "engine",
+      "label": "Engine Sound",
+      "default": 0.9,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "music",
+      "label": "Music",
+      "default": 0.45,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "environment",
+      "label": "Environment",
+      "default": 0.55,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "tires",
+      "label": "Tire Sound",
+      "default": 0.7,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "collision",
+      "label": "Collision Sound",
+      "default": 0.7,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "id": "ui",
+      "label": "UI Sound",
+      "default": 0.65,
+      "min": 0,
+      "max": 1
+    }
+  ]
+}
