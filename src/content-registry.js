@@ -1,6 +1,7 @@
 // VANNDIK TERRITORIES content registry. Static JSON catalogs keep content separate from gameplay.
 const CATALOGS = {
   levels: "./levels/levels.json",
+  customCircuits: "./catalog/custom-circuits.json",
   cars: "./catalog/cars.json",
   drivers: "./catalog/drivers.json",
   helmets: "./catalog/helmets.json",
@@ -11,6 +12,7 @@ const CATALOGS = {
 };
 const required = {
   levels: ["id","number","name","championship","timeOfDay","layout","challenge"],
+  customCircuits: ["id","number","name","championship","timeOfDay","layout","challenge"],
   cars: ["id","name","category","model","unlock","stats"],
   drivers: ["id","name","model","unlock"],
   helmets: ["id","name","model","unlock"],
