@@ -314,8 +314,10 @@ window.addEventListener("vanndik-catalogs-ready",()=>loadCatalogCar(document.get
 document.getElementById("car")?.addEventListener("change",()=>loadCatalogCar(document.getElementById("car").selectedIndex));
 
 function resize(){let w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/Math.max(h,1);camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(wrap);resize();
+let vehicleFrameTime=0;
 function render(){
  const s=window.__vanndikGetRaceState?.()||{};
+ const frameTime=performance.now(),frameDt=vehicleFrameTime?Math.min(.05,(frameTime-vehicleFrameTime)/1000):0;vehicleFrameTime=frameTime;
  const trafficCount=Math.min(5,window.__vanndikCatalogs?.levels?.[s.selected||0]?.traffic?.vehicles||0);const players=s.remoteSeats?.length?s.remoteSeats.map(p=>({seat:p.seat,...(s.multiCars?.[p.seat-1]||{})})):[{seat:1,angle:s.angle??-Math.PI/2,lane:s.lane||0},...(s.aiAngle||[]).slice(0,trafficCount).map((a,i)=>({seat:i+2,angle:a,lane:[-22,-11,0,11,22][i]}))];
  const levelIndex=Math.max(0,Math.min(29,s.selected||0));
  if(trackGroups.length){if(activeTrack!==levelIndex){trackGroups.forEach((g,i)=>g.visible=i===levelIndex);activeTrack=levelIndex;}if(activeEnvironment!==levelIndex){environmentGroups.forEach((g,i)=>g.visible=i===levelIndex);activeEnvironment=levelIndex;}}
@@ -333,7 +335,8 @@ function render(){
  cars.forEach((m,i)=>{
   const p=players.find(x=>x.seat===i+1);m.visible=!!p&&!(i===0&&customCarRoot);if(i===0&&customCarRoot)customCarRoot.visible=!!p;if(!p)return;
   if(i>0&&m.userData.paint)m.userData.paint.color.set(["#f5c96a","#f27c7c","#a78bfa","#79d69b","#f29b55"][i-1]||"#f5c96a");
-  const data=laneOffset(p);
+  const wheelRate=Math.min(2.2,Math.max(0,(p.speed??(i===0?s.speed:0))*.065));(m.userData.wheelGroups||[]).forEach(w=>{w.rotation.x-=wheelRate*frameDt;});
+   const data=laneOffset(p);
   if(data){const pos=data.point.clone().addScaledVector(data.normal,(p.lane||0)*.12);m.position.set(pos.x,pos.y+.05,pos.z);m.rotation.y=Math.atan2(-data.tangent.x,-data.tangent.z);if(i===0&&customCarRoot){customCarRoot.position.copy(m.position);customCarRoot.rotation.y=m.rotation.y;}}
   else {const t=p.angle??-Math.PI/2,pos=pt(t,(p.lane||0)*.12);m.position.set(pos.x,.05,pos.z);const dx=-30*Math.sin(t),dz=19*Math.cos(t);m.rotation.y=Math.atan2(-dx,-dz);}
  });
