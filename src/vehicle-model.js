@@ -105,8 +105,8 @@ export function createVehicleModel(THREE, color = "#65e6ed", modelIndex = 0) {
       tread.position.set(0,Math.sin(a)*.398,Math.cos(a)*.398);tread.rotation.x=a;wheel.add(tread);
     }
     // Rounded wheel arch lips follow the tyre radius.
-    const arch=add(new THREE.TorusGeometry(.48,.055,8,32,Math.PI),paint,x,.63,z,0,Math.PI,0);
-    arch.scale.set(1.03,1,.9);
+    const arch=add(new THREE.TorusGeometry(.48,.055,8,32,Math.PI),paint,x,.63,z);
+    arch.rotation.y=Math.PI/2;arch.scale.set(1.03,1,.9);
   }
   // Ground-facing diffuser details and front splitter fins.
   for(let i=0;i<5;i++)add(new THREE.BoxGeometry(.045,.12,.30),carbon,(i-2)*.28,.34,L*.45);
