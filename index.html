@@ -62,7 +62,7 @@ function checkCircuitHazards(previous,current,lane){
  return false;
 }
 function currentMode(){try{return JSON.parse(localStorage.getItem("vt_mode")||"\"championship\"")}catch{return "championship"}}
-function targetLaps(){const mode=currentMode(),custom=window.__vanndikCatalogs?.levels?.[selected];return mode==="free-drive"?Infinity:mode==="time-trial"?1:Math.max(1,Math.min(20,Number(custom?.challenge?.laps)||3))}
+function targetLaps(){const mode=currentMode(),custom=window.__vanndikCatalogs?.levels?.[selected];return mode==="free-drive"||mode==="practice"?Infinity:mode==="time-trial"||mode==="qualifying"?1:Math.max(1,Math.min(20,Number(custom?.challenge?.laps)||3))}
 function playerLevel(){return unlocked}
 function catalogCar(id){return window.__vanndikCatalogs?.cars?.find(c=>c.id===id)||null}
 function getCarSpec(){const item=catalogCar(car);if(item)return {name:item.name,max:item.stats.speed,acc:item.stats.acceleration,handling:item.stats.handling,desc:item.category+" performance vehicle"};return carSpecs[car]||carSpecs.porsche}
@@ -442,6 +442,7 @@ function render(){
  if(mode==="overhead"){desired=new THREE.Vector3(target.x,28,target.z+.1);}
  else if(mode==="cockpit"){desired=new THREE.Vector3(target.x+Math.sin(yaw)*.28,target.y+1.48,target.z+Math.cos(yaw)*.28);lookTarget.add(new THREE.Vector3(-Math.sin(yaw)*9,1.25,-Math.cos(yaw)*9));}
  else if(mode==="hood"){desired=new THREE.Vector3(target.x-Math.sin(yaw)*1.7,target.y+2.35,target.z-Math.cos(yaw)*1.7);lookTarget.add(new THREE.Vector3(-Math.sin(yaw)*12,1.5,-Math.cos(yaw)*12));}
+ else if(mode==="tv"||mode==="trackside"){const side=data?.normal||new THREE.Vector3(1,0,0);desired=target.clone().addScaledVector(side,16).add(new THREE.Vector3(0,5.2,0));lookTarget=target.clone().add(new THREE.Vector3(0,1.1,0));}
  else {desired=new THREE.Vector3(target.x+Math.sin(yaw)*10,target.y+7.3,target.z+Math.cos(yaw)*10);lookTarget.y+=1.1;}
  camera.position.lerp(desired,mode==="chase"?.09:.16);camera.lookAt(lookTarget);
  const level=window.__vanndikCatalogs?.levels?.[levelIndex];let tod=level?.timeOfDay||"night",weather=level?.weather||"clear";if(tod==="dynamic")tod=["day","sunset","night","dawn"][Math.floor((s.elapsed||0)/45)%4];if(weather==="dynamic")weather=["clear","rain","fog","storm"][Math.floor((s.elapsed||0)/32)%4];
