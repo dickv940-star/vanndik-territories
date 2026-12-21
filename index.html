@@ -77,10 +77,10 @@ function refreshGarage(){
  $("careerStats").textContent="LEVEL "+playerLevel()+" · "+points+" POINTS · "+coins+" COINS · "+starsTotal+" STARS";
  const spec=getCarSpec();$("carInfo").textContent=spec.name+" — "+spec.desc+" Paint and tuning apply to the selected vehicle.";
 }
-window.addEventListener("vanndik-catalogs-ready",()=>{const levels=window.__vanndikCatalogs?.levels;if(!Array.isArray(levels)||levels.length!==30)return;circuits=levels.map(x=>[x.name,x.environment.toUpperCase(),x.championship]);selected=Math.min(selected,29);refreshGarage();renderTracks();syncTrack();draw();});
+window.addEventListener("vanndik-catalogs-ready",()=>{const levels=window.__vanndikCatalogs?.levels;if(!Array.isArray(levels)||levels.length<30)return;circuits=levels.map(x=>[x.name,(x.environment||"custom").toUpperCase(),x.championship||"CUSTOM CHAMPIONSHIP",x.number>30]);selected=Math.min(selected,levels.length-1);refreshGarage();renderTracks();syncTrack();draw();});
 function renderTracks(){
  $("tracks").innerHTML="";let records={};try{records=JSON.parse(localStorage.getItem("vt_level_records")||"{}")}catch{}
- circuits.forEach((t,i)=>{let b=document.createElement("button"),key="level-"+String(i+1).padStart(2,"0"),rec=records[key];b.className="track"+(i===selected?" active":"");b.disabled=i>=unlocked;
+ circuits.forEach((t,i)=>{let b=document.createElement("button"),key=t[3]?"custom-"+t[0].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""):"level-"+String(i+1).padStart(2,"0"),rec=records[key];b.className="track"+(i===selected?" active":"");b.disabled=!t[3]&&i>=unlocked;
  b.innerHTML="<span class=\"num\">"+String(i+1).padStart(2,"0")+"</span><span><strong>"+t[0]+" — "+t[1]+"</strong><small>"+t[2]+(rec?" · "+"★".repeat(rec.stars)+" · BEST "+fmt(rec.best):" · NOT CLEARED")+"</small></span><span class=\"lock\">"+(i<unlocked?"✓":"LOCK")+"</span>";
  b.onclick=()=>{selected=i;syncTrack();renderTracks();draw()};$("tracks").append(b)});$("progress").style.width=(unlocked/30*100)+"%";
 }
@@ -112,10 +112,10 @@ function end(){
   points+=earned;coins+=coinsEarned;starsTotal+=starsEarned;
   localStorage.setItem("vt_points",String(points));localStorage.setItem("vt_coins",String(coins));localStorage.setItem("vt_stars",String(starsTotal));
   const records=(()=>{try{return JSON.parse(localStorage.getItem("vt_level_records")||"{}")}catch{return {}}})();
-  const key="level-"+String(selected+1).padStart(2,"0"),old=records[key]||{stars:0,best:Infinity};
+  const key=levelData?.number>30?levelData.id:"level-"+String(selected+1).padStart(2,"0"),old=records[key]||{stars:0,best:Infinity};
   records[key]={stars:Math.max(old.stars,starsEarned),best:Math.min(old.best,elapsed),last:elapsed};localStorage.setItem("vt_level_records",JSON.stringify(records));
   const achievements=(()=>{try{return JSON.parse(localStorage.getItem("vt_achievements")||"[]")}catch{return []}})();const completed=Object.keys(records).length;for(const id of ["first-finish",...(starsEarned===3?["three-stars"]:[]),...(completed>=10?["ten-circuits"]:[]),...(completed>=30?["all-circuits"]:[]),...(starsTotal>=90?["ninety-stars"]:[])])if(!achievements.includes(id))achievements.push(id);localStorage.setItem("vt_achievements",JSON.stringify(achievements));
-  if(selected+1===unlocked&&unlocked<30){unlocked++;localStorage.setItem("vt_unlocked",unlocked)}
+  if(selected<30&&selected+1===unlocked&&unlocked<30){unlocked++;localStorage.setItem("vt_unlocked",unlocked)}
   renderTracks();refreshGarage();window.dispatchEvent(new CustomEvent("vanndik-career-update"));
  }
  $("overlayTitle").textContent=passed?"TRIAL COMPLETE":"TRIAL ENDED";
@@ -267,8 +267,8 @@ function buildTrack(level){
  return {group,curve};
 }
 function refreshTracks(){
- const levels=window.__vanndikCatalogs?.levels;if(!levels||levels.length!==30)return;
- trackRoot.clear();trackCurves=[];trackGroups=[];
+ const levels=window.__vanndikCatalogs?.levels;if(!levels||levels.length<30)return;
+ trackRoot.clear();environmentRoot.clear();trackCurves=[];trackGroups=[];environmentGroups=[];
  levels.forEach((level,i)=>{const built=buildTrack(level);trackRoot.add(built.group);trackGroups.push(built.group);trackCurves.push(built.curve);const env=buildEnvironment(level,i);environmentRoot.add(env);environmentGroups.push(env);});
  activeTrack=-1;activeEnvironment=-1;
 }
@@ -320,7 +320,7 @@ function render(){
  const s=window.__vanndikGetRaceState?.()||{};
  const frameTime=performance.now(),frameDt=vehicleFrameTime?Math.min(.05,(frameTime-vehicleFrameTime)/1000):0;vehicleFrameTime=frameTime;
  const trafficCount=Math.min(5,window.__vanndikCatalogs?.levels?.[s.selected||0]?.traffic?.vehicles||0);const players=s.remoteSeats?.length?s.remoteSeats.map(p=>({seat:p.seat,...(s.multiCars?.[p.seat-1]||{})})):[{seat:1,angle:s.angle??-Math.PI/2,lane:s.lane||0},...(s.aiAngle||[]).slice(0,trafficCount).map((a,i)=>({seat:i+2,angle:a,lane:[-22,-11,0,11,22][i]}))];
- const levelIndex=Math.max(0,Math.min(29,s.selected||0));
+ const levelCount=window.__vanndikCatalogs?.levels?.length||30;const levelIndex=Math.max(0,Math.min(levelCount-1,s.selected||0));
  if(trackGroups.length){if(activeTrack!==levelIndex){trackGroups.forEach((g,i)=>g.visible=i===levelIndex);activeTrack=levelIndex;}if(activeEnvironment!==levelIndex){environmentGroups.forEach((g,i)=>g.visible=i===levelIndex);activeEnvironment=levelIndex;}}
  const curve=trackCurves[levelIndex];
  const laneOffset=(p)=>{if(!curve)return null;const u=(((p.angle??-Math.PI/2)+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)/(Math.PI*2);const point=curve.getPointAt(u),tangent=curve.getTangentAt(u),normal=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();return {point,tangent,normal,u};};
