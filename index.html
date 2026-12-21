@@ -62,7 +62,7 @@ function checkCircuitHazards(previous,current,lane){
  return false;
 }
 function currentMode(){try{return JSON.parse(localStorage.getItem("vt_mode")||"\"championship\"")}catch{return "championship"}}
-function targetLaps(){const mode=currentMode(),custom=window.__vanndikCatalogs?.levels?.[selected];return mode==="free-drive"||mode==="practice"?Infinity:mode==="time-trial"||mode==="qualifying"?1:Math.max(1,Math.min(20,Number(custom?.challenge?.laps)||3))}
+function targetLaps(){const mode=currentMode(),custom=window.__vanndikCatalogs?.levels?.[selected];let cfg={};try{cfg=JSON.parse(localStorage.getItem("vt_race_config")||"{}")}catch{};return mode==="free-drive"||mode==="practice"?Infinity:mode==="time-trial"||mode==="qualifying"?1:Math.max(1,Math.min(20,Number(cfg.laps)||Number(custom?.challenge?.laps)||3))}
 function playerLevel(){return unlocked}
 function catalogCar(id){return window.__vanndikCatalogs?.cars?.find(c=>c.id===id)||null}
 function getCarSpec(){const item=catalogCar(car);if(item)return {name:item.name,max:item.stats.speed,acc:item.stats.acceleration,handling:item.stats.handling,desc:item.category+" performance vehicle"};return carSpecs[car]||carSpecs.porsche}
@@ -214,6 +214,7 @@ $net("closeRoom").addEventListener("click", () => {
 </script>
 
 <script type="module" src="./src/game-ui.js"></script>
+<script type="module" src="./src/race-menu.js"></script>
 <script type="module" src="./src/garage-preview.js"></script>
 <script type="module" src="./src/driver-preview.js"></script>
 <script type="module" src="./src/audio-engine.js"></script>
@@ -409,7 +410,7 @@ let vehicleFrameTime=0;
 function render(){
  const s=window.__vanndikGetRaceState?.()||{};
  const frameTime=performance.now(),frameDt=vehicleFrameTime?Math.min(.05,(frameTime-vehicleFrameTime)/1000):0;vehicleFrameTime=frameTime;
- const trafficCount=Math.min(5,window.__vanndikCatalogs?.levels?.[s.selected||0]?.traffic?.vehicles||0);const players=s.remoteSeats?.length?s.remoteSeats.map(p=>({seat:p.seat,...(s.multiCars?.[p.seat-1]||{})})):[{seat:1,angle:s.angle??-Math.PI/2,lane:s.lane||0},...(s.aiAngle||[]).slice(0,trafficCount).map((a,i)=>({seat:i+2,angle:a,lane:[-22,-11,0,11,22][i]}))];
+ let raceCfg={};try{raceCfg=JSON.parse(localStorage.getItem("vt_race_config")||"{}")}catch{};const rivalsCount={easy:2,medium:4,hard:5}[raceCfg.rivals||"medium"]||4;const trafficCount=Math.min(5,rivalsCount,window.__vanndikCatalogs?.levels?.[s.selected||0]?.traffic?.vehicles||rivalsCount);const players=s.remoteSeats?.length?s.remoteSeats.map(p=>({seat:p.seat,...(s.multiCars?.[p.seat-1]||{})})):[{seat:1,angle:s.angle??-Math.PI/2,lane:s.lane||0},...(s.aiAngle||[]).slice(0,trafficCount).map((a,i)=>({seat:i+2,angle:a,lane:[-22,-11,0,11,22][i]}))];
  const levelCount=window.__vanndikCatalogs?.levels?.length||30;const levelIndex=Math.max(0,Math.min(levelCount-1,s.selected||0));
  if(trackGroups.length){if(activeTrack!==levelIndex){trackGroups.forEach((g,i)=>g.visible=i===levelIndex);activeTrack=levelIndex;}if(activeEnvironment!==levelIndex){environmentGroups.forEach((g,i)=>g.visible=i===levelIndex);activeEnvironment=levelIndex;}}
  const curve=trackCurves[levelIndex];
@@ -445,7 +446,7 @@ function render(){
  else if(mode==="tv"||mode==="trackside"){const side=data?.normal||new THREE.Vector3(1,0,0);desired=target.clone().addScaledVector(side,16).add(new THREE.Vector3(0,5.2,0));lookTarget=target.clone().add(new THREE.Vector3(0,1.1,0));}
  else {desired=new THREE.Vector3(target.x+Math.sin(yaw)*10,target.y+7.3,target.z+Math.cos(yaw)*10);lookTarget.y+=1.1;}
  camera.position.lerp(desired,mode==="chase"?.09:.16);camera.lookAt(lookTarget);
- const level=window.__vanndikCatalogs?.levels?.[levelIndex];let tod=level?.timeOfDay||"night",weather=level?.weather||"clear";if(tod==="dynamic")tod=["day","sunset","night","dawn"][Math.floor((s.elapsed||0)/45)%4];if(weather==="dynamic")weather=["clear","rain","fog","storm"][Math.floor((s.elapsed||0)/32)%4];
+ const level=window.__vanndikCatalogs?.levels?.[levelIndex];let tod=level?.timeOfDay||"night",weather=level?.weather||"clear";let raceConfig={};try{raceConfig=JSON.parse(localStorage.getItem("vt_race_config")||"{}")}catch{};if(raceConfig.weather==="day"||raceConfig.weather==="sunset")tod=raceConfig.weather;if(raceConfig.weather==="rain")weather="rain";if(raceConfig.weather==="dynamic"){tod="dynamic";weather="dynamic"}if(tod==="dynamic")tod=["day","sunset","night","dawn"][Math.floor((s.elapsed||0)/45)%4];if(weather==="dynamic")weather=["clear","rain","fog","storm"][Math.floor((s.elapsed||0)/32)%4];
  if(weather!==activeWeather){activeWeather=weather;weatherParticles.visible=["rain","storm","snow","fog"].includes(weather);weatherParticles.material.color.setHex(weather==="snow"?0xeaf5ff:weather==="fog"?0xc4d4df:0x8bb9d5);weatherParticles.material.size=weather==="snow"?.14:.075;weatherParticles.material.opacity=weather==="storm"?.88:.62;}
  const wp=weatherGeometry.attributes.position.array;for(let i=0;i<900;i++){const y=i*3+1;wp[y]-=weather==="storm"?.62:weather==="rain"?.42:.12;wp[i*3]+=(weather==="storm"?.12:0);if(wp[y]<-.2){wp[y]=18+Math.random()*10;wp[i*3]=(Math.random()-.5)*100;wp[i*3+2]=(Math.random()-.5)*80;}}weatherGeometry.attributes.position.needsUpdate=true;
  asphalt.roughness=weather==="rain"||weather==="storm"?.28:weather==="snow"?.72:.96;asphalt.metalness=weather==="rain"||weather==="storm"?.3:0;asphalt.color.setHex(weather==="snow"?0x46535c:0x252d36);
