@@ -20,7 +20,10 @@ window.addEventListener("vanndik-race-start",()=>{$("vt-mode").disabled=true});w
 function addOptions(id,items,chosen){const el=$(id);el.replaceChildren();items.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;el.append(o)});el.value=chosen;if(!el.value&&el.options.length)el.selectedIndex=0;return el}
 function card(title,sub,button,disabled,handler){const el=document.createElement("article");el.className="vt-tile";const b=document.createElement("b");b.textContent=title;const s=document.createElement("small");s.textContent=sub;const a=document.createElement("button");a.className="vt-action";a.textContent=button;a.disabled=disabled;a.addEventListener("click",handler);el.append(b,s,a);return el}
 try {
-const catalogs=await loadAllCatalogs();window.__vanndikCatalogs=catalogs;
+const catalogs=await loadAllCatalogs();
+const customLevels=(()=>{try{return JSON.parse(localStorage.getItem("vt_custom_circuits")||"[]")}catch{return []}})();
+for(const level of customLevels){if(level&&typeof level.id==="string"&&Array.isArray(level.layout?.controlPoints)&&level.layout.controlPoints.length>=8&&!catalogs.levels.some(x=>x.id===level.id)){catalogs.levels.push(level)}}
+window.__vanndikCatalogs=catalogs;
 $("vt-mode").value=state.mode;$("vt-mode").addEventListener("change",()=>{state.mode=$("vt-mode").value;save("vt_mode",state.mode);$("vt-settings-status").textContent="Game mode saved. Start a new trial to apply.";});
 const native=$("car"),oldIndex=Math.max(0,native.selectedIndex);native.replaceChildren();catalogs.cars.forEach(item=>{const o=document.createElement("option");o.value=item.id;o.textContent=item.name;native.append(o)});native.selectedIndex=Math.min(oldIndex,native.options.length-1);native.dispatchEvent(new Event("change"));const carSelect=addOptions("vt-car",catalogs.cars,catalogs.cars[Math.max(0,native.selectedIndex)]?.id);
 const paint=localStorage.getItem("vt_car_paint")||$("carColor").value;$("vt-paint").value=paint;$("carColor").value=paint;
