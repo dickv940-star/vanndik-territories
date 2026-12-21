@@ -62,7 +62,7 @@ function checkCircuitHazards(previous,current,lane){
  return false;
 }
 function currentMode(){try{return JSON.parse(localStorage.getItem("vt_mode")||"\"championship\"")}catch{return "championship"}}
-function targetLaps(){const mode=currentMode();return mode==="free-drive"?Infinity:mode==="time-trial"?1:3}
+function targetLaps(){const mode=currentMode(),custom=window.__vanndikCatalogs?.levels?.[selected];return mode==="free-drive"?Infinity:mode==="time-trial"?1:Math.max(1,Math.min(20,Number(custom?.challenge?.laps)||3))}
 function playerLevel(){return unlocked}
 function catalogCar(id){return window.__vanndikCatalogs?.cars?.find(c=>c.id===id)||null}
 function getCarSpec(){const item=catalogCar(car);if(item)return {name:item.name,max:item.stats.speed,acc:item.stats.acceleration,handling:item.stats.handling,desc:item.category+" performance vehicle"};return carSpecs[car]||carSpecs.porsche}
