@@ -292,7 +292,7 @@ function buildTrack(level){
  // Continuous dual guard rails with regularly spaced supports.
  for(const side of [-1,1]){
   const railPoints=[],postGeo=new THREE.BoxGeometry(.18,1.05,.18),postMat=mat(0x87929a,.62,.55);
-  const posts=new THREE.InstancedMesh(postGeo,postMat,42);let count=0;
+  const posts=new THREE.InstancedMesh(postGeo,postMat,43);let count=0;
   for(let i=0;i<=168;i++){
    const u=i/168,p=curve.getPointAt(u),t=curve.getTangentAt(u),n=new THREE.Vector3(-t.z,0,t.x).normalize();
    const q=p.clone().addScaledVector(n,side*(width/2+3.25));q.y+=1.12;railPoints.push(q);
