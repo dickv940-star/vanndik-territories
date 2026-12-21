@@ -1,4 +1,116 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "id": "custom-my-custom-circuit",
+      "number": 31,
+      "name": "My Custom Circuit",
+      "championship": "Custom Championship",
+      "timeOfDay": "day",
+      "environment": "city",
+      "weather": "clear",
+      "layout": {
+        "type": "closed-spline",
+        "controlPoints": [
+          [
+            0.2885,
+            0.2312
+          ],
+          [
+            0.5239,
+            0.2312
+          ],
+          [
+            0.7272,
+            0.2333
+          ],
+          [
+            0.815,
+            0.3801
+          ],
+          [
+            0.7453,
+            0.5701
+          ],
+          [
+            0.7286,
+            0.6996
+          ],
+          [
+            0.7189,
+            0.8313
+          ],
+          [
+            0.6966,
+            0.9112
+          ],
+          [
+            0.5002,
+            0.7298
+          ],
+          [
+            0.6228,
+            0.5701
+          ],
+          [
+            0.6088,
+            0.4513
+          ],
+          [
+            0.3359,
+            0.4643
+          ]
+        ],
+        "roadWidth": 0.065,
+        "direction": "clockwise",
+        "lengthMeters": 2400,
+        "elevationProfile": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "challenge": {
+        "targetSeconds": 180,
+        "difficulty": 2,
+        "laps": 3,
+        "stars": [
+          210,
+          195,
+          180
+        ]
+      },
+      "features": {
+        "traffic": false,
+        "driftZones": false,
+        "hazards": false,
+        "elevation": false,
+        "dynamicConditions": false
+      },
+      "rewards": {
+        "coins": 300,
+        "stars": 3
+      },
+      "unlock": {
+        "level": 0
+      },
+      "description": "Custom circuit created in VANNDIK Circuit Studio",
+      "obstacles": [],
+      "traffic": {
+        "enabled": false,
+        "vehicles": 0,
+        "density": "low"
+      },
+      "customLocation": "VANNDIK"
+    }
+  ]
 }
