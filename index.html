@@ -223,7 +223,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
 import { createVehicleModel } from "./src/vehicle-model.js";
 const wrap=document.querySelector(".canvas-wrap");
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.domElement.className="three-stage";wrap.appendChild(renderer.domElement);document.body.classList.add("three-ready");
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080f1b);scene.fog=new THREE.Fog(0x080f1b,65,145);
@@ -233,29 +233,32 @@ const weatherPositions=new Float32Array(900*3);
 for(let i=0;i<900;i++){weatherPositions[i*3]=(Math.random()-.5)*100;weatherPositions[i*3+1]=Math.random()*28;weatherPositions[i*3+2]=(Math.random()-.5)*80;}
 const weatherGeometry=new THREE.BufferGeometry();weatherGeometry.setAttribute("position",new THREE.BufferAttribute(weatherPositions,3));
 const weatherParticles=new THREE.Points(weatherGeometry,new THREE.PointsMaterial({color:0xa9d9f3,size:.085,transparent:true,opacity:.72,depthWrite:false}));weatherParticles.visible=false;scene.add(weatherParticles);let activeWeather="clear";
-const sun=new THREE.DirectionalLight(0xe4f3ff,2.1);sun.position.set(-30,50,25);scene.add(sun);
+const sun=new THREE.DirectionalLight(0xe4f3ff,2.1);sun.position.set(-30,50,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;sun.shadow.bias=-0.00025;scene.add(sun);
 const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,140),mat(0x101d25,1));ground.rotation.x=-Math.PI/2;ground.position.y=-.2;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,220),mat(0x101d25,1));ground.rotation.x=-Math.PI/2;ground.position.y=-.2;ground.receiveShadow=true;scene.add(ground);
 function pt(t,r=0){return new THREE.Vector3((30+r)*Math.cos(t),.03,(19+r*.63)*Math.sin(t));}
 function ring(inner,outer,material,y){let v=[],idx=[],n=256;for(let i=0;i<=n;i++){let t=i/n*Math.PI*2;for(let r of [inner,outer]){let p=pt(t,r);v.push(p.x,y,p.z);}}for(let i=0;i<n;i++){let a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}let g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();material.side=THREE.DoubleSide;scene.add(new THREE.Mesh(g,material));}
 const trackRoot=new THREE.Group();scene.add(trackRoot);
 let trackCurves=[],trackGroups=[],activeTrack=-1;
 const asphalt=mat(0x252d36,.96),curbRed=mat(0xc94b4b,.8),curbWhite=mat(0xe5e9e8,.8),lanePaint=new THREE.LineBasicMaterial({color:0xd8e0e6});
+const asphaltCanvas=document.createElement("canvas");asphaltCanvas.width=asphaltCanvas.height=256;const asphaltCtx=asphaltCanvas.getContext("2d");asphaltCtx.fillStyle="#252b31";asphaltCtx.fillRect(0,0,256,256);for(let i=0;i<5200;i++){const v=35+Math.random()*65;asphaltCtx.fillStyle=`rgba(${v},${v+2},${v+4},${Math.random()*.22})`;const x=Math.random()*256,y=Math.random()*256;asphaltCtx.fillRect(x,y,1+Math.random()*2,1+Math.random()*2);}for(let y=0;y<256;y+=32){asphaltCtx.fillStyle="rgba(190,205,215,.025)";asphaltCtx.fillRect(0,y,256,2);}const asphaltTexture=new THREE.CanvasTexture(asphaltCanvas);asphaltTexture.wrapS=asphaltTexture.wrapT=THREE.RepeatWrapping;asphaltTexture.colorSpace=THREE.SRGBColorSpace;asphaltTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+function circuitScale(level){const length=Math.max(1800,Number(level.layout.lengthMeters)||2400);return THREE.MathUtils.clamp(Math.sqrt(length/2400),.92,1.55);}
 function curveFor(level){
- const pts=level.layout.controlPoints.map((p,i)=>new THREE.Vector3((p[0]-.5)*70,.035+(level.layout.elevationProfile?.[i]||0),(p[1]-.5)*48));
+ const scale=circuitScale(level);
+ const pts=level.layout.controlPoints.map((p,i)=>new THREE.Vector3((p[0]-.5)*70*scale,.035+(level.layout.elevationProfile?.[i]||0)*scale,(p[1]-.5)*48*scale));
  return new THREE.CatmullRomCurve3(pts,true,"catmullrom",.35);
 }
 function ribbon(curve,width,y,material,segments=320){
- const pos=[],idx=[];
- for(let i=0;i<=segments;i++){const u=i/segments,p=curve.getPointAt(u),t=curve.getTangentAt(u),n=new THREE.Vector3(-t.z,0,t.x).normalize();for(const side of [-1,1]){pos.push(p.x+n.x*width*.5*side,p.y+y,p.z+n.z*width*.5*side);}}
+ const pos=[],uvs=[],idx=[];
+ for(let i=0;i<=segments;i++){const u=i/segments,p=curve.getPointAt(u),t=curve.getTangentAt(u),n=new THREE.Vector3(-t.z,0,t.x).normalize();for(const side of [-1,1]){pos.push(p.x+n.x*width*.5*side,p.y+y,p.z+n.z*width*.5*side);uvs.push(u*18,(side+1)/2);}}
  for(let i=0;i<segments;i++){let a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
- const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.material.side=THREE.DoubleSide;return mesh;
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(uvs,2));g.setIndex(idx);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.material.side=THREE.DoubleSide;return mesh;
 }
 function buildTrack(level){
  const group=new THREE.Group(),curve=curveFor(level),category=level.category||level.championship||"";
  const width=10.4+Math.max(0,Math.min(1.2,(Number(level.layout.roadWidth)||.065)*12));
  const shoulder=mat(0x555b5c,1),runoff=mat(0x777b78,1),edge=mat(0xf0f1ed,.82),line=mat(0xe8e9df,.82);
- const road=mat(category==="Rally Circuit"?0x393b36:category==="Street Circuit"?0x1c232a:0x20262b,.98),red=mat(0xc43b36,.82),white=mat(0xe7e5dc,.82);
+ const road=new THREE.MeshStandardMaterial({color:category==="Rally Circuit"?0x393b36:category==="Street Circuit"?0x1c232a:0x20262b,map:asphaltTexture,roughness:.96,metalness:0}),red=mat(0xc43b36,.82),white=mat(0xe7e5dc,.82);
  group.add(ribbon(curve,width+8.2,.005,runoff));
  group.add(ribbon(curve,width+2.2,.018,shoulder));
  group.add(ribbon(curve,width,.045,road));
@@ -324,6 +327,7 @@ function buildTrack(level){
   const mesh=new THREE.Mesh(cone?new THREE.ConeGeometry(.42,1.05,8):new THREE.BoxGeometry(1.25,.9,.8),mat(cone?0xf28b32:h.type==="water-puddle"?0x285b83:0xc44c4c,.65));
   mesh.position.copy(p).addScaledVector(normal,offset);mesh.position.y=p.y+(cone?.55:.45);group.add(mesh);
  });
+ group.traverse(o=>{if(o.isMesh){o.receiveShadow=true;if(o.geometry?.type==="BoxGeometry")o.castShadow=true;}});
  return {group,curve};
 }
 function refreshTracks(){
@@ -337,7 +341,7 @@ window.addEventListener("vanndik-catalogs-ready",refreshTracks);if(window.__vann
 const bM=[0x172b3b,0x1d3444,0x202c42].map(c=>mat(c,.85,.1));
 const environmentRoot=new THREE.Group();scene.add(environmentRoot);let environmentGroups=[],activeEnvironment=-1;
 function buildEnvironment(level,index){
- const group=new THREE.Group(),env=level.environment,seed=index+1;
+ const group=new THREE.Group(),env=level.environment,seed=index+1;group.scale.setScalar(circuitScale(level));
  const city=["city","boulevard","cyber-city","mega-city","grand-prix","elite-grand-prix","harbor","industrial"].includes(env);
  if(city){
   const palette=[0x172b3b,0x1d3444,0x202c42,0x253548].map(c=>mat(c,.85,.1));
