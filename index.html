@@ -252,18 +252,78 @@ function ribbon(curve,width,y,material,segments=320){
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const mesh=new THREE.Mesh(g,material);mesh.material.side=THREE.DoubleSide;return mesh;
 }
 function buildTrack(level){
- const group=new THREE.Group(),curve=curveFor(level),width=5.2+Math.max(0,Math.min(.8,level.layout.roadWidth*10));
- group.add(ribbon(curve,width,.04,asphalt));
- group.add(ribbon(curve,width+.65,.025,curbRed));
- group.add(ribbon(curve,width+.22,.05,curbWhite));
- const edgePoints=[],centerSegments=[];
- for(let i=0;i<=320;i++){const p=curve.getPointAt(i/320),t=curve.getTangentAt(i/320),n=new THREE.Vector3(-t.z,0,t.x).normalize();edgePoints.push(new THREE.Vector3(p.x+n.x*(width*.5+.34),p.y+.08,p.z+n.z*(width*.5+.34)));}
- group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(edgePoints),new THREE.LineBasicMaterial({color:0xf2f4f5})));
- for(let i=0;i<80;i+=2){const a=curve.getPointAt(i/80),b=curve.getPointAt((i+1)/80);a.y+=.05;b.y+=.05;centerSegments.push(a,b);}
- group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(centerSegments),lanePaint));
+ const group=new THREE.Group(),curve=curveFor(level);
+ const width=10.4+Math.max(0,Math.min(1.2,(Number(level.layout.roadWidth)||.065)*12));
+ const shoulder=mat(0x555b5c,1),runoff=mat(0x777b78,1),edge=mat(0xf0f1ed,.82),line=mat(0xe8e9df,.82);
+ const road=mat(0x20262b,.98),red=mat(0xc43b36,.82),white=mat(0xe7e5dc,.82);
+ group.add(ribbon(curve,width+8.2,.005,runoff));
+ group.add(ribbon(curve,width+2.2,.018,shoulder));
+ group.add(ribbon(curve,width,.045,road));
+ // Outer edge lines and inner white boundary markings.
+ for(const side of [-1,1]){
+  const edgePts=[],innerPts=[];
+  for(let i=0;i<=420;i++){
+   const u=i/420,p=curve.getPointAt(u),t=curve.getTangentAt(u),n=new THREE.Vector3(-t.z,0,t.x).normalize();
+   edgePts.push(new THREE.Vector3(p.x+n.x*side*(width/2+1.03),p.y+.09,p.z+n.z*side*(width/2+1.03)));
+   innerPts.push(new THREE.Vector3(p.x+n.x*side*(width/2-.24),p.y+.085,p.z+n.z*side*(width/2-.24)));
+  }
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(edgePts),new THREE.LineBasicMaterial({color:0xf3f2e9})));
+  group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(innerPts),new THREE.LineBasicMaterial({color:0xd6d9d7,transparent:true,opacity:.7})));
+ }
+ // Alternating raised red/white kerbs, built as two batched meshes per side.
+ for(const side of [-1,1]){
+  for(const [isRed,material] of [[true,red],[false,white]]){
+   const vertices=[],indices=[];let v=0;
+   for(let i=0;i<240;i++){
+    if((i%2===0)!==isRed)continue;
+    const u0=i/240,u1=(i+1)/240,p0=curve.getPointAt(u0),p1=curve.getPointAt(u1);
+    const t0=curve.getTangentAt(u0),t1=curve.getTangentAt(u1);
+    const n0=new THREE.Vector3(-t0.z,0,t0.x).normalize().multiplyScalar(side);
+    const n1=new THREE.Vector3(-t1.z,0,t1.x).normalize().multiplyScalar(side);
+    const d=.38,outer=.54;
+    const a=p0.clone().addScaledVector(n0,width/2-d),b=p0.clone().addScaledVector(n0,width/2+outer);
+    const c=p1.clone().addScaledVector(n1,width/2-d),e=p1.clone().addScaledVector(n1,width/2+outer);
+    vertices.push(a.x,a.y+.16,a.z,b.x,b.y+.035,b.z,c.x,c.y+.16,c.z,e.x,e.y+.035,e.z);
+    indices.push(v,v+1,v+2,v+1,v+3,v+2);v+=4;
+   }
+   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();material.side=THREE.DoubleSide;group.add(new THREE.Mesh(g,material));
+  }
+ }
+ // Continuous dual guard rails with regularly spaced supports.
+ for(const side of [-1,1]){
+  const railPoints=[],postGeo=new THREE.BoxGeometry(.18,1.05,.18),postMat=mat(0x87929a,.62,.55);
+  const posts=new THREE.InstancedMesh(postGeo,postMat,42);let count=0;
+  for(let i=0;i<=168;i++){
+   const u=i/168,p=curve.getPointAt(u),t=curve.getTangentAt(u),n=new THREE.Vector3(-t.z,0,t.x).normalize();
+   const q=p.clone().addScaledVector(n,side*(width/2+3.25));q.y+=1.12;railPoints.push(q);
+   if(i%4===0){const m=new THREE.Matrix4().makeTranslation(q.x,q.y-.55,q.z);posts.setMatrixAt(count++,m);}
+  }
+  posts.count=count;group.add(posts);
+  const railCurve=new THREE.CatmullRomCurve3(railPoints,false,"centripetal");
+  const railMat=mat(0x9aa5aa,.48,.72);
+  group.add(new THREE.Mesh(new THREE.TubeGeometry(railCurve,220,.105,5,false),railMat));
+  const lower=railPoints.map(p=>new THREE.Vector3(p.x,p.y-.42,p.z));
+  group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lower,false,"centripetal"),220,.065,5,false),railMat));
+ }
+ // Start/finish stripe and staggered starting boxes.
  const start=curve.getPointAt(0),t=curve.getTangentAt(0),n=new THREE.Vector3(-t.z,0,t.x).normalize();
- for(let i=0;i<10;i++){const x=(i-4.5)*width/10;const tile=new THREE.Mesh(new THREE.BoxGeometry(width/10,.04,.75),mat(i%2?0x101820:0xeaf1f2));tile.position.set(start.x+n.x*x,start.y+.1,start.z+n.z*x);tile.rotation.y=Math.atan2(t.x,t.z);group.add(tile);}
- (level.obstacles||[]).forEach(h=>{const u=((h.progress%1)+1)%1,p=curve.getPointAt(u),tan=curve.getTangentAt(u),normal=new THREE.Vector3(-tan.z,0,tan.x).normalize(),offset=(h.lane||0)*1.85;const cone=h.type==="cone"||h.type==="debris";const mesh=new THREE.Mesh(cone?new THREE.ConeGeometry(.48,1.05,7):new THREE.BoxGeometry(1.1,.85,.75),mat(cone?0xf28b32:h.type==="water-puddle"?0x285b83:0xc44c4c,.65));mesh.position.copy(p).addScaledVector(normal,offset);mesh.position.y=p.y+(cone?.55:.45);group.add(mesh);});
+ for(let i=0;i<12;i++){
+  const x=(i-5.5)*width/12;
+  const tile=new THREE.Mesh(new THREE.BoxGeometry(width/12,.055,.95),mat(i%2?0x111820:0xf1f3ef,.85));
+  tile.position.set(start.x+n.x*x,start.y+.12,start.z+n.z*x);tile.rotation.y=Math.atan2(t.x,t.z);group.add(tile);
+ }
+ for(let row=1;row<=3;row++)for(let side=0;side<2;side++){
+  const x=(side?1:-1)*width*.23;
+  const box=new THREE.Mesh(new THREE.BoxGeometry(1.65,.035,2.35),new THREE.MeshStandardMaterial({color:0xd9e0e2,roughness:.9,transparent:true,opacity:.38}));
+  const p=curve.getPointAt((row*3.5)/curve.getLength());box.position.copy(p).addScaledVector(n,x);box.position.y+=.095;box.rotation.y=Math.atan2(t.x,t.z);group.add(box);
+ }
+ // Trackside hazards remain positioned against the actual spline.
+ (level.obstacles||[]).forEach(h=>{
+  const u=((h.progress%1)+1)%1,p=curve.getPointAt(u),tan=curve.getTangentAt(u),normal=new THREE.Vector3(-tan.z,0,tan.x).normalize(),offset=(h.lane||0)*2.1;
+  const cone=h.type==="cone"||h.type==="debris";
+  const mesh=new THREE.Mesh(cone?new THREE.ConeGeometry(.42,1.05,8):new THREE.BoxGeometry(1.25,.9,.8),mat(cone?0xf28b32:h.type==="water-puddle"?0x285b83:0xc44c4c,.65));
+  mesh.position.copy(p).addScaledVector(normal,offset);mesh.position.y=p.y+(cone?.55:.45);group.add(mesh);
+ });
  return {group,curve};
 }
 function refreshTracks(){
