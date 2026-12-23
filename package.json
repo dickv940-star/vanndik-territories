@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate:content": "node scripts/validate-content.mjs && node scripts/test-racing-dynamics.mjs"
+    "validate:content": "node scripts/validate-content.mjs && node scripts/test-racing-dynamics.mjs && node scripts/test-racing-ai.mjs",
+    "test:racing-ai": "node scripts/test-racing-ai.mjs"
   }
 }
