@@ -26,7 +26,7 @@ export function stepVehicle(state,input,dt,setup={}) {
   const drive=throttle*acceleration*boost;
   const brake=braking*brakePower;
   const drag=throttle?0.12:0.72;
-  state.speed=clamp(state.speed+(drive-brake-drag)*step,0,maxSpeed*boost);
+  state.speed=clamp(state.speed+(drive-brake-drag)*step,0,maxSpeed);
 
   // A small, damped lateral-velocity model gives steering weight and predictable drift.
   const speedFactor=0.18+state.speed*0.42;
