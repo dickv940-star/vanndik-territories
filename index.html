@@ -48,7 +48,7 @@ let remoteControls={},remoteSeats=[];
 window.addEventListener("vanndik-controller-input",e=>{if(e.detail.seat)remoteControls[e.detail.seat]=e.detail.state||{};});
 window.addEventListener("vanndik-controller-seats",e=>{remoteSeats=e.detail.seats||[];const keep=new Set(remoteSeats.map(p=>p.seat));Object.keys(remoteControls).forEach(k=>{if(!keep.has(Number(k)))delete remoteControls[k];});});
 window.addEventListener("vanndik-controller-count",e=>{if(e.detail.count===0){remoteControls={};remoteSeats=[];}});
-let unlocked=Number(localStorage.getItem("vt_unlocked")||1),selected=0,running=false,finished=false,last=0,elapsed=0,lap=0,lapStart=0,best=Infinity,angle=-Math.PI/2,speed=0,lane=0,keys={},raf=0,ai=[.19,.11,.07],aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1,-Math.PI/2-1.5,-Math.PI/2-1.9],car=$("car").value,carColor=$("carColor").value;
+let unlocked=Number(localStorage.getItem("vt_unlocked")||1),selected=0,running=false,finished=false,last=0,elapsed=0,lap=0,lapStart=0,best=Infinity,angle=-Math.PI/2,speed=0,lane=0,keys={},raf=0,aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1,-Math.PI/2-1.5,-Math.PI/2-1.9],aiSpeed=[0,0,0,0,0],aiLane=[-22,-11,0,11,22],car=$("car").value,carColor=$("carColor").value;
 const carSpecs={porsche:{name:"Porsche 911 GT3 RS",max:5.2,acc:2.2,handling:1.12,desc:"Presisi menikung dan keseimbangan sasis."},ferrari:{name:"Ferrari 296 GTB",max:5.5,acc:2.35,handling:1.02,desc:"Akselerasi responsif dan performa seimbang."},lamborghini:{name:"Lamborghini Huracán STO",max:5.35,acc:2.25,handling:1.16,desc:"Karakter track-focused dengan grip tinggi."},mclaren:{name:"McLaren 750S",max:5.8,acc:2.4,handling:1.04,desc:"Kecepatan tinggi dengan respons lincah."},mercedes:{name:"Mercedes-AMG GT Black Series",max:5.45,acc:2.3,handling:1.08,desc:"Stabilitas dan tenaga untuk lintasan cepat."},nissan:{name:"Nissan GT-R Nismo",max:5.25,acc:2.3,handling:1.1,desc:"Traksi kuat dan karakter all-round."},toyota:{name:"Toyota GR Supra",max:4.9,acc:2.05,handling:1.14,desc:"Agile dan mudah dikendalikan."},bmw:{name:"BMW M4 CSL",max:5.15,acc:2.15,handling:1.13,desc:"Keseimbangan performa dan kontrol."},ford:{name:"Ford Mustang Dark Horse",max:5.0,acc:2.25,handling:.96,desc:"Tenaga besar dengan karakter muscle car."},bugatti:{name:"Bugatti Chiron Super Sport",max:6.0,acc:2.5,handling:.94,desc:"Kecepatan puncak tertinggi di daftar."}};
 const carUnlocks={porsche:{level:1,points:0},toyota:{level:2,points:100},nissan:{level:4,points:250},bmw:{level:6,points:400},ford:{level:8,points:600},mercedes:{level:10,points:800},ferrari:{level:13,points:1100},lamborghini:{level:16,points:1400},mclaren:{level:20,points:1800},bugatti:{level:25,points:2400}};
 let previousProgress=0;let points=Math.max(0,Number(localStorage.getItem("vt_points")||0)),coins=Math.max(0,Number(localStorage.getItem("vt_coins")||0)),starsTotal=Math.max(0,Number(localStorage.getItem("vt_stars")||0));
@@ -98,7 +98,7 @@ ctx.fillStyle="#e4edf3";ctx.font="700 14px system-ui";ctx.fillText(circuits[sele
 }
 function fmt(s){let m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,"0")+":"+sec.toFixed(1).padStart(4,"0")}
 function hud(){ $("time").textContent=fmt(elapsed);$("lap").textContent=Number.isFinite(targetLaps())?lap+" / "+targetLaps():"FREE DRIVE";$("best").textContent=Number.isFinite(best)?fmt(best):"--:--.-"}
-function reset(){elapsed=0;lap=0;lapStart=0;previousProgress=0;angle=-Math.PI/2;speed=0;lane=0;aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1];multiCars=multiCars.map((c,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.5)*14,lap:0,lapStart:0,best:Infinity,previous:0}));finished=false;hud()}
+function reset(){elapsed=0;lap=0;lapStart=0;previousProgress=0;angle=-Math.PI/2;speed=0;lane=0;aiAngle=[-Math.PI/2-.3,-Math.PI/2-.7,-Math.PI/2-1.1,-Math.PI/2-1.5,-Math.PI/2-1.9];aiSpeed=[0,0,0,0,0];aiLane=[-22,-11,0,11,22];multiCars=multiCars.map((c,i)=>({angle:-Math.PI/2,speed:0,lane:(i-2.5)*14,lap:0,lapStart:0,best:Infinity,previous:0}));finished=false;hud()}
 function start(){if(finished)reset();running=true;window.dispatchEvent(new CustomEvent("vanndik-race-start"));$("overlay").classList.add("hidden");$("state").textContent="TRIAL IN PROGRESS";last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function pause(){if(!running)return;running=false;window.dispatchEvent(new CustomEvent("vanndik-race-pause"));$("state").textContent="PAUSED";$("overlayTitle").textContent="TRIAL PAUSED";$("overlayText").textContent="Tekan resume untuk melanjutkan balapan."; $("start").textContent="RESUME";$("overlay").classList.remove("hidden")}
 function end(){
@@ -154,7 +154,16 @@ if(remoteSeats.length){
  if(dynamics?.stepVehicle){const state={speed,lane};dynamics.stepVehicle(state,{gas,brake,left,right,handbrake},dt,{maxSpeed:max,acceleration:spec.acc*mods.acc,boost:boost?1.55:1,handling:spec.handling*mods.handling,grip:0.92,brakePower:5.5*mods.braking});speed=state.speed;lane=state.lane;window.__vtVehicleTelemetry={slip:state.slip,tireWear:state.tireWear,tireTemperature:state.tireTemperature};}
  else {speed=Math.max(0,Math.min(max,speed+((gas?spec.acc*mods.acc*(boost?1.55:1):0)-(brake?5.5*mods.braking:0)-(gas?0:1))*dt));lane=Math.max(-42,Math.min(42,lane+((right?1:0)-(left?1:0))*dt*5));}
  angle+=speed/(45*trackScale)*dt;
- aiAngle=aiAngle.map((a,i)=>a+dt*(.085+i*.012)/trackScale);
+ const rivalConfig=(()=>{try{return JSON.parse(localStorage.getItem("vt_race_config")||"{}")}catch{return {}}})();
+ const rivalDifficulty=rivalConfig.rivals==="hard"?"hard":rivalConfig.rivals==="easy"?"easy":"medium";
+ const rivalCount=Math.min(5,window.__vanndikCatalogs?.levels?.[selected]?.traffic?.vehicles||4);
+ for(let i=0;i<aiAngle.length;i++){
+  const rival={angle:aiAngle[i],speed:aiSpeed[i],lane:aiLane[i]};
+  if(window.VanndikRacingAI?.stepRival){
+   window.VanndikRacingAI.stepRival(rival,{angle,speed,lane},dt,{difficulty:rivalDifficulty,maxSpeed:4.6+i*.12,acceleration:1.9+i*.06,trackScale});
+   aiAngle[i]=rival.angle;aiSpeed[i]=rival.speed;aiLane[i]=rival.lane;
+  }else{aiAngle[i]+=dt*(.085+i*.012)/trackScale;aiSpeed[i]=Math.min(3.5,aiSpeed[i]+dt*1.2);}
+ }
  let normalized=((angle+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
  if(checkCircuitHazards(previousProgress,normalized/(Math.PI*2),lane))speed*=.48;
  previousProgress=normalized/(Math.PI*2);
@@ -163,7 +172,7 @@ if(remoteSeats.length){
 }
 hud();draw();raf=requestAnimationFrame(loop)}
 $("start").onclick=start;$("endSession").onclick=()=>{if(!running)return;running=false;finished=true;window.dispatchEvent(new CustomEvent("vanndik-race-end"));$("state").textContent="SESSION ENDED";$("overlayTitle").textContent="SESSION ENDED";$("overlayText").textContent="Sesi dihentikan. Progres hanya disimpan setelah trial selesai."; $("start").textContent="START AGAIN";$("overlay").classList.remove("hidden")};function updateCar(){let requested=$("car").value;if(!isCarUnlocked(requested)){requested=car;$("car").value=car}car=requested;carColor=$("carColor").value;let spec=getCarSpec();$("carInfo").textContent=spec.name+" — "+spec.desc+" Warna kustom diterapkan langsung.";draw()}$("car").onchange=updateCar;$("carColor").oninput=()=>{carColor=$("carColor").value;draw()};refreshGarage();updateCar();window.addEventListener("keydown",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(k))e.preventDefault();if(k==="Escape"){pause();return}keys[k]=true});window.addEventListener("keyup",e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false});document.querySelectorAll("[data-key]").forEach(b=>{let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true;b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
-window.__vanndikGetRaceState=()=>({remoteSeats:remoteSeats.slice(),multiCars:multiCars.map(c=>({...c})),angle,lane,speed:remoteSeats.length?(multiCars[(remoteSeats.find(p=>p.seat===1)||remoteSeats[0]).seat-1]?.speed||0):speed,steering:remoteSeats.length?!!(remoteControls[1]?.left||remoteControls[1]?.right):!!(keys.left||keys.right),boosting:remoteSeats.length?!!remoteControls[1]?.boost:!!(keys.boost||keys.Shift),carColor,aiAngle:aiAngle.slice(),selected,running,elapsed,car,carIndex:$("car").selectedIndex,settings:(()=>{try{return JSON.parse(localStorage.getItem("vt_settings")||"{}")}catch{return {}}})()});
+window.__vanndikGetRaceState=()=>({remoteSeats:remoteSeats.slice(),multiCars:multiCars.map(c=>({...c})),angle,lane,speed:remoteSeats.length?(multiCars[(remoteSeats.find(p=>p.seat===1)||remoteSeats[0]).seat-1]?.speed||0):speed,steering:remoteSeats.length?!!(remoteControls[1]?.left||remoteControls[1]?.right):!!(keys.left||keys.right),boosting:remoteSeats.length?!!remoteControls[1]?.boost:!!(keys.boost||keys.Shift),carColor,aiAngle:aiAngle.slice(),aiSpeed:aiSpeed.slice(),aiLane:aiLane.slice(),selected,running,elapsed,car,carIndex:$("car").selectedIndex,settings:(()=>{try{return JSON.parse(localStorage.getItem("vt_settings")||"{}")}catch{return {}}})()});
 renderTracks();syncTrack();draw();hud();
 })();
 </script>
@@ -226,6 +235,8 @@ $net("closeRoom").addEventListener("click", () => {
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
 import { createVehicleModel } from "./src/vehicle-model.js";
+import { stepRival } from "./src/racing-ai.js";
+window.VanndikRacingAI={stepRival};
 const wrap=document.querySelector(".canvas-wrap");
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.domElement.className="three-stage";wrap.appendChild(renderer.domElement);document.body.classList.add("three-ready");
@@ -413,7 +424,7 @@ let vehicleFrameTime=0;
 function render(){
  const s=window.__vanndikGetRaceState?.()||{};
  const frameTime=performance.now(),frameDt=vehicleFrameTime?Math.min(.05,(frameTime-vehicleFrameTime)/1000):0;vehicleFrameTime=frameTime;
- let raceCfg={};try{raceCfg=JSON.parse(localStorage.getItem("vt_race_config")||"{}")}catch{};const rivalsCount={easy:2,medium:4,hard:5}[raceCfg.rivals||"medium"]||4;const trafficCount=Math.min(5,rivalsCount,window.__vanndikCatalogs?.levels?.[s.selected||0]?.traffic?.vehicles||rivalsCount);const players=s.remoteSeats?.length?s.remoteSeats.map(p=>({seat:p.seat,...(s.multiCars?.[p.seat-1]||{})})):[{seat:1,angle:s.angle??-Math.PI/2,lane:s.lane||0},...(s.aiAngle||[]).slice(0,trafficCount).map((a,i)=>({seat:i+2,angle:a,lane:[-22,-11,0,11,22][i]}))];
+ let raceCfg={};try{raceCfg=JSON.parse(localStorage.getItem("vt_race_config")||"{}")}catch{};const rivalsCount={easy:2,medium:4,hard:5}[raceCfg.rivals||"medium"]||4;const trafficCount=Math.min(5,rivalsCount,window.__vanndikCatalogs?.levels?.[s.selected||0]?.traffic?.vehicles||rivalsCount);const players=s.remoteSeats?.length?s.remoteSeats.map(p=>({seat:p.seat,...(s.multiCars?.[p.seat-1]||{})})):[{seat:1,angle:s.angle??-Math.PI/2,lane:s.lane||0},...(s.aiAngle||[]).slice(0,trafficCount).map((a,i)=>({seat:i+2,angle:a,lane:s.aiLane?.[i]??[-22,-11,0,11,22][i],speed:s.aiSpeed?.[i]??0}))];
  const levelCount=window.__vanndikCatalogs?.levels?.length||30;const levelIndex=Math.max(0,Math.min(levelCount-1,s.selected||0));
  if(trackGroups.length){if(activeTrack!==levelIndex){trackGroups.forEach((g,i)=>g.visible=i===levelIndex);activeTrack=levelIndex;}if(activeEnvironment!==levelIndex){environmentGroups.forEach((g,i)=>g.visible=i===levelIndex);activeEnvironment=levelIndex;}}
  const curve=trackCurves[levelIndex];
