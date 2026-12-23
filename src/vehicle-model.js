@@ -51,9 +51,10 @@ export function createVehicleModel(THREE, color = "#65e6ed", modelIndex = 0) {
   const sideGlass=new THREE.MeshPhysicalMaterial({color:0x102332,metalness:.12,roughness:.19,clearcoat:.85,transparent:true,opacity:.78});
   for(const side of [-1,1]){
     const pane=add(new THREE.BoxGeometry(.018,.37,cl*.72),sideGlass,side*cw*.485,1.36,0,0,0,0);
-    const seal=add(new THREE.BoxGeometry(.035,.42,cl*.76),carbon,side*cw*.495,1.36,0,0,0,0);
-    seal.material=carbon;
-    add(new THREE.BoxGeometry(.035,.035,cl*.72),chrome,side*cw*.505,1.16,0);
+    add(new THREE.BoxGeometry(.035,.035,cl*.76),carbon,side*cw*.505,1.36,0);
+    add(new THREE.BoxGeometry(.035,.035,cl*.76),carbon,side*cw*.505,1.16,0);
+    add(new THREE.BoxGeometry(.035,.36,.035),carbon,side*cw*.505,1.34,-cl*.36);
+    add(new THREE.BoxGeometry(.035,.36,.035),carbon,side*cw*.505,1.34,cl*.36);
   }
   // Windscreen wipers and roof antenna.
   for(const side of [-1,1])add(new THREE.BoxGeometry(.025,.025,.48),dark,side*.19,1.03,-cl*.49,0,side*.13,0);
