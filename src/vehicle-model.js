@@ -47,6 +47,17 @@ export function createVehicleModel(THREE, color = "#65e6ed", modelIndex = 0) {
     add(new THREE.BoxGeometry(.065,.53,.075),paint,x*cw*.46,1.38,cl*.43,.15,0,0);
     add(new THREE.BoxGeometry(.06,.42,.065),paint,x*cw*.46,1.35,0);
   }
+  // Layered side glazing and subtle window seals add believable cabin depth.
+  const sideGlass=new THREE.MeshPhysicalMaterial({color:0x102332,metalness:.12,roughness:.19,clearcoat:.85,transparent:true,opacity:.78});
+  for(const side of [-1,1]){
+    const pane=add(new THREE.BoxGeometry(.018,.37,cl*.72),sideGlass,side*cw*.485,1.36,0,0,0,0);
+    const seal=add(new THREE.BoxGeometry(.035,.42,cl*.76),carbon,side*cw*.495,1.36,0,0,0,0);
+    seal.material=carbon;
+    add(new THREE.BoxGeometry(.035,.035,cl*.72),chrome,side*cw*.505,1.16,0);
+  }
+  // Windscreen wipers and roof antenna.
+  for(const side of [-1,1])add(new THREE.BoxGeometry(.025,.025,.48),dark,side*.19,1.03,-cl*.49,0,side*.13,0);
+  add(new THREE.ConeGeometry(.035,.24,7),carbon,0,1.83,.36,Math.PI,0,0);
   // Dashboard, seats and steering wheel visible through the windows.
   const interior=new THREE.Group();root.add(interior);
   add(new THREE.BoxGeometry(cw*.84,.10,cl*.78),dark,0,1.02,0,0,0,0,interior);
@@ -90,6 +101,20 @@ export function createVehicleModel(THREE, color = "#65e6ed", modelIndex = 0) {
     cyl(.405,.29,rubber,32);cyl(.292,.305,dark,28);cyl(.255,.31,rim,28);
     cyl(.19,.316,chrome,24);
     const disc=cyl(.225,.32,new THREE.MeshStandardMaterial({color:0x65717a,metalness:.82,roughness:.32}),32);
+    // Ventilated rotor face, hub fasteners and realistic sidewall rings.
+    const rotorMat=new THREE.MeshStandardMaterial({color:0x737d84,metalness:.86,roughness:.29});
+    for(let k=0;k<12;k++){
+      const a=k*Math.PI/6;
+      const vent=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.012,8),dark);
+      vent.rotation.z=Math.PI/2;vent.position.set(.168,Math.sin(a)*.176,Math.cos(a)*.176);wheel.add(vent);
+    }
+    for(let k=0;k<5;k++){
+      const a=k*Math.PI*2/5;
+      const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.018,8),chrome);
+      bolt.rotation.z=Math.PI/2;bolt.position.set(.178,Math.sin(a)*.095,Math.cos(a)*.095);wheel.add(bolt);
+    }
+    const sidewall=new THREE.Mesh(new THREE.TorusGeometry(.345,.012,6,36),rubber);
+    sidewall.position.x=.151;sidewall.rotation.y=Math.PI/2;wheel.add(sidewall);
     const caliper=new THREE.Mesh(new THREE.BoxGeometry(.11,.20,.12),new THREE.MeshStandardMaterial({color:0xb53b32,metalness:.45,roughness:.4}));
     caliper.position.set(.17,.04,.20);wheel.add(caliper);
     for(let k=0;k<10;k++){
@@ -107,6 +132,15 @@ export function createVehicleModel(THREE, color = "#65e6ed", modelIndex = 0) {
     // Rounded wheel arch lips follow the tyre radius.
     const arch=add(new THREE.TorusGeometry(.48,.055,8,32,Math.PI),paint,x,.63,z);
     arch.rotation.y=Math.PI/2;arch.scale.set(1.03,1,.9);
+  }
+  // Rear diffuser channels, exhaust surrounds and aerodynamic undertray.
+  add(new THREE.BoxGeometry(w*.82,.08,L*.72),carbon,0,.34,0);
+  for(const x of [-1,-.5,0,.5,1]){
+    const fin=new THREE.Mesh(new THREE.BoxGeometry(.045,.16,.62),carbon);
+    fin.position.set(x*w*.39,.34,L*.43);root.add(fin);
+  }
+  for(const x of [-1,1]){
+    add(new THREE.TorusGeometry(.09,.018,8,16),dark,x*w*.30,.50,L*.505,Math.PI/2,0,0);
   }
   // Ground-facing diffuser details and front splitter fins.
   for(let i=0;i<5;i++)add(new THREE.BoxGeometry(.045,.12,.30),carbon,(i-2)*.28,.34,L*.45);
