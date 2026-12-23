@@ -238,17 +238,17 @@ import { createVehicleModel } from "./src/vehicle-model.js";
 import { stepRival } from "./src/racing-ai.js";
 window.VanndikRacingAI={stepRival};
 const wrap=document.querySelector(".canvas-wrap");
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=true;
 renderer.domElement.className="three-stage";wrap.appendChild(renderer.domElement);document.body.classList.add("three-ready");
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x080f1b);scene.fog=new THREE.Fog(0x080f1b,65,145);
 const camera=new THREE.PerspectiveCamera(62,1,.1,250);
-const hemi=new THREE.HemisphereLight(0xa9d6ff,0x18212a,1.7);scene.add(hemi);
+const hemi=new THREE.HemisphereLight(0xc5e4ff,0x26303a,1.95);scene.add(hemi);
 const weatherPositions=new Float32Array(900*3);
 for(let i=0;i<900;i++){weatherPositions[i*3]=(Math.random()-.5)*100;weatherPositions[i*3+1]=Math.random()*28;weatherPositions[i*3+2]=(Math.random()-.5)*80;}
 const weatherGeometry=new THREE.BufferGeometry();weatherGeometry.setAttribute("position",new THREE.BufferAttribute(weatherPositions,3));
 const weatherParticles=new THREE.Points(weatherGeometry,new THREE.PointsMaterial({color:0xa9d9f3,size:.085,transparent:true,opacity:.72,depthWrite:false}));weatherParticles.visible=false;scene.add(weatherParticles);let activeWeather="clear";
-const sun=new THREE.DirectionalLight(0xe4f3ff,2.1);sun.position.set(-30,50,25);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;sun.shadow.bias=-0.00025;scene.add(sun);
+const sun=new THREE.DirectionalLight(0xfff1df,2.65);sun.position.set(-30,50,25);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;sun.shadow.bias=-0.00018;sun.shadow.normalBias=.035;sun.shadow.radius=4;scene.add(sun);
 const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(260,220),mat(0x101d25,1));ground.rotation.x=-Math.PI/2;ground.position.y=-.2;ground.receiveShadow=true;scene.add(ground);
 function pt(t,r=0){return new THREE.Vector3((30+r)*Math.cos(t),.03,(19+r*.63)*Math.sin(t));}
@@ -405,6 +405,7 @@ function buildEnvironment(level,index){
 for(let i=0;i<24;i++){let p=pt(i/24*Math.PI*2,9);let pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,5,7),mat(0x485765));pole.position.set(p.x,2.5,p.z);scene.add(pole);let lamp=new THREE.PointLight(0x70dfff,2.5,14);lamp.position.set(p.x,5,p.z);scene.add(lamp);}
 function carMesh(color,modelIndex=0){return createVehicleModel(THREE,color,modelIndex);}
 const colors=["#65e6ed","#f5c96a","#f27c7c","#a78bfa","#79d69b","#f29b55"],cars=colors.map((c,i)=>{let m=carMesh(c,i);scene.add(m);return m;});
+const vehicleShadows=colors.map(()=>{const mesh=new THREE.Mesh(new THREE.CircleGeometry(1,32),new THREE.MeshBasicMaterial({color:0x020508,transparent:true,opacity:.34,depthWrite:false}));mesh.rotation.x=-Math.PI/2;mesh.scale.set(2.25,3.35,1);mesh.position.y=.012;scene.add(mesh);return mesh;});
 const gltfLoader=new GLTFLoader();let customCarRoot=null,lastCarAsset="",customCarPaint=[];
 async function loadCatalogCar(index){
  const item=window.__vanndikCatalogs?.cars?.[index];if(!item?.model||lastCarAsset===item.model)return;lastCarAsset=item.model;
@@ -439,11 +440,11 @@ function render(){
  if(cars[0].userData.rimMaterial)cars[0].userData.rimMaterial.color.setHex(wheelColors[wheelStyle]||0xb6c4cf);
  if(cars[0].userData.spokes)cars[0].userData.spokes.forEach(spoke=>{spoke.visible=wheelStyle!=="wheel-aero-disc";});
  cars.forEach((m,i)=>{
-  const p=players.find(x=>x.seat===i+1);m.visible=!!p&&!(i===0&&customCarRoot);if(i===0&&customCarRoot)customCarRoot.visible=!!p;if(!p)return;
+  const p=players.find(x=>x.seat===i+1);m.visible=!!p&&!(i===0&&customCarRoot);if(i===0&&customCarRoot)customCarRoot.visible=!!p;if(vehicleShadows[i])vehicleShadows[i].visible=!!p;if(!p)return;
   if(i>0&&m.userData.paint)m.userData.paint.color.set(["#f5c96a","#f27c7c","#a78bfa","#79d69b","#f29b55"][i-1]||"#f5c96a");
   const wheelRate=Math.min(2.2,Math.max(0,(p.speed??(i===0?s.speed:0))*.065));(m.userData.wheelGroups||[]).forEach(w=>{w.rotation.x-=wheelRate*frameDt;});
    const data=laneOffset(p);
-  if(data){const pos=data.point.clone().addScaledVector(data.normal,(p.lane||0)*.12);m.position.set(pos.x,pos.y+.05,pos.z);m.rotation.y=Math.atan2(-data.tangent.x,-data.tangent.z);if(i===0&&customCarRoot){customCarRoot.position.copy(m.position);customCarRoot.rotation.y=m.rotation.y;}}
+  if(data){const pos=data.point.clone().addScaledVector(data.normal,(p.lane||0)*.12);m.position.set(pos.x,pos.y+.05,pos.z);m.rotation.y=Math.atan2(-data.tangent.x,-data.tangent.z);const ta=curve.getTangentAt((data.u+.003)%1),tb=curve.getTangentAt((data.u+.997)%1),bend=THREE.MathUtils.clamp((ta.x*tb.z-ta.z*tb.x)*22,-1,1);m.rotation.z=THREE.MathUtils.damp(m.rotation.z,-bend*.035,5,frameDt);m.position.y+=Math.sin(frameTime*.012+i)*.012;if(vehicleShadows[i]){vehicleShadows[i].position.set(pos.x,.012,pos.z);vehicleShadows[i].rotation.z=-m.rotation.y;}if(i===0&&customCarRoot){customCarRoot.position.copy(m.position);customCarRoot.rotation.y=m.rotation.y;customCarRoot.rotation.z=m.rotation.z;}}
   else {const t=p.angle??-Math.PI/2,pos=pt(t,(p.lane||0)*.12);m.position.set(pos.x,.05,pos.z);const dx=-30*Math.sin(t),dz=19*Math.cos(t);m.rotation.y=Math.atan2(-dx,-dz);}
  });
  const focus=players.find(x=>x.seat===1)||players[0]||{angle:-Math.PI/2};
