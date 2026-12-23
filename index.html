@@ -131,12 +131,10 @@ if(remoteSeats.length){
   const c=multiCars[player.seat-1];if(!c)return;
   const input=remoteControls[player.seat]||{};
   const gas=!!input.gas,brake=!!input.brake,left=!!input.left,right=!!input.right,boost=!!input.boost&&mods.nitro>1,handbrake=!!input.handbrake;
-  c.speed+=((gas?spec.acc*mods.acc*(boost?1.55:1):0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;
-  c.speed=Math.max(0,Math.min(spec.max*mods.speed*(boost?1.22*mods.nitro:1),c.speed));
-  c.angle+=((left?-1:0)+(right?1:0))*(1.3+c.speed*.12)*spec.handling*mods.handling*(handbrake?1.45:1)*dt;
+  const dynamics=window.VanndikRacingDynamics;
+  if(dynamics?.stepVehicle)dynamics.stepVehicle(c,{gas,brake,left,right,handbrake},dt,{});
   c.angle+=c.speed/(45*trackScale)*dt;
-  c.lane+=(left?-1:0)+(right?1:0);c.lane*=Math.pow(.04,dt);
-  c.lane=Math.max(-42,Math.min(42,c.lane));
+
   const normalized=((c.angle+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
   if(checkCircuitHazards(c.previous/(Math.PI*2),normalized/(Math.PI*2),c.lane))c.speed*=.48;
   if(c.previous>5.8&&normalized<.3&&c.speed>1.1&&elapsed-c.lapStart>7){c.lap++;c.best=Math.min(c.best,elapsed-c.lapStart);c.lapStart=elapsed;}
@@ -150,8 +148,11 @@ if(remoteSeats.length){
 }else{
  let spec=getCarSpec(),mods=tuningMods();
  let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s,left=keys.left||keys.ArrowLeft||keys.a,right=keys.right||keys.ArrowRight||keys.d,boost=(keys.boost||keys.Shift)&&mods.nitro>1,handbrake=keys.handbrake||keys[" "];
- let max=spec.max*mods.speed*(boost?1.22*mods.nitro:1),acc=spec.acc*mods.acc*(boost?1.55:1);speed+=((gas?acc:0)-(brake?5.5*mods.braking:0)-(gas?0:1.0))*dt;speed=Math.max(0,Math.min(max,speed));angle+=((left?-1:0)+(right?1:0))*(1.3+speed*.12)*spec.handling*mods.handling*(handbrake?1.45:1)*dt;angle+=speed/(45*trackScale)*dt;
- lane+=(left?-1:0)+(right?1:0);lane*=Math.pow(.04,dt);lane=Math.max(-42,Math.min(42,lane));
+ let max=spec.max*mods.speed*(boost?1.22*mods.nitro:1);
+ const dynamics=window.VanndikRacingDynamics;
+ if(dynamics?.stepVehicle){const state={speed,lane};dynamics.stepVehicle(state,{gas,brake,left,right,handbrake},dt,{maxSpeed:max,acceleration:spec.acc*mods.acc,boost:boost?1.55:1,handling:spec.handling*mods.handling,grip:0.92,brakePower:5.5*mods.braking});speed=state.speed;lane=state.lane;window.__vtVehicleTelemetry={slip:state.slip,tireWear:state.tireWear,tireTemperature:state.tireTemperature};}
+ else {speed=Math.max(0,Math.min(max,speed+((gas?spec.acc*mods.acc*(boost?1.55:1):0)-(brake?5.5*mods.braking:0)-(gas?0:1))*dt));lane=Math.max(-42,Math.min(42,lane+((right?1:0)-(left?1:0))*dt*5));}
+ angle+=speed/(45*trackScale)*dt;
  aiAngle=aiAngle.map((a,i)=>a+dt*(.085+i*.012)/trackScale);
  let normalized=((angle+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
  if(checkCircuitHazards(previousProgress,normalized/(Math.PI*2),lane))speed*=.48;
@@ -213,6 +214,7 @@ $net("closeRoom").addEventListener("click", () => {
 });
 </script>
 
+<script type="module" src="./src/racing-dynamics.js"></script>
 <script type="module" src="./src/game-ui.js"></script>
 <script type="module" src="./src/race-menu.js"></script>
 <script type="module" src="./src/garage-preview.js"></script>
