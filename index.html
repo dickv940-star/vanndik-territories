@@ -132,7 +132,8 @@ if(remoteSeats.length){
   const input=remoteControls[player.seat]||{};
   const gas=!!input.gas,brake=!!input.brake,left=!!input.left,right=!!input.right,boost=!!input.boost&&mods.nitro>1,handbrake=!!input.handbrake;
   const dynamics=window.VanndikRacingDynamics;
-  if(dynamics?.stepVehicle)dynamics.stepVehicle(c,{gas,brake,left,right,handbrake},dt,{});
+  if(dynamics?.stepVehicle)dynamics.stepVehicle(c,{gas,brake,left,right,handbrake},dt,{maxSpeed:spec.max*mods.speed*(boost?1.22*mods.nitro:1),acceleration:spec.acc*mods.acc,boost:boost?1.55:1,handling:spec.handling*mods.handling,grip:0.92,brakePower:5.5*mods.braking});
+  else {c.speed=Math.max(0,Math.min(spec.max*mods.speed*(boost?1.22*mods.nitro:1),c.speed+((gas?spec.acc*mods.acc*(boost?1.55:1):0)-(brake?5.5*mods.braking:0)-(gas?0:1))*dt));c.lane=Math.max(-42,Math.min(42,c.lane+((right?1:0)-(left?1:0))*dt*5));}
   c.angle+=c.speed/(45*trackScale)*dt;
 
   const normalized=((c.angle+Math.PI/2)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
