@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {createVehicleState,stepVehicle} from "../src/racing-dynamics.js";
+const state=createVehicleState();
+for(let i=0;i<120;i++)stepVehicle(state,{gas:true},1/60,{maxSpeed:5,acceleration:2.2});
+assert.ok(state.speed>0 && state.speed<=5,"throttle accelerates within speed limit");
+for(let i=0;i<120;i++)stepVehicle(state,{brake:true},1/60,{maxSpeed:5,acceleration:2.2});
+assert.ok(state.speed<1,"braking slows the vehicle");
+const normal=createVehicleState({speed:3});
+for(let i=0;i<30;i++)stepVehicle(normal,{right:true},1/60,{handling:1,grip:.92});
+const drift=createVehicleState({speed:3});
+for(let i=0;i<30;i++)stepVehicle(drift,{right:true,handbrake:true},1/60,{handling:1,grip:.92});
+assert.ok(drift.slip>normal.slip,"handbrake increases controllable slip");
+assert.ok(Math.abs(normal.lane)<=42 && Math.abs(drift.lane)<=42,"lateral position stays within track limits");
+assert.ok(normal.tireWear>=0 && normal.tireWear<=1,"tyre wear remains normalized");
+console.log("Racing dynamics checks passed.");
